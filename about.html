@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Late Binding – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand">
+    <div class="navbar-logo">LB</div>
+    <span class="navbar-title">LB <span>Wiki</span></span>
+  </a>
+  <ul class="navbar-menu">
+    <li class="nav-item">
+      <a href="about.html" class="nav-link active">About <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a>
+        <a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a>
+        <a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a>
+        <a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a>
+        <a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a>
+        <a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a>
+        <a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a>
+        <a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a>
+        <a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a>
+        <a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a>
+        <a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a>
+        <a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a>
+        <a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a>
+        <a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a>
+        <a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a>
+        <a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a>
+        <a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a>
+        <a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a>
+        <a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a>
+        <a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a>
+        <a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a>
+        <a href="zaz.html#locations" class="dropdown-item"><span class="icon">📍</span>Site Locations</a>
+        <a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a>
+        <a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a>
+      </div>
+    </li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" />
+      <div class="search-results-dropdown" id="searchDropdown"></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About LB</a></li>
+    <li><a href="zaz.html">🏭 ZAZ Site</a></li>
+    <li><a href="sops.html">📋 Playbooks</a></li>
+    <li><a href="installation.html">🔧 Installation</a></li>
+    <li><a href="tools.html">🛠️ Tools</a></li>
+    <li><a href="network.html">🌐 Network</a></li>
+    <li><a href="metrics.html">📊 Metrics</a></li>
+    <li><a href="training.html">🎓 Training</a></li>
+    <li><a href="safety.html">🦺 Safety</a></li>
+    <li><a href="penrose.html">🔷 Penrose</a></li>
+    <li><a href="troubleshooting.html">🔍 Troubleshooting</a></li>
+    <li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<!-- ── BREADCRUMB ── -->
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a>
+  <span class="separator">›</span>
+  <span class="current">About Late Binding</span>
+</div>
+
+<!-- ── PAGE LAYOUT ── -->
+<div class="page-wrapper">
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#overview"><span class="icon">📖</span>Overview</a></li>
+      <li class="sidebar-nav-item"><a href="#history"><span class="icon">📅</span>Program Timeline</a></li>
+      <li class="sidebar-nav-item"><a href="#workflow"><span class="icon">🔄</span>4-Stage Workflow</a></li>
+      <li class="sidebar-nav-item"><a href="#team"><span class="icon">👥</span>Meet the Team</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div style="margin-bottom:32px;">
+      <h1 style="font-size:2rem; margin-bottom:8px;">📖 About Late Binding ZAZ</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">The critical last-mile team connecting every new server rack to the AWS network — Infrastructure Delivery · ZAZ Cluster, Zaragoza, Spain.</p>
+    </div>
+
+    <!-- SECTION 1: WHO WE ARE -->
+    <section class="page-section" id="overview">
+      <h2 class="section-title">👥 Who We Are</h2>
+      <p class="section-subtitle">Infrastructure Delivery · AWS Data Center Operations · ZAZ Cluster, Zaragoza, Spain</p>
+
+      <div class="callout callout-info" style="margin-bottom:24px;">
+        <span class="callout-icon">👥</span>
+        <div class="callout-content">
+          <div class="callout-title">The Late Binding Team</div>
+          <div class="callout-text">The Late Binding (LB) team is part of <strong>Infrastructure Delivery (ID)</strong> within <strong>Amazon Web Services Data Center Operations</strong> at the ZAZ cluster in Zaragoza, Spain. We are the <strong>critical last-mile team</strong> that connects every new server rack to the AWS network.</div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: WHAT WE DO -->
+      <h2 class="section-title" style="margin-top:32px;">⚙️ What We Do</h2>
+      <p class="section-subtitle">Our core responsibilities across the ZAZ cluster</p>
+
+      <div class="card-grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <span class="card-icon">🐀</span>
+          <div class="card-title">Provisioning &amp; Rack Allocation</div>
+          <div class="card-desc">Using <strong>RATS</strong> and <strong>RDPM</strong> tools to allocate rack positions, plan cable paths, and generate cutsheets for physical installation.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🟡</span>
+          <div class="card-title">Fiber Cable Installation</div>
+          <div class="card-desc"><strong>OS2 singlemode</strong> for long runs and spine connections. <strong>OM3 multimode</strong> for short server-to-leaf runs. All fiber installed per Policy 45088.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔌</span>
+          <div class="card-title">Copper Cable Installation</div>
+          <div class="card-desc"><strong>OOB (Out-of-Band)</strong> management cables and <strong>CON (Console)</strong> connections for remote access and management of all server hardware.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔷</span>
+          <div class="card-title">Penrose 800Gb Optics</div>
+          <div class="card-desc">Deployment of <strong>800Gb optics</strong> using dual MPO slot connectors (Slot 1 + Slot 2) for the latest generation high-density network architecture.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌐</span>
+          <div class="card-title">Testing &amp; Validation</div>
+          <div class="card-desc"><strong>Morpheus loopback testing</strong> and <strong>VFL (Visual Fault Locator)</strong> optics verification to ensure all connections meet AWS standards before handoff.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">✅</span>
+          <div class="card-title">Final Handoff to DCO</div>
+          <div class="card-desc">Completing all documentation and handing off fully cabled, tested racks to <strong>Data Center Operations (DCO)</strong> for production deployment.</div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: HOW WE CONTRIBUTE -->
+      <h2 class="section-title" style="margin-top:32px;">🌍 How We Contribute to AWS</h2>
+      <p class="section-subtitle">Why Late Binding matters to every AWS customer</p>
+
+      <div style="display:grid; gap:12px; margin-bottom:32px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <span style="font-size:24px; flex-shrink:0;">🖥️</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Without Late Binding, no server rack can go live</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Every single rack in the ZAZ cluster passes through our hands before serving AWS customers. We are the critical last-mile team that makes production possible.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <span style="font-size:24px; flex-shrink:0;">⏱️</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">We enable AWS to scale capacity with a 48-hour handoff SLA</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Our just-in-time approach ensures racks are cabled and ready exactly when needed — not weeks in advance, not after the fact.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <span style="font-size:24px; flex-shrink:0;">💰</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Our just-in-time approach defers capital expenditure and reduces infrastructure waste</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Cabling only when confirmed avoids rework on repositioned or delayed racks. This has saved $13MM+ globally across the LB program.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <span style="font-size:24px; flex-shrink:0;">🏭</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">We support 6 data centers across 3 locations in Aragon, Spain</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">ZAZ60 &amp; ZAZ70 (Villanueva de Gállego) · ZAZ61 &amp; ZAZ71 (Huesca) · ZAZ62 &amp; ZAZ72 (Burgo de Ebro)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: 4-STAGE WORKFLOW -->
+      <h2 class="section-title" id="workflow" style="margin-top:32px;">🔄 Our 4-Stage Workflow</h2>
+      <p class="section-subtitle">The standard Late Binding process from provisioning to sign-off</p>
+
+      <div class="workflow-steps" style="gap:16px; margin-bottom:32px;">
+        <div class="workflow-step">
+          <div class="step-number">1</div>
+          <div class="step-title">Provisioning</div>
+          <div class="step-desc">Rack allocation in RATS, cable path planning, cutsheet generation in RDPM. Materials staged and verified against CloudForge BOM.</div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-number">2</div>
+          <div class="step-title">Installation</div>
+          <div class="step-desc">Physical fiber and copper cable deployment per SOP. Connector termination, cable management, and labeling per ZAZ naming convention.</div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-number">3</div>
+          <div class="step-title">Testing</div>
+          <div class="step-desc">Morpheus loopback validation via Boost, optics verification, VFL checks. GREEN Morpheus result required before proceeding to handoff.</div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-number">4</div>
+          <div class="step-title">Completion</div>
+          <div class="step-desc">DCO handoff, position closure in RATS, RDPM documentation updated. Penrose ticket closed with completion notes and Morpheus screenshot.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-success" style="margin-bottom:32px;">
+        <span class="callout-icon">✅</span>
+        <div class="callout-content">
+          <div class="callout-title">48-Hour SLA Commitment</div>
+          <div class="callout-text">The Late Binding team targets a <strong>97% SLA</strong> for on-time rack delivery. All four stages must be completed within <strong>48 hours</strong> of ticket assignment to meet this target.</div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: OUR SCOPE -->
+      <h2 class="section-title" style="margin-top:32px;">📐 Our Scope</h2>
+      <p class="section-subtitle">The scale of Late Binding operations at ZAZ</p>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); margin-bottom:24px;">
+        <div class="card" style="text-align:center; border-top:4px solid var(--color-accent);">
+          <div style="font-size:2.5rem; font-weight:900; color:var(--color-accent); line-height:1;">6</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Data Centers</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">ZAZ60 · ZAZ70 · ZAZ61 · ZAZ71 · ZAZ62 · ZAZ72</div>
+        </div>
+        <div class="card" style="text-align:center; border-top:4px solid #2980b9;">
+          <div style="font-size:2.5rem; font-weight:900; color:#2980b9; line-height:1;">3</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Locations</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Across Aragon, Spain</div>
+        </div>
+        <div class="card" style="text-align:center; border-top:4px solid #27ae60;">
+          <div style="font-size:2.5rem; font-weight:900; color:#27ae60; line-height:1;">35+</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Playbooks</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Provisioning · Installation · Decabling · Penrose</div>
+        </div>
+        <div class="card" style="text-align:center; border-top:4px solid #e67e22;">
+          <div style="font-size:2.5rem; font-weight:900; color:#e67e22; line-height:1;">15+</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Tools</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">In our daily operational ecosystem</div>
+        </div>
+        <div class="card" style="text-align:center; border-top:4px solid #8e44ad;">
+          <div style="font-size:2.5rem; font-weight:900; color:#8e44ad; line-height:1;">800Gb</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Penrose Optics</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Latest generation MPO technology</div>
+        </div>
+        <div class="card" style="text-align:center; border-top:4px solid #c0392b;">
+          <div style="font-size:1.1rem; font-weight:900; color:var(--color-accent); line-height:1.3; font-family:var(--font-mono);">zaz-lb-all<br>@amazon.es</div>
+          <div style="font-weight:700; font-size:14px; margin-top:6px;">Team Email</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;"><a href="mailto:zaz-lb-all@amazon.es" style="color:var(--color-accent);">Contact the team</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Timeline -->
+    <section class="page-section" id="history">
+      <h2 class="section-title">📅 Program Timeline</h2>
+      <p class="section-subtitle">The evolution of Late Binding from inception to global deployment</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2015</div>
+          <div class="timeline-title">🚀 Late Binding Program Launch</div>
+          <div class="timeline-desc">Late Binding program officially launched within Amazon Infrastructure Delivery. First pilot deployments in US East data centers. Core methodology established.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2016</div>
+          <div class="timeline-title">📊 First Metrics Published</div>
+          <div class="timeline-desc">Initial performance metrics collected and published. Rework rate baseline established at 7.3%. OOR baseline at 18.2%. Program validated for broader rollout.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2017</div>
+          <div class="timeline-title">⚡ Cycle Time Reduced</div>
+          <div class="timeline-desc">Process improvements reduced average LB cycle time by 35%. Standardized SOPs introduced across all participating clusters. Training program formalized.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2018</div>
+          <div class="timeline-title">🔷 LBO (Late Binding Optics) Launched</div>
+          <div class="timeline-desc">Late Binding Optics (LBO) sub-program launched to extend LB methodology to optical fiber connections. Significant additional cost savings realized.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2020</div>
+          <div class="timeline-title">🌍 Global Expansion</div>
+          <div class="timeline-desc">Late Binding expanded to all major AWS regions globally. EMEA, APAC, and China clusters onboarded. Program reaches 18+ global clusters.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2025</div>
+          <div class="timeline-title">🏗️ ZAZ71 PFHO ROM01</div>
+          <div class="timeline-desc">ZAZ71 Phase 1 First Hardware On (PFHO) ROM01 milestone completed. 19.2MW data hall commissioned with full Late Binding methodology applied from day one.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">June 2026</div>
+          <div class="timeline-title">📚 LB Wiki v2 Launched</div>
+          <div class="timeline-desc">Comprehensive knowledge base launched for ZAZ Late Binding team. Centralizes all SOPs, tools, metrics, and site information in one accessible platform.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Team -->
+    <section class="page-section" id="team">
+      <h2 class="section-title">👥 Meet the Team</h2>
+      <p class="section-subtitle">The Late Binding team at ZAZ — IPS Cabling · Infrastructure Delivery</p>
+
+      <!-- Team Email Banner -->
+      <div style="background:linear-gradient(135deg,rgba(255,153,0,0.12),rgba(255,153,0,0.04)); border:2px solid var(--color-accent); border-radius:var(--radius-md); padding:16px 20px; margin-bottom:28px; display:flex; align-items:center; gap:14px;">
+        <span style="font-size:24px;">📧</span>
+        <div>
+          <div style="font-weight:700; font-size:14px; color:var(--color-text); margin-bottom:2px;">Team Email</div>
+          <a href="mailto:zaz-lb-all@amazon.es" style="font-size:18px; font-weight:800; color:var(--color-accent); text-decoration:none; font-family:var(--font-mono);">zaz-lb-all@amazon.es</a>
+        </div>
+      </div>
+
+      <div style="border:2px solid var(--color-accent); border-radius:var(--radius-lg); padding:28px; background:linear-gradient(135deg, rgba(255,153,0,0.04) 0%, transparent 100%); box-shadow: 0 4px 24px rgba(255,153,0,0.10);">
+
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+          <div style="width:6px; height:32px; background:var(--color-accent); border-radius:3px; flex-shrink:0;"></div>
+          <h3 style="font-size:1.2rem; font-weight:800; color:var(--color-accent); margin:0; letter-spacing:0.3px;">LATE BINDING TEAM</h3>
+          <span style="background:var(--color-accent); color:var(--color-header); font-size:11px; font-weight:700; padding:3px 10px; border-radius:12px; text-transform:uppercase; letter-spacing:0.5px; flex-shrink:0;">Your Team</span>
+        </div>
+        <p style="color:var(--color-text-muted); font-size:13px; margin-bottom:22px; padding-left:18px;">IPS Cabling · Infrastructure Delivery · ZAZ Cluster</p>
+
+        <!-- Managers -->
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:12px; padding-left:2px;">Managers</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:14px; margin-bottom:28px;">
+
+          <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:20px 16px; text-align:center; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; border-top:3px solid var(--color-accent);">
+            <span style="position:absolute; top:10px; right:10px; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; text-transform:uppercase; background:rgba(255,153,0,0.15); color:var(--color-accent);">Manager</span>
+            <div style="width:80px; height:80px; border-radius:50%; background:#cfd8dc; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff; font-weight:700; border:2px solid var(--color-accent); box-shadow:0 0 0 3px rgba(255,153,0,0.15);">M</div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:3px; color:var(--color-text);">Maria Arroyo Herrero</div>
+            <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:8px; line-height:1.4;">ID Capacity Install Manager</div>
+            <div style="display:inline-block; font-size:12px; font-family:var(--font-mono); color:var(--color-accent); background:rgba(255,153,0,0.08); border:1px solid rgba(255,153,0,0.25); padding:3px 10px; border-radius:10px; margin-bottom:10px;">arroyomh</div><br>
+            <a href="https://phonetool.amazon.com/users/arroyomh" target="_blank" style="display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:#fff; background:var(--color-accent); padding:5px 14px; border-radius:8px; text-decoration:none;">PhoneTool →</a>
+          </div>
+
+          <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:20px 16px; text-align:center; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; border-top:3px solid var(--color-accent);">
+            <span style="position:absolute; top:10px; right:10px; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; text-transform:uppercase; background:rgba(255,153,0,0.15); color:var(--color-accent);">Manager</span>
+            <div style="width:80px; height:80px; border-radius:50%; background:#cfd8dc; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff; font-weight:700; border:2px solid var(--color-accent); box-shadow:0 0 0 3px rgba(255,153,0,0.15);">M</div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:3px; color:var(--color-text);">Melania Caballo</div>
+            <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:8px; line-height:1.4;">ID Capacity Install Manager</div>
+            <div style="display:inline-block; font-size:12px; font-family:var(--font-mono); color:var(--color-accent); background:rgba(255,153,0,0.08); border:1px solid rgba(255,153,0,0.25); padding:3px 10px; border-radius:10px; margin-bottom:10px;">villanme</div><br>
+            <a href="https://phonetool.amazon.com/users/villanme" target="_blank" style="display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:#fff; background:var(--color-accent); padding:5px 14px; border-radius:8px; text-decoration:none;">PhoneTool →</a>
+          </div>
+
+        </div>
+
+        <!-- Team Leads -->
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:12px; padding-left:2px;">Team Leads</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:14px;">
+
+          <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:20px 16px; text-align:center; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;">
+            <span style="position:absolute; top:10px; right:10px; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; text-transform:uppercase; background:rgba(41,128,185,0.12); color:#2980b9;">Team Lead</span>
+            <div style="width:80px; height:80px; border-radius:50%; background:#cfd8dc; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff; font-weight:700; border:2px solid var(--color-border);">A</div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:3px; color:var(--color-text);">Alex</div>
+            <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:8px; line-height:1.4;">Team Lead</div>
+            <div style="display:inline-block; font-size:12px; font-family:var(--font-mono); color:var(--color-accent); background:rgba(255,153,0,0.08); border:1px solid rgba(255,153,0,0.25); padding:3px 10px; border-radius:10px; margin-bottom:10px;">alexdurn</div><br>
+            <a href="https://phonetool.amazon.com/users/alexdurn" target="_blank" style="display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:#fff; background:var(--color-accent); padding:5px 14px; border-radius:8px; text-decoration:none;">PhoneTool →</a>
+          </div>
+
+          <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:20px 16px; text-align:center; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;">
+            <span style="position:absolute; top:10px; right:10px; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; text-transform:uppercase; background:rgba(41,128,185,0.12); color:#2980b9;">Team Lead</span>
+            <div style="width:80px; height:80px; border-radius:50%; background:#cfd8dc; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff; font-weight:700; border:2px solid var(--color-border);">A</div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:3px; color:var(--color-text);">Andrian</div>
+            <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:8px; line-height:1.4;">Team Lead</div>
+            <div style="display:inline-block; font-size:12px; font-family:var(--font-mono); color:var(--color-accent); background:rgba(255,153,0,0.08); border:1px solid rgba(255,153,0,0.25); padding:3px 10px; border-radius:10px; margin-bottom:10px;">adrjimek</div><br>
+            <a href="https://phonetool.amazon.com/users/adrjimek" target="_blank" style="display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:#fff; background:var(--color-accent); padding:5px 14px; border-radius:8px; text-decoration:none;">PhoneTool →</a>
+          </div>
+
+          <div style="background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:20px 16px; text-align:center; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;">
+            <span style="position:absolute; top:10px; right:10px; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; text-transform:uppercase; background:rgba(41,128,185,0.12); color:#2980b9;">Team Lead</span>
+            <div style="width:80px; height:80px; border-radius:50%; background:#cfd8dc; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff; font-weight:700; border:2px solid var(--color-border);">J</div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:3px; color:var(--color-text);">John</div>
+            <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:8px; line-height:1.4;">Team Lead</div>
+            <div style="display:inline-block; font-size:12px; font-family:var(--font-mono); color:var(--color-accent); background:rgba(255,153,0,0.08); border:1px solid rgba(255,153,0,0.25); padding:3px 10px; border-radius:10px; margin-bottom:10px;">johnedwo</div><br>
+            <a href="https://phonetool.amazon.com/users/johnedwo" target="_blank" style="display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:#fff; background:var(--color-accent); padding:5px 14px; border-radius:8px; text-decoration:none;">PhoneTool →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-col-title">LB Wiki</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Late Binding</a></li>
+        <li><a href="zaz.html">ZAZ Site Info</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Playbooks &amp; Guides</div>
+      <ul class="footer-links">
+        <li><a href="sops.html">Playbook Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="safety.html">Safety</a></li>
+        <li><a href="training.html">Training</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Operations</div>
+      <ul class="footer-links">
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="network.html">Network</a></li>
+        <li><a href="metrics.html">Metrics</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li>
+        <li><a href="resources.html#contacts">Contacts</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

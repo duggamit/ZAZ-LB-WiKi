@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#slots" class="dropdown-item"><span class="icon">🔌</span>Slot ID</a><a href="penrose.html#errors" class="dropdown-item"><span class="icon">❌</span>Error Types</a><a href="penrose.html#segments" class="dropdown-item"><span class="icon">🔗</span>Segments</a><a href="penrose.html#tt" class="dropdown-item"><span class="icon">🎫</span>TT Templates</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link active">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Resources</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#sharepoint"><span class="icon">📁</span>SharePoint</a></li>
+      <li class="sidebar-nav-item"><a href="#global-wikis"><span class="icon">🌍</span>Global LB Wikis</a></li>
+      <li class="sidebar-nav-item"><a href="#policies"><span class="icon">📋</span>Key Policies</a></li>
+      <li class="sidebar-nav-item"><a href="#cm-exemptions"><span class="icon">📝</span>CM Exemptions</a></li>
+      <li class="sidebar-nav-item"><a href="#tools-links"><span class="icon">🛠️</span>Tool Links</a></li>
+      <li class="sidebar-nav-item"><a href="#wiki-pages"><span class="icon">📚</span>Wiki Pages</a></li>
+      <li class="sidebar-nav-item"><a href="#contacts"><span class="icon">📞</span>Contacts</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>🔗 Resources</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Global LB wikis, key policies, SharePoint, CM exemptions, tool links, contacts, and glossary for the ZAZ Late Binding team.</p>
+    </div>
+
+    <!-- SharePoint -->
+    <section class="page-section" id="sharepoint">
+      <h2 class="section-title">📁 SharePoint</h2>
+      <p class="section-subtitle">Central document repository for the Late Binding program</p>
+
+      <div class="card" style="border-top:4px solid var(--color-accent);">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
+          <span style="font-size:40px;">📁</span>
+          <div>
+            <div style="font-weight:800; font-size:18px; margin-bottom:4px;">LB SharePoint Portal</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Central repository for all Late Binding documentation, templates, SOPs, and shared resources</div>
+          </div>
+        </div>
+        <div style="background:#1a2332; border-radius:var(--radius-sm); padding:12px 16px; font-family:var(--font-mono); font-size:13px; color:#a8d8a8; margin-bottom:14px;">
+          https://amazoneur.sharepoint.com/sites/LateBinding/
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="https://amazoneur.sharepoint.com/sites/LateBinding/" target="_blank" class="btn btn-primary btn-sm">📁 Open SharePoint →</a>
+        </div>
+        <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div style="padding:10px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+            <strong>📋 Playbooks &amp; Procedures</strong><br><span style="color:var(--color-text-muted);">All current LB SOPs, templates, and checklists</span>
+          </div>
+          <div style="padding:10px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+            <strong>📊 Metrics &amp; Reports</strong><br><span style="color:var(--color-text-muted);">Weekly dashboards, QBR decks, annual reviews</span>
+          </div>
+          <div style="padding:10px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+            <strong>🎓 Training Materials</strong><br><span style="color:var(--color-text-muted);">KNET course materials, onboarding guides</span>
+          </div>
+          <div style="padding:10px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+            <strong>🏗️ Design Documents</strong><br><span style="color:var(--color-text-muted);">ZAZ71 specs, floor plans, network designs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global LB Wikis -->
+    <section class="page-section" id="global-wikis">
+      <h2 class="section-title">🌍 Global LB Wikis</h2>
+      <p class="section-subtitle">Late Binding wiki pages for other Amazon data center regions — learn from global best practices</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Region</th><th>Site</th><th>Wiki URL</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-info">EMEA</span></td>
+              <td><strong>GPO — Global Program Office</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/GlobalLateBinding/" target="_blank">w.amazon.com/bin/view/GlobalLateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-info">EMEA</span></td>
+              <td><strong>DUB — Dublin, Ireland</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/DUB/LateBinding/" target="_blank">w.amazon.com/bin/view/DUB/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">AMER</span></td>
+              <td><strong>GRU — São Paulo, Brazil</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/GRU/LateBinding/" target="_blank">w.amazon.com/bin/view/GRU/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-active">APAC</span></td>
+              <td><strong>NRT — Tokyo, Japan</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/NRT/LateBinding/" target="_blank">w.amazon.com/bin/view/NRT/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-active">APAC</span></td>
+              <td><strong>SYD — Sydney, Australia</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/SYD/LateBinding/" target="_blank">w.amazon.com/bin/view/SYD/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">AMER</span></td>
+              <td><strong>CMH — Columbus, Ohio</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/CMH/LateBinding/" target="_blank">w.amazon.com/bin/view/CMH/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-info">EMEA</span></td>
+              <td><strong>BER — Berlin, Germany</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/BER/LateBinding/" target="_blank">w.amazon.com/bin/view/BER/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-active">APAC</span></td>
+              <td><strong>KIX — Osaka, Japan</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/KIX/LateBinding/" target="_blank">w.amazon.com/bin/view/KIX/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">AMER</span></td>
+              <td><strong>PHL — Philadelphia, PA</strong></td>
+              <td><a href="https://w.amazon.com/bin/view/PHL/LateBinding/" target="_blank">w.amazon.com/bin/view/PHL/LateBinding/</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-info" style="background:rgba(255,153,0,0.15); color:var(--color-accent); border:1px solid var(--color-accent);">EMEA ★</span></td>
+              <td><strong>ZAZ — Zaragoza, Spain (This Wiki)</strong></td>
+              <td><a href="index.html">index.html (local)</a></td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- Key Policies -->
+    <section class="page-section" id="policies">
+      <h2 class="section-title">📋 Key Policies</h2>
+      <p class="section-subtitle">Mandatory policies and reference documents for LB operations</p>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px,1fr));">
+
+        <div class="card" style="border-top:4px solid #c0392b;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:28px;">📋</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Policy 45088</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Global ISP Cabling Guidelines</div>
+            </div>
+            <span class="badge badge-critical" style="margin-left:auto;">MANDATORY</span>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7; margin-bottom:12px;">
+            The master policy document for all LB cabling work globally. All technicians must read and acknowledge Policy 45088 before performing any LB installation. Covers fiber standards, copper standards, labeling, and testing requirements.
+          </div>
+          <a href="https://policy.amazon.com/policy/45088" target="_blank" class="btn btn-primary btn-sm">📋 View Policy 45088 →</a>
+        </div>
+
+        <div class="card" style="border-top:4px solid #2980b9;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:28px;">🔄</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">DCGS CM Program</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Data Center Global Services Change Management</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7; margin-bottom:12px;">
+            The DCGS Change Management program defines when CM is required for LB work. Includes CM templates, approval workflows, and standfast calendar. LB is exempt from CM for new construction and JITDC sites.
+          </div>
+          <a href="https://w.amazon.com/bin/view/DCGS/ChangeManagement/" target="_blank" class="btn btn-sm" style="background:var(--color-table-alt); color:var(--color-text); border:1px solid var(--color-border);">📄 DCGS CM Program →</a>
+        </div>
+
+        <div class="card" style="border-top:4px solid #e67e22;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:28px;">📅</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Standfast Calendar</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Blocked &amp; Grey Days Schedule</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7; margin-bottom:12px;">
+            The standfast calendar shows blocked days (no changes allowed) and grey days (restricted changes). LB work during standfast periods requires special exemption or is automatically exempt for new construction sites.
+          </div>
+          <a href="https://w.amazon.com/bin/view/DCGS/StandfastCalendar/" target="_blank" class="btn btn-sm" style="background:var(--color-table-alt); color:var(--color-text); border:1px solid var(--color-border);">📅 Standfast Calendar →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CM Exemptions -->
+    <section class="page-section" id="cm-exemptions">
+      <h2 class="section-title">📝 Change Management Exemptions</h2>
+      <p class="section-subtitle">When LB work requires CM and when it is exempt — know this before raising a ticket</p>
+
+      <div class="callout callout-warning" style="margin-bottom:20px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Always Verify Site Classification First</div>
+          <div class="callout-text">CM requirements depend on the site classification. When in doubt, contact your team lead (jesusvil@) before starting work. Performing work without required CM is a compliance violation.</div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Site Type</th><th>CM Required?</th><th>Reason</th><th>Action Required</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>New Construction</strong><br><span style="font-size:12px; color:var(--color-text-muted);">Sites under active build</span></td>
+              <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="width:12px; height:12px; border-radius:50%; background:#27ae60; display:inline-block;"></span>
+                  <span style="font-weight:700; color:#27ae60;">NO CM Required</span>
+                </div>
+              </td>
+              <td>New construction sites are exempt from CM during the build phase. LB work is part of the initial build process.</td>
+              <td>Proceed with LB work. Document in Penrose ticket. No CM ticket needed.</td>
+            </tr>
+            <tr>
+              <td><strong>JITDC Sites</strong><br><span style="font-size:12px; color:var(--color-text-muted);">Just-in-Time Data Centers</span></td>
+              <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="width:12px; height:12px; border-radius:50%; background:#27ae60; display:inline-block;"></span>
+                  <span style="font-weight:700; color:#27ae60;">NO CM Required</span>
+                </div>
+              </td>
+              <td>JITDC sites operate under a streamlined deployment model. LB is a core part of the JITDC process and is pre-approved.</td>
+              <td>Proceed with LB work. Document in Penrose ticket. No CM ticket needed.</td>
+            </tr>
+            <tr>
+              <td><strong>Legacy Sites with Decommissioning</strong><br><span style="font-size:12px; color:var(--color-text-muted);">Active production sites</span></td>
+              <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="width:12px; height:12px; border-radius:50%; background:#c0392b; display:inline-block;"></span>
+                  <span style="font-weight:700; color:#c0392b;">YES — CM Required</span>
+                </div>
+              </td>
+              <td>Legacy sites with active production workloads require CM for any cabling changes. Decommissioning work may affect live services.</td>
+              <td>Raise CM ticket using DCGS CM template. Get approval before starting work. Follow standfast calendar.</td>
+            </tr>
+            <tr>
+              <td><strong>Blocked / Grey Days (Standfast)</strong><br><span style="font-size:12px; color:var(--color-text-muted);">Restricted change periods</span></td>
+              <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="width:12px; height:12px; border-radius:50%; background:#27ae60; display:inline-block;"></span>
+                  <span style="font-weight:700; color:#27ae60;">EXEMPT</span>
+                </div>
+              </td>
+              <td>LB work on new construction and JITDC sites is exempt from standfast restrictions. Standard CM sites must follow standfast rules.</td>
+              <td>New construction / JITDC: proceed normally. Legacy sites: check standfast calendar and get emergency CM approval if needed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-bottom:14px; font-size:15px;">📋 CM Decision Flow</h3>
+        <div style="display:grid; gap:10px;">
+          <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <span style="font-size:20px;">1️⃣</span>
+            <div><strong>Identify site type</strong> — Is this new construction, JITDC, or legacy?</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <span style="font-size:20px;">2️⃣</span>
+            <div><strong>Check standfast calendar</strong> — Is today a blocked or grey day?</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <span style="font-size:20px;">3️⃣</span>
+            <div><strong>Apply exemption table above</strong> — New construction / JITDC = no CM. Legacy = CM required.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <span style="font-size:20px;">4️⃣</span>
+            <div><strong>If unsure</strong> — Contact jesusvil@ before starting work. Never assume exemption.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool Links -->
+    <section class="page-section" id="tools-links">
+      <h2 class="section-title">🛠️ Operational Tool Links</h2>
+      <p class="section-subtitle">Direct links to all LB operational tools — see <a href="tools.html">Tools page</a> for full guides</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Tool</th><th>URL</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>🐀 RATS</strong></td><td><a href="https://rdpm.amazon.com/rack_allocation_tool" target="_blank">rdpm.amazon.com/rack_allocation_tool</a></td><td>Rack Allocation Tool</td></tr>
+            <tr><td><strong>🗄️ RDPM</strong></td><td><a href="https://rdpm.amazon.com" target="_blank">rdpm.amazon.com</a></td><td>Rack &amp; Data Port Manager</td></tr>
+            <tr><td><strong>☁️ CloudForge</strong></td><td><a href="https://cloudforge-build.amazon.com" target="_blank">cloudforge-build.amazon.com</a></td><td>Floor Plans &amp; BOMs</td></tr>
+            <tr><td><strong>🚀 Boost</strong></td><td><a href="https://app.boost.aws.a2z.com/platform" target="_blank">app.boost.aws.a2z.com/platform</a></td><td>Scanning &amp; Workflows</td></tr>
+            <tr><td><strong>🔵 Bruno</strong></td><td><a href="https://bruno.beta.harmony.a2z.com" target="_blank">bruno.beta.harmony.a2z.com</a></td><td>Fiber Path Management</td></tr>
+            <tr><td><strong>🌐 Morpheus</strong></td><td><a href="https://us-east-1.prod.ui.morpheus.networking.aws.dev" target="_blank">us-east-1.prod.ui.morpheus.networking.aws.dev</a></td><td>Cabling Validation</td></tr>
+            <tr><td><strong>🖱️ MICE</strong></td><td><a href="https://mice.corp.amazon.com" target="_blank">mice.corp.amazon.com</a></td><td>Inventory Management</td></tr>
+            <tr><td><strong>📡 NSM ZAZ</strong></td><td><a href="https://nsm-zaz.aka.corp.amazon.com" target="_blank">nsm-zaz.aka.corp.amazon.com</a></td><td>Network State Manager</td></tr>
+            <tr><td><strong>💧 Waterfall</strong></td><td><a href="https://waterfall.corp.amazon.com" target="_blank">waterfall.corp.amazon.com</a></td><td>Cable Length Calculator</td></tr>
+            <tr><td><strong>📱 Mobility</strong></td><td><a href="https://mobility.amazon.com" target="_blank">mobility.amazon.com</a></td><td>Asset Tracking</td></tr>
+            <tr><td><strong>⚓ Argo</strong></td><td><a href="https://aws.argo.ocean-wave.aws.a2z.com" target="_blank">aws.argo.ocean-wave.aws.a2z.com</a></td><td>Delivery Planning</td></tr>
+            <tr><td><strong>🔗 Uplink Harmony</strong></td><td><a href="https://uplink.gamma.harmony.a2z.com/dashboard" target="_blank">uplink.gamma.harmony.a2z.com/dashboard</a></td><td>Uplink Management</td></tr>
+            <tr><td><strong>🤖 Johnny5</strong></td><td><a href="https://johnny5.amazon.com" target="_blank">johnny5.amazon.com</a></td><td>Port Tickets</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Wiki Pages -->
+    <section class="page-section" id="wiki-pages">
+      <h2 class="section-title">📚 Wiki Pages</h2>
+      <p class="section-subtitle">All pages in the ZAZ Late Binding Wiki</p>
+      <div class="card-grid">
+        <a href="index.html" class="nav-card"><span class="nav-card-icon">🏠</span><div class="nav-card-title">Home</div><div class="nav-card-desc">Knowledge hub, stats, timeline, team, quick access tools.</div></a>
+        <a href="about.html" class="nav-card"><span class="nav-card-icon">📖</span><div class="nav-card-title">About LB</div><div class="nav-card-desc">LB overview, before/after, financial impact, global deployment.</div></a>
+        <a href="zaz.html" class="nav-card"><span class="nav-card-icon">🏭</span><div class="nav-card-title">ZAZ Site</div><div class="nav-card-desc">Zaragoza cluster, AZs, ZAZ71 specs, leadership, contacts.</div></a>
+        <a href="sops.html" class="nav-card"><span class="nav-card-icon">📋</span><div class="nav-card-title">Playbooks</div><div class="nav-card-desc">41 SOPs across provisioning, installation, decabling, CM.</div></a>
+        <a href="installation.html" class="nav-card"><span class="nav-card-icon">🔧</span><div class="nav-card-title">Installation</div><div class="nav-card-desc">4 install types, 6-step guide, cable colors, standards.</div></a>
+        <a href="tools.html" class="nav-card"><span class="nav-card-icon">🛠️</span><div class="nav-card-title">Tools</div><div class="nav-card-desc">15 tools, Boost→Morpheus workflow, quick reference.</div></a>
+        <a href="network.html" class="nav-card"><span class="nav-card-icon">🌐</span><div class="nav-card-title">Network</div><div class="nav-card-desc">Link path, network layers, brick types, Penrose segments.</div></a>
+        <a href="penrose.html" class="nav-card"><span class="nav-card-icon">🔷</span><div class="nav-card-title">Penrose</div><div class="nav-card-desc">800Gb optics, slot ID, 4 error types, segment troubleshooting.</div></a>
+        <a href="metrics.html" class="nav-card"><span class="nav-card-icon">📊</span><div class="nav-card-title">Metrics</div><div class="nav-card-desc">KPI dashboard, historical data, Tableau formulas.</div></a>
+        <a href="training.html" class="nav-card"><span class="nav-card-icon">🎓</span><div class="nav-card-title">Training</div><div class="nav-card-desc">KNET courses, 3 curriculum tracks, onboarding timeline.</div></a>
+        <a href="safety.html" class="nav-card"><span class="nav-card-icon">🦺</span><div class="nav-card-title">Safety</div><div class="nav-card-desc">Golden rules, PPE, ESD, fiber safety, working at height.</div></a>
+        <a href="troubleshooting.html" class="nav-card"><span class="nav-card-icon">🔍</span><div class="nav-card-title">Troubleshooting</div><div class="nav-card-desc">Quick reference, decision tree, escalation matrix.</div></a>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="page-section" id="contacts">
+      <h2 class="section-title">📞 Contacts</h2>
+      <p class="section-subtitle">ZAZ Late Binding team contacts</p>
+
+      <!-- Team Email only — member cards live on homepage -->
+      <div style="background:linear-gradient(135deg,rgba(255,153,0,0.12),rgba(255,153,0,0.04)); border:2px solid var(--color-accent); border-radius:var(--radius-md); padding:20px 24px; display:flex; align-items:center; gap:16px;">
+        <span style="font-size:32px;">📧</span>
+        <div>
+          <div style="font-weight:700; font-size:14px; color:var(--color-text); margin-bottom:4px;">ZAZ Late Binding Team</div>
+          <a href="mailto:zaz-lb-all@amazon.es" style="font-size:20px; font-weight:800; color:var(--color-accent); text-decoration:none; font-family:var(--font-mono);">zaz-lb-all@amazon.es</a>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:6px;">Primary contact for all Late Binding operations, questions, and updates · IPS Cabling · Infrastructure Delivery · ZAZ Cluster</div>
+        </div>
+      </div>
+      <div class="callout callout-info" style="margin-top:16px;">
+        <span class="callout-icon">👥</span>
+        <div class="callout-content">
+          <div class="callout-title">Meet the Team</div>
+          <div class="callout-text">Full team member profiles (managers and team leads) are available on the <a href="index.html#team" style="color:var(--color-accent); font-weight:600;">homepage</a>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="resources.html#contacts">Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

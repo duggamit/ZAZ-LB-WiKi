@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    /* Golden Rules — Never */
+    .golden-never {
+      background: linear-gradient(135deg, #fadbd8, #f9ebea);
+      border: 1px solid #e74c3c;
+      border-left: 5px solid #c0392b;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all var(--transition);
+    }
+    .golden-never:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    [data-theme="dark"] .golden-never { background: rgba(192,57,43,0.15); }
+
+    /* Golden Rules — Always */
+    .golden-always {
+      background: linear-gradient(135deg, #d5f5e3, #eafaf1);
+      border: 1px solid #27ae60;
+      border-left: 5px solid #1d8348;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all var(--transition);
+    }
+    .golden-always:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    [data-theme="dark"] .golden-always { background: rgba(29,131,72,0.15); }
+
+    .golden-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .golden-text { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .golden-sub { font-size: 12px; font-weight: 400; color: var(--color-text-muted); margin-top: 3px; }
+
+    /* Tool cards */
+    .tool-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+    .tool-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--color-accent); }
+    .tool-card-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+    .tool-card-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .tool-card-desc { font-size: 12px; color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link active">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a><a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><a href="sops.html">Playbooks</a><span class="separator">›</span><span class="current">Safety</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#golden-rules"><span class="icon">🥇</span>Golden Rules</a></li>
+      <li class="sidebar-nav-item"><a href="#ppe"><span class="icon">🥽</span>PPE Requirements</a></li>
+      <li class="sidebar-nav-item"><a href="#esd"><span class="icon">⚡</span>ESD Procedures</a></li>
+      <li class="sidebar-nav-item"><a href="#fiber-safety"><span class="icon">💡</span>Fiber Safety</a></li>
+      <li class="sidebar-nav-item"><a href="#working-height"><span class="icon">🪜</span>Working at Height</a></li>
+      <li class="sidebar-nav-item"><a href="#tools-grid"><span class="icon">🧰</span>Tools &amp; Equipment</a></li>
+      <li class="sidebar-nav-item"><a href="#emergency"><span class="icon">🚨</span>Emergency Procedures</a></li>
+      <li class="sidebar-nav-item"><a href="#reporting"><span class="icon">📝</span>Incident Reporting</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:24px;">
+      <h1>🦺 Safety SOP</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Safety procedures for ZAZ Late Binding operations — revised April 2026. All technicians must know these rules before performing any LB work.</p>
+    </div>
+
+    <!-- Emergency Banner -->
+    <div style="background:linear-gradient(135deg,#c0392b,#922b21); border-radius:var(--radius-md); padding:16px 24px; margin-bottom:28px; display:flex; align-items:center; gap:16px; color:#fff;">
+      <span style="font-size:32px; flex-shrink:0;">🚨</span>
+      <div>
+        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Emergency Numbers — Know These Before You Start</div>
+        <div style="display:flex; gap:24px; flex-wrap:wrap; font-size:14px;">
+          <span>🚑 <strong>Spain Emergency:</strong> 112</span>
+          <span>🔒 <strong>Site Security:</strong> ext. 5555</span>
+          <span>👔 <strong>Cluster Manager:</strong> molierne@</span>
+          <span>🏥 <strong>Hospital:</strong> H.U. Miguel Servet, Zaragoza</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Golden Rules -->
+    <section class="page-section" id="golden-rules">
+      <h2 class="section-title">🥇 Golden Rules</h2>
+      <p class="section-subtitle">Non-negotiable safety rules — violation results in immediate work stoppage</p>
+
+      <!-- NEVER Rules -->
+      <div style="margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <div style="width:32px; height:32px; border-radius:50%; background:#c0392b; color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">✗</div>
+          <h3 style="font-size:16px; color:#c0392b; margin:0;">NEVER — Absolute Prohibitions</h3>
+        </div>
+        <div style="display:grid; gap:10px;">
+
+          <div class="golden-never">
+            <span class="golden-icon">🔌</span>
+            <div>
+              <div class="golden-text" style="color:#c0392b;">Never disconnect an active link without DCO/NRE authorization</div>
+              <div class="golden-sub">Any port showing active link lights is potentially carrying live production traffic. Disconnecting without authorization can cause customer-impacting outages. Always follow the Occupied Port Procedure.</div>
+            </div>
+          </div>
+
+          <div class="golden-never">
+            <span class="golden-icon">🤏</span>
+            <div>
+              <div class="golden-text" style="color:#c0392b;">Never pull a fiber cable by the connector</div>
+              <div class="golden-sub">Always grip the cable body, not the connector. Pulling by the connector damages the ferrule, causes insertion loss, and may break the fiber. Use the pull tab or cable body only.</div>
+            </div>
+          </div>
+
+          <div class="golden-never">
+            <span class="golden-icon">🗑️</span>
+            <div>
+              <div class="golden-text" style="color:#c0392b;">Never leave fiber debris on the floor or work surface</div>
+              <div class="golden-sub">Fiber glass fragments are invisible, extremely sharp, and can penetrate skin. Always use a black fiber debris mat. Collect all fragments and dispose in a sealed container. Never blow fiber debris away.</div>
+            </div>
+          </div>
+
+          <div class="golden-never">
+            <span class="golden-icon">👆</span>
+            <div>
+              <div class="golden-text" style="color:#c0392b;">Never touch fiber ferrules or connector end-faces</div>
+              <div class="golden-sub">Skin oils contaminate fiber end-faces and cause signal loss. Always use dust caps when not connected. Use fiber inspection scope and cleaning tools — never fingers. Even gloved hands can contaminate ferrules.</div>
+            </div>
+          </div>
+
+          <div class="golden-never">
+            <span class="golden-icon">👁️</span>
+            <div>
+              <div class="golden-text" style="color:#c0392b;">Never look directly into a fiber end or active port</div>
+              <div class="golden-sub">Optical transceivers emit invisible infrared laser light that can permanently damage your eyes. Always treat all fiber as potentially active. Use a fiber inspection scope or optical power meter — never the naked eye.</div>
+            </div>
+          </div>
+
+          <div class="golden-never">
+            <span class="golden-icon">🪜</span>
+            <div>
+              <div class="golden-text" style="color:#c0392b;">Never work at height without completing required training</div>
+              <div class="golden-sub">MEWP certification, full harness certification, and ladder checklist must be current before any work above 2m. No exceptions — not even for "quick" tasks. Falls are the leading cause of serious injury in data centers.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ALWAYS Rules -->
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <div style="width:32px; height:32px; border-radius:50%; background:#1d8348; color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">✓</div>
+          <h3 style="font-size:16px; color:#1d8348; margin:0;">ALWAYS — Mandatory Practices</h3>
+        </div>
+        <div style="display:grid; gap:10px;">
+
+          <div class="golden-always">
+            <span class="golden-icon">🔌</span>
+            <div>
+              <div class="golden-text" style="color:#1d8348;">Always use a pulling-eye for long fiber runs</div>
+              <div class="golden-sub">For any fiber run requiring pulling through conduit or over long distances, use an approved pulling-eye attachment. This distributes tension evenly and prevents connector damage. Never exceed the cable's minimum bend radius during pulling.</div>
+            </div>
+          </div>
+
+          <div class="golden-always">
+            <span class="golden-icon">🔄</span>
+            <div>
+              <div class="golden-text" style="color:#1d8348;">Always use bend radius protection at corners and turns</div>
+              <div class="golden-sub">Install bend radius protectors at all 90-degree turns in cable trays. Minimum bend radius: 30mm for LC patch cables, 50mm for trunk cables. Tight bends cause micro-bending losses and long-term fiber degradation.</div>
+            </div>
+          </div>
+
+          <div class="golden-always">
+            <span class="golden-icon">👥</span>
+            <div>
+              <div class="golden-text" style="color:#1d8348;">Always use 2-person verification before any disconnection</div>
+              <div class="golden-sub">Two technicians must independently verify the rack ID, port assignment, and NSM traffic state before any cable is disconnected. One person reads, the other confirms. Document both names in the Penrose ticket.</div>
+            </div>
+          </div>
+
+          <div class="golden-always">
+            <span class="golden-icon">📝</span>
+            <div>
+              <div class="golden-text" style="color:#1d8348;">Always document all actions in the Penrose ticket</div>
+              <div class="golden-sub">Every action taken — including inspections, test results, deviations from plan, and any issues encountered — must be documented in the Penrose ticket with timestamp and technician alias. This creates the audit trail required for compliance.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PPE Requirements -->
+    <section class="page-section" id="ppe">
+      <h2 class="section-title">🥽 PPE Requirements</h2>
+      <p class="section-subtitle">Personal Protective Equipment — updated April 2026</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>PPE Item</th><th>When Required</th><th>Standard</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>🥽 Safety Glasses</td><td>All fiber work, overhead work</td><td>EN ISO 16321 / ANSI Z87.1</td><td><span class="badge badge-critical">Mandatory</span></td></tr>
+            <tr><td>⚡ ESD Wrist Strap</td><td>All hardware handling</td><td>EN 61340-5-1</td><td><span class="badge badge-critical">Mandatory</span></td></tr>
+            <tr><td>👟 ESD Footwear</td><td>All data hall work</td><td>EN ISO 20345</td><td><span class="badge badge-critical">Mandatory</span></td></tr>
+            <tr><td>🔦 Laser Safety Glasses</td><td>Working with active fiber / live optics</td><td>EN 207 / EN 208</td><td><span class="badge badge-critical">Mandatory</span></td></tr>
+            <tr><td>🦺 Hi-Vis Vest</td><td>Active construction zones, MEWP operations</td><td>EN ISO 20471</td><td><span class="badge badge-warning">Zone Dependent</span></td></tr>
+            <tr><td>🪢 Full Harness</td><td>MEWP operations, work at height &gt;2m</td><td>EN 361</td><td><span class="badge badge-critical">Mandatory (height)</span></td></tr>
+            <tr><td>🧤 ESD Gloves</td><td>Transceiver and optics handling</td><td>EN 61340-5-1</td><td><span class="badge badge-warning">Recommended</span></td></tr>
+            <tr><td>🧤 Cut-Resistant Gloves</td><td>Handling fiber glass strands</td><td>EN 388 Level 3</td><td><span class="badge badge-warning">Recommended</span></td></tr>
+            <tr><td>😷 Dust Mask</td><td>Dusty environments, fiber cleaning</td><td>FFP2 / N95</td><td><span class="badge badge-warning">Situational</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ESD Procedures -->
+    <section class="page-section" id="esd">
+      <h2 class="section-title">⚡ ESD Procedures</h2>
+      <p class="section-subtitle">Electrostatic Discharge prevention — critical for protecting sensitive hardware</p>
+      <div class="callout callout-danger">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-content">
+          <div class="callout-title">ESD Can Destroy Hardware Invisibly</div>
+          <div class="callout-text">A single ESD event can permanently damage transceivers and NICs — often without visible damage. ESD damage may not manifest immediately, causing intermittent failures weeks later. <strong>Always follow ESD procedures without exception.</strong></div>
+        </div>
+      </div>
+      <div class="accordion" style="margin-top:20px;">
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>🔌</span> Wrist Strap Procedure</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Test wrist strap with tester before each use — must show green/pass</li>
+              <li>Connect wrist strap to designated ground point (yellow/green socket)</li>
+              <li>Wear strap on bare skin — not over clothing or gloves</li>
+              <li>Verify connection is secure before handling any hardware</li>
+              <li>Do not stretch or kink the coiled cord</li>
+              <li><strong>Replace immediately if tester shows fail</strong> — do not continue work</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>📦</span> Hardware Handling</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Keep all hardware in ESD bags until moment of installation</li>
+              <li>Never place hardware on non-ESD surfaces (cardboard, plastic, clothing)</li>
+              <li>Use ESD mat when working on a bench</li>
+              <li>Hold PCBs by edges — never touch component surfaces</li>
+              <li>Never touch transceiver optical surfaces or electrical contacts</li>
+              <li>Return unused hardware to ESD bag immediately</li>
+              <li>Document any suspected ESD event — do not install potentially damaged hardware</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>🏢</span> ESD Protected Areas (EPAs) in ZAZ</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <p style="margin-bottom:12px;">All ZAZ data halls are designated ESD Protected Areas (EPAs). Rules in all EPAs:</p>
+            <ul style="padding-left:20px; line-height:2;">
+              <li>ESD footwear or heel straps required at all times</li>
+              <li>ESD wrist strap required when handling hardware</li>
+              <li>No regular plastic bags or packaging in EPAs</li>
+              <li>ESD floor mats at all workstations</li>
+              <li>Humidity maintained at 40–60% RH to reduce static buildup</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fiber Safety -->
+    <section class="page-section" id="fiber-safety">
+      <h2 class="section-title">💡 Fiber Optic Safety</h2>
+      <p class="section-subtitle">Safety procedures specific to optical fiber work</p>
+      <div class="card-grid-2">
+        <div class="card" style="border-top:4px solid var(--color-danger);">
+          <span class="card-icon">🚫</span>
+          <div class="card-title" style="color:var(--color-danger);">Never Do</div>
+          <ul style="padding-left:16px; line-height:1.9; font-size:13.5px; color:var(--color-danger);">
+            <li>Look directly into a fiber end or connector</li>
+            <li>Look into an active fiber port without laser safety glasses</li>
+            <li>Touch fiber glass fragments with bare hands</li>
+            <li>Eat or drink near fiber work areas</li>
+            <li>Leave fiber fragments on the floor</li>
+            <li>Use LC cleaning tools on MPO/MTP connectors</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid var(--color-success);">
+          <span class="card-icon">✅</span>
+          <div class="card-title" style="color:var(--color-success);">Always Do</div>
+          <ul style="padding-left:16px; line-height:1.9; font-size:13.5px; color:var(--color-success);">
+            <li>Wear safety glasses when working with fiber</li>
+            <li>Use fiber inspection scope — never naked eye</li>
+            <li>Collect fiber fragments on black mat, dispose in sealed container</li>
+            <li>Cap unused fiber ends with dust caps immediately</li>
+            <li>Verify fiber is dark before inspection without laser glasses</li>
+            <li>Use correct cleaning tool for each connector type</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout callout-danger" style="margin-top:20px;">
+        <span class="callout-icon">🔴</span>
+        <div class="callout-content">
+          <div class="callout-title">Laser Hazard — Class 1 to Class 3B</div>
+          <div class="callout-text">Optical transceivers emit invisible infrared laser light. Even Class 1 lasers can cause eye damage if viewed through optical instruments. <strong>Always treat all fiber as potentially active.</strong> Use an optical power meter or visual fault locator to verify fiber is dark before working without laser safety glasses.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working at Height -->
+    <section class="page-section" id="working-height">
+      <h2 class="section-title">🪜 Working at Height</h2>
+      <p class="section-subtitle">Requirements for all work above floor level in ZAZ data halls</p>
+
+      <div class="callout callout-danger" style="margin-bottom:24px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Complete Training Before Working at Height</div>
+          <div class="callout-text">No technician may work at height without current MEWP certification, full harness certification, and ladder checklist completion. See <a href="training.html#safety-training">Training page</a> for certification details. <a href="https://w.amazon.com/bin/view/ZAZ/HealthAndSafety/MEWPGoldenRules" target="_blank" style="font-weight:700;">📋 MEWP Golden Rules →</a></div>
+        </div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px,1fr));">
+
+        <div class="card" style="border-left:4px solid #2980b9;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span style="font-size:28px;">🪜</span>
+            <div style="font-weight:700; font-size:15px;">Ladder Use</div>
+          </div>
+          <ul style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+            <li>Inspect ladder before each use — check for damage</li>
+            <li>Position at correct angle (75° from horizontal)</li>
+            <li>Maintain 3-point contact at all times</li>
+            <li>Never stand on top two rungs</li>
+            <li>Never carry tools in hands — use tool belt</li>
+            <li>Spotter required for ladders &gt;3m</li>
+            <li>Never use ladder on uneven or wet surfaces</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-left:4px solid #c0392b;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span style="font-size:28px;">🚜</span>
+            <div style="font-weight:700; font-size:15px;">MEWP (Scissor/Boom Lift)</div>
+          </div>
+          <ul style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+            <li>MEWP certification required — no exceptions</li>
+            <li>Full harness and lanyard required at all times</li>
+            <li>Pre-use inspection checklist must be completed</li>
+            <li>Never exceed rated load capacity</li>
+            <li>Ground spotter required during all MEWP operations</li>
+            <li>Never operate near live electrical equipment</li>
+            <li>Lower platform before moving MEWP</li>
+          </ul>
+          <div style="margin-top:12px;">
+            <a href="https://w.amazon.com/bin/view/ZAZ/HealthAndSafety/MEWPGoldenRules" target="_blank" style="font-size:12px; color:var(--color-accent); font-weight:600;">📋 ZAZ MEWP Golden Rules →</a>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid #27ae60;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span style="font-size:28px;">🪢</span>
+            <div style="font-weight:700; font-size:15px;">Full Harness Requirements</div>
+          </div>
+          <ul style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+            <li>Inspect harness before each use — check all webbing and buckles</li>
+            <li>Correct donning: all straps snug, no twists</li>
+            <li>Connect lanyard to designated anchor point only</li>
+            <li>Maximum free-fall distance: 1.8m</li>
+            <li>Never connect to non-rated anchor points</li>
+            <li>Annual recertification required</li>
+            <li>Replace harness after any fall event — even if no visible damage</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tools & Equipment Grid -->
+    <section class="page-section" id="tools-grid">
+      <h2 class="section-title">🧰 Tools &amp; Equipment</h2>
+      <p class="section-subtitle">Standard tools used in ZAZ LB operations — inspect before each use</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap:14px;">
+
+        <div class="tool-card">
+          <span class="tool-card-icon">🪜</span>
+          <div class="tool-card-name">Ladder</div>
+          <div class="tool-card-desc">Fibreglass, non-conductive. Inspect before use. 3-point contact rule.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">✂️</span>
+          <div class="tool-card-name">Scissors</div>
+          <div class="tool-card-desc">Cable cutting and Velcro tie trimming. Keep blade guard on when not in use.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">🪢</span>
+          <div class="tool-card-name">Velcro Ties</div>
+          <div class="tool-card-desc">White for fiber ID, standard for copper. Never use permanent zip ties on active cables.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">🔩</span>
+          <div class="tool-card-name">Drill</div>
+          <div class="tool-card-desc">For rack mounting only. Check for hidden cables before drilling. Eye protection mandatory.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">📏</span>
+          <div class="tool-card-name">Tape Measure</div>
+          <div class="tool-card-desc">Measure cable run distances. Verify against CloudForge floor plan calculations.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">🌟</span>
+          <div class="tool-card-name">Glow Rods</div>
+          <div class="tool-card-desc">Fibre-glass rods for pulling cables through conduit and overhead trays.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">🧰</span>
+          <div class="tool-card-name">Tool Bag</div>
+          <div class="tool-card-desc">Keep all tools in bag when not in use. Never leave tools on cable trays or rack tops.</div>
+        </div>
+
+        <div class="tool-card">
+          <span class="tool-card-icon">🔗</span>
+          <div class="tool-card-name">Pulling-Eye</div>
+          <div class="tool-card-desc">Attach to fiber cable for long pulls. Distributes tension evenly. Prevents connector damage.</div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-info" style="margin-top:20px;">
+        <span class="callout-icon">🔍</span>
+        <div class="callout-content">
+          <div class="callout-title">Tool Inspection</div>
+          <div class="callout-text">Inspect all tools before each use. Damaged or defective tools must be removed from service immediately and tagged "DO NOT USE". Report damaged tools to your team lead. Never use improvised tools or substitute non-approved equipment.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Procedures -->
+    <section class="page-section" id="emergency">
+      <h2 class="section-title">🚨 Emergency Procedures</h2>
+      <p class="section-subtitle">Know these before you start work — every time</p>
+      <div class="card-grid-2">
+        <div class="card" style="border-left:4px solid var(--color-danger);">
+          <span class="card-icon">🔥</span>
+          <div class="card-title">Fire Emergency</div>
+          <div class="card-desc">
+            <ol style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+              <li><strong>Activate</strong> nearest fire alarm pull station</li>
+              <li><strong>Evacuate</strong> via nearest emergency exit</li>
+              <li><strong>Call</strong> 112 (Spain emergency services)</li>
+              <li><strong>Muster</strong> at designated assembly point</li>
+              <li><strong>Do not re-enter</strong> until all-clear given by fire service</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--color-warning);">
+          <span class="card-icon">⚡</span>
+          <div class="card-title">Electrical Incident</div>
+          <div class="card-desc">
+            <ol style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+              <li><strong>Do not touch</strong> person if still in contact with electricity</li>
+              <li><strong>Isolate</strong> power source if safe to do so</li>
+              <li><strong>Call</strong> 112 immediately</li>
+              <li><strong>Call</strong> site security: ext. 5555</li>
+              <li><strong>Do not move</strong> injured person unless in immediate danger</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--color-info);">
+          <span class="card-icon">🏥</span>
+          <div class="card-title">Medical Emergency</div>
+          <div class="card-desc">
+            <ol style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+              <li><strong>Call</strong> 112 for ambulance</li>
+              <li><strong>Call</strong> site security: ext. 5555</li>
+              <li><strong>Stay</strong> with the person — do not leave alone</li>
+              <li><strong>Apply</strong> first aid if trained</li>
+              <li><strong>AED</strong> locations: Main entrance, each data hall entrance</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--color-success);">
+          <span class="card-icon">🪜</span>
+          <div class="card-title">Fall from Height</div>
+          <div class="card-desc">
+            <ol style="padding-left:16px; line-height:1.8; font-size:13.5px;">
+              <li><strong>Call</strong> 112 immediately — do not move the person</li>
+              <li><strong>Call</strong> site security: ext. 5555</li>
+              <li><strong>Secure</strong> the area — prevent others from approaching</li>
+              <li><strong>Do not remove</strong> harness or move person until medics arrive</li>
+              <li><strong>Preserve</strong> the scene for investigation</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Incident Reporting -->
+    <section class="page-section" id="reporting">
+      <h2 class="section-title">📝 Incident Reporting</h2>
+      <p class="section-subtitle">All incidents, near-misses, and unsafe conditions must be reported</p>
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-content">
+          <div class="callout-title">Report Everything — No Blame Culture</div>
+          <div class="callout-text">All incidents, near-misses, and unsafe conditions must be reported — even if no injury occurred. Near-miss reporting is especially important as it prevents future incidents. There is no blame for good-faith reporting. Failure to report is a disciplinary matter.</div>
+        </div>
+      </div>
+      <div class="workflow-steps" style="gap:16px; margin-top:20px;">
+        <div class="workflow-step"><div class="step-number">1</div><div class="step-title">Immediate Response</div><div class="step-desc">Ensure safety of all personnel. Call 112 if medical attention needed. Notify site security (ext. 5555). Preserve the scene.</div></div>
+        <div class="workflow-step"><div class="step-number">2</div><div class="step-title">Notify Supervisor</div><div class="step-desc">Notify your direct supervisor immediately — within 1 hour of any incident. Do not wait until end of shift.</div></div>
+        <div class="workflow-step"><div class="step-number">3</div><div class="step-title">Complete Report</div><div class="step-desc">Complete the Amazon Safety Incident Report within 24 hours. Include: what happened, when, where, who was involved, contributing factors.</div></div>
+        <div class="workflow-step"><div class="step-number">4</div><div class="step-title">Investigation</div><div class="step-desc">Supervisor conducts root cause analysis. Corrective actions identified and implemented. Lessons learned shared with team.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

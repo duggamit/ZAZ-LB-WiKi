@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .link-path-node {
+      background: var(--color-card-bg);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      text-align: center;
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+    .link-path-node-title { font-weight: 700; font-size: 13px; color: var(--color-accent); }
+    .link-path-node-sub { font-size: 11px; color: var(--color-text-muted); margin-top: 3px; }
+    .link-path-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 6px;
+      flex-shrink: 0;
+    }
+    .link-path-arrow-line { width: 36px; height: 2px; background: var(--color-accent); }
+    .link-path-arrow-label { font-size: 10px; color: var(--color-text-muted); margin-top: 3px; white-space: nowrap; }
+    .brick-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border-left: 4px solid var(--color-accent);
+      transition: all var(--transition);
+    }
+    .brick-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .brick-name { font-weight: 800; font-size: 15px; color: var(--color-accent); margin-bottom: 4px; }
+    .brick-model { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link active">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#slots" class="dropdown-item"><span class="icon">🔌</span>Slot ID</a><a href="penrose.html#errors" class="dropdown-item"><span class="icon">❌</span>Error Types</a><a href="penrose.html#segments" class="dropdown-item"><span class="icon">🔗</span>Segments</a><a href="penrose.html#tt" class="dropdown-item"><span class="icon">🎫</span>TT Templates</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Network</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#link-path"><span class="icon">🔗</span>Link Path</a></li>
+      <li class="sidebar-nav-item"><a href="#layers"><span class="icon">🏗️</span>Network Layers</a></li>
+      <li class="sidebar-nav-item"><a href="#bricks"><span class="icon">🧱</span>Brick Types</a></li>
+      <li class="sidebar-nav-item"><a href="#penrose-path"><span class="icon">🔷</span>Penrose 3-Segment Path</a></li>
+      <li class="sidebar-nav-item"><a href="#fiber-types"><span class="icon">💡</span>Fiber Types</a></li>
+      <li class="sidebar-nav-item"><a href="#transceivers"><span class="icon">📡</span>Transceivers</a></li>
+      <li class="sidebar-nav-item"><a href="#naming"><span class="icon">🏷️</span>Naming Conventions</a></li>
+      <li class="sidebar-nav-item"><a href="#testing"><span class="icon">🔬</span>Testing Standards</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>🌐 Network Infrastructure</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">ZAZ network architecture, link paths, brick types, Penrose 3-segment path, fiber standards, and cabling specifications for Late Binding operations.</p>
+    </div>
+
+    <!-- Link Path -->
+    <section class="page-section" id="link-path">
+      <h2 class="section-title">🔗 Link Path</h2>
+      <p class="section-subtitle">The complete physical path from TOR switch to server rack — every hop in the LB cabling chain</p>
+
+      <div class="card" style="overflow-x:auto; margin-bottom:20px;">
+        <h3 style="margin-bottom:16px; font-size:15px;">📐 Standard LB Link Path</h3>
+        <div style="display:flex; align-items:center; gap:0; padding:16px 0; overflow-x:auto;">
+
+          <div class="link-path-node">
+            <div class="link-path-node-title">TOR</div>
+            <div class="link-path-node-sub">Top-of-Rack Switch</div>
+          </div>
+          <div class="link-path-arrow">
+            <div style="display:flex; align-items:center;"><div class="link-path-arrow-line"></div><span style="color:var(--color-accent); font-size:12px;">▶</span></div>
+            <div class="link-path-arrow-label">LC fiber</div>
+          </div>
+          <div class="link-path-node" style="border-color:#2980b9;">
+            <div class="link-path-node-title" style="color:#2980b9;">Rack Patch Panel</div>
+            <div class="link-path-node-sub">MPO/LC panel</div>
+          </div>
+          <div class="link-path-arrow">
+            <div style="display:flex; align-items:center;"><div class="link-path-arrow-line"></div><span style="color:var(--color-accent); font-size:12px;">▶</span></div>
+            <div class="link-path-arrow-label">Long fiber run</div>
+          </div>
+          <div class="link-path-node" style="border-color:#8e44ad;">
+            <div class="link-path-node-title" style="color:#8e44ad;">Brick Patch Panel</div>
+            <div class="link-path-node-sub">Left coupler</div>
+          </div>
+          <div class="link-path-arrow">
+            <div style="display:flex; align-items:center;"><div class="link-path-arrow-line"></div><span style="color:var(--color-accent); font-size:12px;">▶</span></div>
+            <div class="link-path-arrow-label">Coupler</div>
+          </div>
+          <div class="link-path-node" style="border-color:#8e44ad;">
+            <div class="link-path-node-title" style="color:#8e44ad;">Right Coupler</div>
+            <div class="link-path-node-sub">Brick side</div>
+          </div>
+          <div class="link-path-arrow">
+            <div style="display:flex; align-items:center;"><div class="link-path-arrow-line"></div><span style="color:var(--color-accent); font-size:12px;">▶</span></div>
+            <div class="link-path-arrow-label">Short patch</div>
+          </div>
+          <div class="link-path-node" style="border-color:#27ae60;">
+            <div class="link-path-node-title" style="color:#27ae60;">Euclid Brick</div>
+            <div class="link-path-node-sub">Server NIC</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:12px; font-size:14px;">📋 Path Components</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Component</th><th>Description</th><th>Cable Type</th></tr></thead>
+              <tbody>
+                <tr><td><strong>TOR</strong></td><td>Top-of-Rack switch — network access layer</td><td>LC port</td></tr>
+                <tr><td><strong>Rack Patch Panel</strong></td><td>Intermediate patch panel in the rack</td><td>LC/MPO</td></tr>
+                <tr><td><strong>Long Fiber Run</strong></td><td>Overhead tray run to brick location</td><td>OM4 / OS2</td></tr>
+                <tr><td><strong>Brick Patch Panel</strong></td><td>Left coupler panel at brick chassis</td><td>LC coupler</td></tr>
+                <tr><td><strong>Right Coupler</strong></td><td>Coupler connecting to brick NIC</td><td>LC coupler</td></tr>
+                <tr><td><strong>Euclid Brick</strong></td><td>Server brick — final destination</td><td>LC NIC port</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px; font-size:14px;">⚡ LB Responsibility</h3>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.9;">
+            The Late Binding team is responsible for installing the <strong>long fiber run</strong> from the rack patch panel to the brick patch panel — this is the deferred cabling that gives LB its name.<br><br>
+            The TOR-to-rack-panel connection and the brick-internal connections are typically pre-installed. LB installs the critical middle segment just-in-time before rack deployment.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Network Layers -->
+    <section class="page-section" id="layers">
+      <h2 class="section-title">🏗️ Network Layers</h2>
+      <p class="section-subtitle">The four-layer network hierarchy in ZAZ data halls</p>
+
+      <div style="display:grid; gap:12px;">
+
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:5px solid #c0392b;">
+          <div style="width:48px; height:48px; border-radius:50%; background:#c0392b; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; text-align:center; line-height:1.2;">BFC</div>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:3px;">Backbone — BFC (Build-for-Capacity)</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">The highest layer of the network fabric. BFC spine connections are the primary target for Late Binding deferral — 50% BFC spine target. Pre-built capacity that is connected just-in-time.</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;"><span class="badge badge-critical">LB Target</span></div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:5px solid #8e44ad;">
+          <div style="width:48px; height:48px; border-radius:50%; background:#8e44ad; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; text-align:center; line-height:1.2;">Spine</div>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:3px;">Spine — Euclid Spine</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">High-capacity spine switches providing full-mesh connectivity between all leaf/aggregation switches. 400G/800G backbone. Penrose 800Gb optics used at this layer in next-gen data halls.</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;"><span class="badge badge-info">Penrose</span></div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:5px solid #2980b9;">
+          <div style="width:48px; height:48px; border-radius:50%; background:#2980b9; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; text-align:center; line-height:1.2;">Agg</div>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:3px;">Aggregation — Euclid Brick</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Euclid Brick switches aggregate traffic from multiple server racks. Multiple Euclid Brick models exist (1.0, 2.0, 3.2T, 12.8T, 51.2T) with different capacities. LB installs the fiber connecting server racks to Euclid Bricks.</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;"><span class="badge badge-active">LB Work</span></div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:5px solid #27ae60;">
+          <div style="width:48px; height:48px; border-radius:50%; background:#27ae60; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; text-align:center; line-height:1.2;">TOR</div>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:3px;">Access — TOR (Top-of-Rack)</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Top-of-Rack switches provide direct server connectivity. 25G/100G downlinks to servers. LB installs the fiber from TOR to server racks. This is the most common LB installation type.</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;"><span class="badge badge-active">LB Work</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Brick Types -->
+    <section class="page-section" id="bricks">
+      <h2 class="section-title">🧱 Euclid Brick Types</h2>
+      <p class="section-subtitle">Server brick models deployed in ZAZ data halls — each requires specific cabling</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:14px;">
+
+        <div class="brick-card">
+          <div class="brick-name">Euclid 1.0</div>
+          <div class="brick-model">EUCLID-48-BR</div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Ports:</strong> 48 server ports<br>
+            <strong>Uplink:</strong> Standard 25G/100G<br>
+            <strong>Fiber:</strong> OM4 multimode<br>
+            <strong>Connector:</strong> LC duplex
+          </div>
+        </div>
+
+        <div class="brick-card" style="border-left-color:#2980b9;">
+          <div class="brick-name" style="color:#2980b9;">Euclid 2.0</div>
+          <div class="brick-model">EUCLID2.0-32-BR-GF</div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Ports:</strong> 32 server ports<br>
+            <strong>Uplink:</strong> 100G enhanced<br>
+            <strong>Fiber:</strong> OM4 / OS2<br>
+            <strong>Connector:</strong> LC duplex / MPO
+          </div>
+        </div>
+
+        <div class="brick-card" style="border-left-color:#27ae60;">
+          <div class="brick-name" style="color:#27ae60;">3.2T Brick</div>
+          <div class="brick-model">3.2T capacity</div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Capacity:</strong> 3.2 Tbps<br>
+            <strong>Uplink:</strong> 400G<br>
+            <strong>Fiber:</strong> OS2 singlemode<br>
+            <strong>Connector:</strong> LC / MPO-16
+          </div>
+        </div>
+
+        <div class="brick-card" style="border-left-color:#8e44ad;">
+          <div class="brick-name" style="color:#8e44ad;">12.8T Brick</div>
+          <div class="brick-model">12.8T capacity</div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Capacity:</strong> 12.8 Tbps<br>
+            <strong>Uplink:</strong> 400G / 800G<br>
+            <strong>Fiber:</strong> OS2 singlemode<br>
+            <strong>Connector:</strong> MPO-16 / MPO-32
+          </div>
+        </div>
+
+        <div class="brick-card" style="border-left-color:#c0392b;">
+          <div class="brick-name" style="color:#c0392b;">51.2T Brick</div>
+          <div class="brick-model">51.2T capacity</div>
+          <div style="font-size:13px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Capacity:</strong> 51.2 Tbps<br>
+            <strong>Uplink:</strong> 800Gb Penrose<br>
+            <strong>Fiber:</strong> OS2 singlemode<br>
+            <strong>Connector:</strong> MPO (Penrose slots)
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-warning" style="margin-top:16px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Always Verify Brick Type Before Installation</div>
+          <div class="callout-text">Different brick types require different fiber types, connector types, and transceiver specifications. Always verify the brick model in CloudForge before staging materials. Using the wrong fiber type or transceiver will result in a failed Morpheus validation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penrose 3-Segment Path -->
+    <section class="page-section" id="penrose-path">
+      <h2 class="section-title">🔷 Penrose 3-Segment Path</h2>
+      <p class="section-subtitle">The three physical segments of a Penrose 800Gb connection — see <a href="penrose.html">Penrose page</a> for full troubleshooting guide</p>
+
+      <div style="display:grid; gap:12px;">
+        <div style="display:flex; gap:16px; padding:16px 20px; background:rgba(41,128,185,0.06); border:2px solid #2980b9; border-radius:var(--radius-md);">
+          <div style="width:36px; height:36px; border-radius:50%; background:#2980b9; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; color:#2980b9; margin-bottom:4px;">Segment 1 — Tile MPO → Bridges → TDF MPO</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Bridge cables connect the tile MPO port to the TDF (Top Distribution Frame) patch panel. MMC/MPO breakout: 4 breakouts × 18 connectors = 72 per rack unit. Labels: BO1–BO4, connectors 1–18.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; padding:16px 20px; background:rgba(142,68,173,0.06); border:2px solid #8e44ad; border-radius:var(--radius-md);">
+          <div style="width:36px; height:36px; border-radius:50%; background:#8e44ad; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; color:#8e44ad; margin-bottom:4px;">Segment 2 — TDF MPO → Trunk → SDF MPO</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Vendor trunk cable runs between TDF (8+8 1U panel) and SDF (4+4 1U panel). This is the longest segment and most common failure point. TDF-SDF broken trunk TT: <a href="https://t.corp.amazon.com/D408253990" target="_blank">D408253990</a>.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; padding:16px 20px; background:rgba(39,174,96,0.06); border:2px solid #27ae60; border-radius:var(--radius-md);">
+          <div style="width:36px; height:36px; border-radius:50%; background:#27ae60; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; color:#27ae60; margin-bottom:4px;">Segment 3 — SDF MPO → SDF-TOR → TOR LC</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">LC cable from SDF panel to TOR switch LC port. This is the segment installed by the LB team during rack deployment. Verified using MPO loopback on SDF port or LC-MPO cable with Firefly caps.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; text-align:center;">
+        <a href="penrose.html" class="btn btn-primary">🔷 Full Penrose Troubleshooting Guide →</a>
+      </div>
+    </section>
+
+    <!-- Fiber Types -->
+    <section class="page-section" id="fiber-types">
+      <h2 class="section-title">💡 Fiber Types &amp; Standards</h2>
+      <p class="section-subtitle">Fiber optic cable specifications used in ZAZ data halls</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Type</th><th>Core/Clad</th><th>Bandwidth</th><th>Max Distance</th><th>Use Case</th><th>Color</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OM3</strong></td><td>50/125 µm</td><td>2000 MHz·km</td><td>100m @ 10G</td><td>Legacy short runs</td><td><span style="display:inline-block;width:14px;height:14px;background:#00bcd4;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Aqua</td></tr>
+            <tr><td><strong>OM4</strong></td><td>50/125 µm</td><td>4700 MHz·km</td><td>100m @ 25G</td><td>Server-to-leaf, TOR runs</td><td><span style="display:inline-block;width:14px;height:14px;background:#00bcd4;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Aqua</td></tr>
+            <tr><td><strong>OS2</strong></td><td>9/125 µm</td><td>N/A (SM)</td><td>10km @ 10G</td><td>Spine, Penrose, inter-row</td><td><span style="display:inline-block;width:14px;height:14px;background:#f1c40f;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>Yellow</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Transceivers -->
+    <section class="page-section" id="transceivers">
+      <h2 class="section-title">📡 Transceiver Reference</h2>
+      <p class="section-subtitle">Common transceivers used in ZAZ Late Binding deployments</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Form Factor</th><th>Speed</th><th>Fiber</th><th>Max Distance</th><th>Use Case</th></tr></thead>
+          <tbody>
+            <tr><td>SFP28</td><td>25G</td><td>OM4</td><td>100m</td><td>Server NIC to TOR leaf</td></tr>
+            <tr><td>QSFP28</td><td>100G</td><td>OM4</td><td>100m</td><td>Leaf uplinks, high-density servers</td></tr>
+            <tr><td>QSFP28 LR4</td><td>100G</td><td>OS2</td><td>10km</td><td>Spine-to-leaf, inter-row</td></tr>
+            <tr><td>QSFP-DD</td><td>400G</td><td>OS2</td><td>2km</td><td>Spine switches, Euclid Brick uplinks</td></tr>
+            <tr><td><strong>800G MPO</strong></td><td><strong>800Gb</strong></td><td><strong>OS2</strong></td><td><strong>varies</strong></td><td><strong>Penrose — 51.2T Brick</strong></td></tr>
+            <tr><td>SFP+</td><td>10G</td><td>OM3/OM4</td><td>300m</td><td>Management, legacy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Naming Conventions -->
+    <section class="page-section" id="naming">
+      <h2 class="section-title">🏷️ Network Naming Conventions</h2>
+      <p class="section-subtitle">Standard naming for network devices and ports in ZAZ</p>
+      <div class="card">
+        <h3 style="margin-bottom:12px; font-size:14px;">Device Naming Format</h3>
+        <pre><code>[SITE][AZ]-[TYPE]-[ROW][COL]-[UNIT]
+Examples:
+  ZAZ71-SPINE-A01-01   (Spine switch)
+  ZAZ71-LEAF-B03-01    (Leaf/ToR switch)
+  ZAZ71-OOB-A01-01     (OOB switch)
+  ZAZ71-SRV-C05-042    (Server)
+  zaz60-70-es-q1-k7-r2 (NSM device search format)</code></pre>
+      </div>
+    </section>
+
+    <!-- Testing Standards -->
+    <section class="page-section" id="testing">
+      <h2 class="section-title">🔬 Testing Standards</h2>
+      <p class="section-subtitle">Acceptance criteria for fiber and copper testing in ZAZ</p>
+      <div class="card-grid-2">
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <div class="card-title">Fiber Acceptance Criteria</div>
+          <div class="table-wrapper" style="margin-top:8px;">
+            <table style="font-size:12px;">
+              <thead><tr><th>Test</th><th>Pass Criteria</th></tr></thead>
+              <tbody>
+                <tr><td>Insertion Loss (OM4)</td><td>&lt;3.0 dB total</td></tr>
+                <tr><td>Insertion Loss (OS2)</td><td>&lt;1.0 dB total</td></tr>
+                <tr><td>OTDR Event Loss</td><td>&lt;0.5 dB per connector</td></tr>
+                <tr><td>End-face cleanliness</td><td>IEC 61300-3-35 Grade A/B</td></tr>
+                <tr><td>Morpheus validation</td><td>GREEN result</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔌</span>
+          <div class="card-title">Copper Acceptance Criteria</div>
+          <div class="table-wrapper" style="margin-top:8px;">
+            <table style="font-size:12px;">
+              <thead><tr><th>Test</th><th>Pass Criteria</th></tr></thead>
+              <tbody>
+                <tr><td>Continuity</td><td>All 8 pairs pass</td></tr>
+                <tr><td>Wire Map</td><td>T568B, no shorts/opens</td></tr>
+                <tr><td>Length</td><td>&lt;5m (data hall)</td></tr>
+                <tr><td>Link Speed</td><td>Negotiates at rated speed</td></tr>
+                <tr><td>Category</td><td>Cat6A for 10G, Cat6 for 1G</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

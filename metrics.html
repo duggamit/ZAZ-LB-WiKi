@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metrics &amp; KPIs – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link active">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a><a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Metrics &amp; KPIs</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#kpi-cards"><span class="icon">🎯</span>KPI Dashboard</a></li>
+      <li class="sidebar-nav-item"><a href="#historical"><span class="icon">📈</span>Historical Data</a></li>
+      <li class="sidebar-nav-item"><a href="#formulas"><span class="icon">🧮</span>Metric Formulas</a></li>
+      <li class="sidebar-nav-item"><a href="#sla"><span class="icon">📊</span>SLA Performance</a></li>
+      <li class="sidebar-nav-item"><a href="#rework"><span class="icon">🔄</span>Rework &amp; OOR</a></li>
+      <li class="sidebar-nav-item"><a href="#financial"><span class="icon">💰</span>Financial Impact</a></li>
+      <li class="sidebar-nav-item"><a href="#reporting"><span class="icon">📋</span>Reporting</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>📊 Metrics &amp; KPIs</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Late Binding program performance metrics, KPI targets, historical trends, and measurement formulas for ZAZ cluster.</p>
+    </div>
+
+    <!-- KPI Stat Cards -->
+    <section class="page-section" id="kpi-cards">
+      <h2 class="section-title">🎯 KPI Dashboard — Current State</h2>
+      <p class="section-subtitle">Live KPI targets and current performance — June 2026</p>
+
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:8px;">
+
+        <!-- AWS230.3 -->
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:8px;">AWS230.3 Compliance</div>
+          <div style="font-size:2.4rem; font-weight:800; color:#27ae60;" data-target="97" data-suffix="%">97%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Target: ≥97%</div>
+          <div style="margin-top:10px;"><span class="badge badge-active">On Target</span></div>
+        </div>
+
+        <!-- Cycle Time -->
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:8px;">Cycle Time ≤5 Days</div>
+          <div style="font-size:2.4rem; font-weight:800; color:#27ae60;" data-target="95" data-suffix="%">95%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Target: ≥95% within 5 days</div>
+          <div style="margin-top:10px;"><span class="badge badge-active">On Target</span></div>
+        </div>
+
+        <!-- Rework -->
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:8px;">Rework Rate</div>
+          <div style="font-size:2.4rem; font-weight:800; color:#27ae60;" data-target="2.9" data-suffix="%">2.9%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Target: &lt;5%</div>
+          <div style="margin-top:10px;"><span class="badge badge-active">On Target</span></div>
+        </div>
+
+        <!-- OOR -->
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:8px;">OOR Rate</div>
+          <div style="font-size:2.4rem; font-weight:800; color:#27ae60;" data-target="5.6" data-suffix="%">5.6%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Target: &lt;7%</div>
+          <div style="margin-top:10px;"><span class="badge badge-active">On Target</span></div>
+        </div>
+
+        <!-- Handoff SLA -->
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:8px;">Handoff SLA</div>
+          <div style="font-size:2.4rem; font-weight:800; color:#27ae60;">48h</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Target: ≤48 hours</div>
+          <div style="margin-top:10px;"><span class="badge badge-active">On Target</span></div>
+        </div>
+
+        <!-- Cabling SLA -->
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--color-text-muted); margin-bottom:8px;">Cabling Deadline</div>
+          <div style="font-size:2.4rem; font-weight:800; color:#27ae60;" data-target="96" data-suffix="%">96%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Target: ≥95% within 96h</div>
+          <div style="margin-top:10px;"><span class="badge badge-active">On Target</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Historical Data -->
+    <section class="page-section" id="historical">
+      <h2 class="section-title">📈 Historical Performance Data</h2>
+      <p class="section-subtitle">Year-over-year improvement across all key metrics since program launch</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>2016 (Baseline)</th>
+              <th>2018</th>
+              <th>2020</th>
+              <th>2022</th>
+              <th>2024</th>
+              <th>2026 (Current)</th>
+              <th>Target</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cabling Deadline</strong></td>
+              <td>95.2%</td>
+              <td>95.8%</td>
+              <td>96.1%</td>
+              <td>96.5%</td>
+              <td>96.8%</td>
+              <td><strong>97.0%</strong></td>
+              <td>≥97%</td>
+              <td><span class="badge badge-active">On Target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cycle Time ≤5d</strong></td>
+              <td>91.0%</td>
+              <td>93.4%</td>
+              <td>95.2%</td>
+              <td>97.1%</td>
+              <td>98.6%</td>
+              <td><strong>99.3%</strong></td>
+              <td>≥95%</td>
+              <td><span class="badge badge-active">On Target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Rework Rate</strong></td>
+              <td>7.3%</td>
+              <td>5.8%</td>
+              <td>4.6%</td>
+              <td>3.4%</td>
+              <td>3.1%</td>
+              <td><strong>2.9%</strong></td>
+              <td>&lt;5%</td>
+              <td><span class="badge badge-active">On Target</span></td>
+            </tr>
+            <tr>
+              <td><strong>OOR Rate</strong></td>
+              <td>18.2%</td>
+              <td>13.1%</td>
+              <td>9.4%</td>
+              <td>7.2%</td>
+              <td>6.1%</td>
+              <td><strong>5.6%</strong></td>
+              <td>&lt;7%</td>
+              <td><span class="badge badge-active">On Target</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Progress bars showing improvement -->
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-bottom:16px; font-size:15px;">📉 Improvement Since 2016 Baseline</h3>
+        <div class="progress-bar-wrapper">
+          <div class="progress-label"><span>Rework Rate Reduction (7.3% → 2.9%)</span><span style="color:#27ae60; font-weight:700;">60% improvement</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="60" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-wrapper" style="margin-top:12px;">
+          <div class="progress-label"><span>OOR Rate Reduction (18.2% → 5.6%)</span><span style="color:#27ae60; font-weight:700;">69% improvement</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="69" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-wrapper" style="margin-top:12px;">
+          <div class="progress-label"><span>Cycle Time Compliance (91% → 99.3%)</span><span style="color:#27ae60; font-weight:700;">9% improvement</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="99" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-wrapper" style="margin-top:12px;">
+          <div class="progress-label"><span>Cabling Deadline (95.2% → 97%)</span><span style="color:#27ae60; font-weight:700;">2% improvement</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="97" style="width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metric Formulas -->
+    <section class="page-section" id="formulas">
+      <h2 class="section-title">🧮 Metric Formulas</h2>
+      <p class="section-subtitle">How each KPI is calculated — used in Tableau dashboards and weekly reports</p>
+
+      <div style="display:grid; gap:16px;">
+
+        <div class="card" style="border-left:4px solid var(--color-accent);">
+          <div style="display:flex; align-items:flex-start; gap:16px;">
+            <div style="font-size:28px; flex-shrink:0;">⏱️</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:15px; margin-bottom:8px;">Cycle Time % (On-Time Delivery)</div>
+              <div style="background:#1a2332; border-radius:var(--radius-sm); padding:12px 16px; font-family:var(--font-mono); font-size:13px; color:#a8d8a8; margin-bottom:8px;">
+                Cycle Time % = COUNTD(Tickets Within SLA) / COUNTD(Ticket ID) × 100
+              </div>
+              <div style="font-size:13px; color:var(--color-text-muted);">Counts the number of distinct tickets completed within the 5-day SLA window, divided by total distinct ticket IDs. Calculated per week/month in Tableau. <strong>Target: ≥95%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--color-accent);">
+          <div style="display:flex; align-items:flex-start; gap:16px;">
+            <div style="font-size:28px; flex-shrink:0;">🔄</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:15px; margin-bottom:8px;">Rework Rate %</div>
+              <div style="background:#1a2332; border-radius:var(--radius-sm); padding:12px 16px; font-family:var(--font-mono); font-size:13px; color:#a8d8a8; margin-bottom:8px;">
+                Rework % = SUM(Decabling Events) / SUM(Total Uplinks Installed) × 100
+              </div>
+              <div style="font-size:13px; color:var(--color-text-muted);">Measures the proportion of installed uplinks that required decabling and reinstallation. A decabling event is any removal of a previously installed cable. <strong>Target: &lt;5%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--color-accent);">
+          <div style="display:flex; align-items:flex-start; gap:16px;">
+            <div style="font-size:28px; flex-shrink:0;">📊</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:15px; margin-bottom:8px;">LB Coverage % (AWS230.3)</div>
+              <div style="background:#1a2332; border-radius:var(--radius-sm); padding:12px 16px; font-family:var(--font-mono); font-size:13px; color:#a8d8a8; margin-bottom:8px;">
+                Coverage % = COUNTD(Is_LB = TRUE) / COUNTD(asset_id) × 100
+              </div>
+              <div style="font-size:13px; color:var(--color-text-muted);">Measures the percentage of eligible assets that are deployed using the Late Binding methodology. The <code>Is_LB</code> flag is set in RDPM when a rack is confirmed as LB-deployed. <strong>Target: ≥97% (AWS230.3)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--color-accent);">
+          <div style="display:flex; align-items:flex-start; gap:16px;">
+            <div style="font-size:28px; flex-shrink:0;">📦</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:15px; margin-bottom:8px;">OOR Rate % (Out-of-Rack)</div>
+              <div style="background:#1a2332; border-radius:var(--radius-sm); padding:12px 16px; font-family:var(--font-mono); font-size:13px; color:#a8d8a8; margin-bottom:8px;">
+                OOR % = COUNTD(Racks with OOR Status) / COUNTD(Total Allocated Racks) × 100
+              </div>
+              <div style="font-size:13px; color:var(--color-text-muted);">Measures the percentage of allocated rack positions that are Out-of-Rack (allocated but not yet deployed). Lower OOR indicates better utilization of allocated capacity. <strong>Target: &lt;7%</strong></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SLA Performance -->
+    <section class="page-section" id="sla">
+      <h2 class="section-title">📊 SLA Performance Trend</h2>
+      <p class="section-subtitle">Quarterly SLA compliance — last 12 months</p>
+      <div class="card">
+        <h3 style="margin-bottom:16px; font-size:15px;">AWS230.3 Compliance — Quarterly Trend</h3>
+        <div class="progress-bar-wrapper">
+          <div class="progress-label"><span>Q3 2025</span><span>95.1%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="95" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-wrapper" style="margin-top:10px;">
+          <div class="progress-label"><span>Q4 2025</span><span>96.3%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="96" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-wrapper" style="margin-top:10px;">
+          <div class="progress-label"><span>Q1 2026</span><span>96.9%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="97" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-wrapper" style="margin-top:10px;">
+          <div class="progress-label"><span>Q2 2026 (Current)</span><span style="color:#27ae60; font-weight:700;">97.0% ✓</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="97" style="width:0%"></div></div>
+        </div>
+        <div style="margin-top:14px; padding:10px 14px; background:rgba(39,174,96,0.1); border-radius:var(--radius-sm); border:1px solid rgba(39,174,96,0.3); font-size:13px; color:#27ae60; font-weight:600;">
+          ✅ AWS230.3 target of 97% achieved for Q2 2026 — first time target met since program launch at ZAZ
+        </div>
+      </div>
+    </section>
+
+    <!-- Rework & OOR -->
+    <section class="page-section" id="rework">
+      <h2 class="section-title">🔄 Rework &amp; OOR Detail</h2>
+      <p class="section-subtitle">Root cause analysis and improvement drivers</p>
+      <div class="card-grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:14px; font-size:15px;">Top Rework Causes (2026)</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Cause</th><th>% of Rework</th></tr></thead>
+              <tbody>
+                <tr><td>Rack position change after cabling</td><td>38%</td></tr>
+                <tr><td>Wrong cable length staged</td><td>22%</td></tr>
+                <tr><td>BOM error / wrong part</td><td>18%</td></tr>
+                <tr><td>Fiber damage during installation</td><td>12%</td></tr>
+                <tr><td>Label error requiring redo</td><td>10%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px; font-size:15px;">OOR Reduction Drivers</h3>
+          <ul style="padding-left:16px; line-height:2; font-size:13.5px;">
+            <li>Improved RATS allocation accuracy</li>
+            <li>Earlier Penrose ticket creation</li>
+            <li>Better coordination with provisioning team</li>
+            <li>JIT OOR procedure implementation</li>
+            <li>Weekly OOR review meetings</li>
+            <li>Hard reservation process improvements</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Financial Impact -->
+    <section class="page-section" id="financial">
+      <h2 class="section-title">💰 Financial Impact</h2>
+      <p class="section-subtitle">Cost savings and financial benefits of the Late Binding program</p>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:16px;">
+        <div class="card" style="border-top:4px solid var(--color-accent); text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:var(--color-accent);" data-target="13" data-prefix="$" data-suffix="MM+">$13MM+</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:6px;">Global Program Savings</div>
+        </div>
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#27ae60;" data-target="60" data-suffix="%">60%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:6px;">Rework Cost Reduction</div>
+        </div>
+        <div class="card" style="border-top:4px solid #2980b9; text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#2980b9;" data-target="50" data-suffix="%">50%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:6px;">BFC Spine Deferral</div>
+        </div>
+        <div class="card" style="border-top:4px solid #8e44ad; text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#8e44ad;" data-target="69" data-suffix="%">69%</div>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:6px;">OOR Rate Reduction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reporting -->
+    <section class="page-section" id="reporting">
+      <h2 class="section-title">📋 Reporting Cadence</h2>
+      <p class="section-subtitle">How and when LB metrics are reported across the organization</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Report</th><th>Frequency</th><th>Audience</th><th>Owner</th><th>Distribution</th></tr></thead>
+          <tbody>
+            <tr><td>Weekly SLA Dashboard</td><td>Weekly (Monday)</td><td>LB Team</td><td>jesusvil@</td><td>zaz-lb-all@amazon.es</td></tr>
+            <tr><td>Monthly KPI Review</td><td>Monthly (1st week)</td><td>Leadership</td><td>molierne@</td><td>zaz-lb-all@amazon.es</td></tr>
+            <tr><td>AWS230.3 Compliance Report</td><td>Monthly</td><td>Global LB / AWS</td><td>molierne@</td><td>zaz-lb-all@amazon.es</td></tr>
+            <tr><td>Quarterly Business Review</td><td>Quarterly</td><td>Global LB</td><td>molierne@</td><td>zaz-lb-all@amazon.es</td></tr>
+            <tr><td>Annual Program Review</td><td>Annual (January)</td><td>All stakeholders</td><td>molierne@</td><td>zaz-lb-all@amazon.es</td></tr>
+            <tr><td>Incident / Rework Reports</td><td>As needed</td><td>Management</td><td>Incident owner</td><td>zaz-lb-all@amazon.es</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

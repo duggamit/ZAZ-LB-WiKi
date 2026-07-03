@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOPs – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link active">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a><a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Playbooks</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#overview"><span class="icon">📋</span>Overview</a></li>
+      <li class="sidebar-nav-item"><a href="#catalog"><span class="icon">📚</span>Playbook Catalog</a></li>
+      <li class="sidebar-nav-item"><a href="#occupied-port"><span class="icon">🔌</span>Occupied Port Procedure</a></li>
+      <li class="sidebar-nav-item"><a href="#optics"><span class="icon">💡</span>LB Optics</a></li>
+      <li class="sidebar-nav-item"><a href="#signoff"><span class="icon">✅</span>Sign-off</a></li>
+      <li class="sidebar-nav-item"><a href="#revisions"><span class="icon">📝</span>Revision History</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:24px;">
+      <h1>📋 Standard Operating Procedures</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">All Late Binding SOPs for ZAZ cluster — provisioning, installation, decabling, and change management.</p>
+    </div>
+
+    <!-- CM Exemption Alert -->
+    <div class="callout callout-warning" style="margin-bottom:28px;">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-content">
+        <div class="callout-title">Change Management Exemption</div>
+        <div class="callout-text"><strong>LB is exempt from Change Management (CM) during standfast for new construction and JITDC sites.</strong> Standard CM processes apply to all other environments. Always verify site classification before raising a CM ticket. Contact your team lead if unsure.</div>
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <section class="page-section" id="overview">
+      <h2 class="section-title">Playbook Overview</h2>
+      <p class="section-subtitle">Understanding the LB SOP framework and governance</p>
+      <div class="stats-row">
+        <div class="stat-item"><span class="number">41</span><div class="label">Total SOPs</div></div>
+        <div class="stat-item"><span class="number">May 2026</span><div class="label">Last Review</div></div>
+        <div class="stat-item"><span class="number">v4.2</span><div class="label">Current Version</div></div>
+        <div class="stat-item"><span class="number">Annual</span><div class="label">Review Cycle</div></div>
+      </div>
+    </section>
+
+    <!-- SOP Catalog — Tabbed -->
+    <section class="page-section" id="catalog">
+      <h2 class="section-title">📚 SOP Catalog</h2>
+      <p class="section-subtitle">Browse SOPs by category using the tabs below</p>
+
+      <div class="tabs-wrapper">
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="tab-prov">📦 Provisioning (22)</button>
+          <button class="tab-btn" data-tab="tab-inst">🔧 Installation (11)</button>
+          <button class="tab-btn" data-tab="tab-decab">✂️ Decabling (2)</button>
+          <button class="tab-btn" data-tab="tab-cm">📝 Change Management (6)</button>
+        </div>
+
+        <!-- PROVISIONING -->
+        <div id="tab-prov" class="tab-panel active">
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>#</th><th>SOP Title &amp; Description</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>RATS Tool Overview</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Introduction to the Rack Allocation Tool System — navigation, terminology, and access.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>2</td><td><strong>RATS Allocating Racks</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Step-by-step process for allocating rack positions to LB deployments in RATS.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>3</td><td><strong>Triggering Work Orders</strong><br><span style="font-size:12px;color:var(--color-text-muted);">How to trigger and manage work orders from RATS through to Penrose ticket creation.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>4</td><td><strong>Row Info RDPM</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Retrieving and interpreting row-level information from RDPM for cabling planning.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>5</td><td><strong>Rack Hold Program</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Procedures for placing and releasing rack holds — when and how to use rack holds.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>6</td><td><strong>CI Vendor Protocol</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Protocol for coordinating with CI vendors during rack delivery and staging.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>7</td><td><strong>Energizing Bricks</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Safe procedure for energizing server bricks — power-up sequence and verification.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>8</td><td><strong>Cabling Allocation Rules</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Rules governing how cables are allocated to racks — fiber counts, copper counts, optics.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>9</td><td><strong>Manual Brick Allocations</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Process for manually allocating bricks when automated allocation is not possible.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>10</td><td><strong>Extended OOR</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Handling extended Out-of-Rack situations — approval process and documentation.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>11</td><td><strong>JIT OOR</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Just-in-Time Out-of-Rack procedure for last-minute deployment changes.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>12</td><td><strong>Hard Reservations</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Creating and managing hard reservations for specific rack positions.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>13</td><td><strong>Cancellation Rework</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Process for handling cancelled deployments and associated rework requirements.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>14</td><td><strong>NSI Port Allocation</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Network Service Interface port allocation procedures for new rack deployments.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>15</td><td><strong>SJLB Allocation</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Single-Jump Late Binding allocation process for specific rack configurations.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>16</td><td><strong>WMW Console Cables</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Warehouse Management Workflow for console cable ordering and staging.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>17</td><td><strong>Server Rack Infill</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Procedures for infilling partially populated server racks with additional hardware.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>18</td><td><strong>Chronos Multi-Brick</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Chronos system procedures for multi-brick rack deployments and scheduling.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>19</td><td><strong>Corp Rack Deployment</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Corporate rack deployment process — differs from standard LB for corp infrastructure.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>20</td><td><strong>Installed Rack Changes</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Managing changes to already-installed racks — moves, adds, changes, deletions.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>21</td><td><strong>Brady Printer Setup</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Setup and configuration of Brady label printers for cable labeling at ZAZ.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>22</td><td><strong>Power Availability Issues</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Handling power availability constraints during rack deployment planning.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INSTALLATION -->
+        <div id="tab-inst" class="tab-panel">
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>#</th><th>SOP Title &amp; Description</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>Global ISP Cabling Guidelines</strong><br><span style="font-size:11px; color:var(--color-text-muted);">Policy 45088</span><br><span style="font-size:12px;color:var(--color-text-muted);">Master policy document for all LB cabling work — the baseline standard every technician must know.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td>
+                  <td><span class="badge badge-critical">MANDATORY</span></td>
+                </tr>
+                <tr><td>2</td><td><strong>LB Testing</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Testing procedures for Late Binding installations — fiber, copper, and optics verification.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>3</td><td><strong>Late Bind Optics SOP</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Complete optical fiber installation SOP including transceiver handling, cleaning, and OTDR testing.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr>
+                  <td>4</td>
+                  <td><strong>Safety Document</strong><br><span style="font-size:12px;color:var(--color-text-muted);">ZAZ-specific safety requirements for all LB installation work — PPE, ESD, and working at height.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td>
+                  <td><span class="badge badge-critical">Critical</span></td>
+                </tr>
+                <tr><td>5</td><td><strong>LB Best Practice</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Best practice guidelines for Late Binding installations — quality standards and common pitfalls.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>6</td><td><strong>Field Checklist</strong><br><span style="font-size:12px;color:var(--color-text-muted);">On-site field checklist for technicians — pre-work, during-work, and post-work verification steps.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>7</td><td><strong>Optics Loopback Testing</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Loopback test procedure for verifying optical transceiver functionality before rack handoff.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>8</td><td><strong>STORM Rack Setup</strong><br><span style="font-size:12px;color:var(--color-text-muted);">STORM (Standard Rack) setup procedure — specific configuration requirements for STORM racks.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>9</td><td><strong>Console Router</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Console router installation and configuration for out-of-band management access.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>10</td><td><strong>Slack Management</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Cable slack management standards — how much slack, where to coil, and how to secure.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>11</td><td><strong>JIT OOR</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Just-in-Time Out-of-Row installation procedure for racks deployed outside standard row positions.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DECABLING -->
+        <div id="tab-decab" class="tab-panel">
+          <div class="callout callout-danger" style="margin-bottom:20px;">
+            <span class="callout-icon">🚨</span>
+            <div class="callout-content">
+              <div class="callout-title">Decabling Safety Warning</div>
+              <div class="callout-text">Decabling active infrastructure carries significant risk. <strong>Never disconnect a port with active link lights without explicit DCO/NRE authorization.</strong> Always follow the Occupied Port Procedure below before any decabling work.</div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>#</th><th>SOP Title &amp; Description</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Fiber Uplink Disconnection</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Safe procedure for disconnecting fiber uplink cables — verification, authorization, and documentation steps.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>2</td><td><strong>Fiber Patch Cord Decommission</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Complete decommissioning procedure for fiber patch cords — removal, labeling, storage, and RDPM update.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CHANGE MANAGEMENT -->
+        <div id="tab-cm" class="tab-panel">
+          <div class="callout callout-info" style="margin-bottom:20px;">
+            <span class="callout-icon">ℹ️</span>
+            <div class="callout-content">
+              <div class="callout-title">CM Exemption Reminder</div>
+              <div class="callout-text">LB is exempt from CM during standfast for <strong>new construction</strong> and <strong>JITDC sites</strong>. For all other environments, a CM ticket must be raised and approved before any work begins. Use the resources below to determine the correct CM process.</div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>#</th><th>SOP Title &amp; Description</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>LB CM Guidelines SOW</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Statement of Work defining CM requirements for Late Binding operations across all site types.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>2</td><td><strong>DCGS CM Program</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Data Center Global Services Change Management program overview and LB-specific requirements.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>3</td><td><strong>Standfast Guidelines</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Guidelines for operating during standfast periods — what is allowed, what requires exemption.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>4</td><td><strong>CM Reference Library</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Reference library of CM templates, examples, and approved change types for LB work.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>5</td><td><strong>IPS CM Review</strong><br><span style="font-size:12px;color:var(--color-text-muted);">Infrastructure Patching System CM review process — how IPS changes are reviewed and approved.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+                <tr><td>6</td><td><strong>APAC MCM Templates</strong><br><span style="font-size:12px;color:var(--color-text-muted);">APAC-specific Manual Change Management templates for cross-region LB deployments.</span><br><span style="font-size:11px;color:var(--color-accent);font-style:italic;">📎 Reference: SOP attached</span></td><td><span class="badge badge-active">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Occupied Port Procedure -->
+    <section class="page-section" id="occupied-port">
+      <h2 class="section-title">🔌 Occupied Port Procedure</h2>
+      <p class="section-subtitle">Steps to follow when you find a port already in use during patching — follow every step without exception.</p>
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,149,0,0.08); border:1px solid rgba(255,149,0,0.25); border-radius:20px; padding:5px 14px; margin-bottom:20px; font-size:12px; color:var(--color-accent); font-style:italic;">📎 Reference: SOP attached</div>
+
+      <div class="callout callout-danger" style="margin-bottom:24px;">
+        <span class="callout-icon">🚨</span>
+        <div class="callout-content">
+          <div class="callout-title">Critical Safety Rules for Occupied Ports</div>
+          <div class="callout-text">
+            <ul style="padding-left:16px; line-height:1.8; margin:0;">
+              <li><strong>Never disconnect a port with active link lights</strong> without DCO/NRE authorization</li>
+              <li><strong>Never touch ferrules</strong> — always use dust caps and cleaning tools</li>
+              <li><strong>Never look directly at fiber</strong> — always use inspection scope</li>
+              <li><strong>Always use 2-person verification</strong> before any disconnection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-step stepper -->
+      <div style="position:relative; padding-left:48px;">
+        <div style="position:absolute; left:18px; top:0; bottom:0; width:3px; background:linear-gradient(to bottom, var(--color-accent), var(--color-border)); border-radius:2px;"></div>
+
+        <!-- Step 1 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">1</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Verify Cutsheet</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">Retrieve the current cutsheet from RDPM for the rack/row in question. Confirm the port assignment matches the physical label on the cable. Do not proceed if cutsheet is missing or outdated.</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">2</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Identify the Rack</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">Physically locate and confirm the rack ID matches RATS and RDPM records. Verify the rack label, row, and position. Confirm with a second technician.</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">3</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Review Cutsheet</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">Review the full cutsheet for the affected port. Note the device name, port number, VLAN, and any special flags. Identify whether the port is listed as production, staging, or decommissioned.</div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">4</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Check Handoff Status</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">Check the handoff status in RDPM and Penrose. Determine whether the rack has been handed off to operations. Check for any active tickets or holds on the rack or port.</div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#27ae60; color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">5</div>
+          <div class="card" style="margin:0; border-left:4px solid #27ae60;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px; color:#27ae60;">If NOT Production → Direct Correction</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">If the port is confirmed as <strong>not in production</strong> (staging, pre-handoff, or decommissioned): proceed with correction directly. Document the action in the Penrose ticket. Update RDPM after completion.</div>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#c0392b; color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">6</div>
+          <div class="card" style="margin:0; border-left:4px solid #c0392b;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px; color:#c0392b;">If Production → Escalate to Lead / L3</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">If the port is confirmed as <strong>production</strong>: <strong>STOP immediately.</strong> Do not touch the cable. Escalate to your Team Lead (jesusvil@) and L3 support. A DCO/NRE authorization is required before any action. Set Penrose ticket to "Blocked".</div>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div style="position:relative; margin-bottom:24px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">7</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px;">NSM Traffic Check</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">Use <a href="https://nsm-zaz.aka.corp.amazon.com" target="_blank">NSM</a> to verify the current traffic state of the port. Confirm whether the link is active, idle, or dark. Screenshot and attach the NSM output to the Penrose ticket as evidence.</div>
+          </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div style="position:relative; margin-bottom:0;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">8</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:15px; margin-bottom:6px;">DCO Authorization</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted);">Obtain written authorization from DCO (ferndavi@) before proceeding with any disconnection on a production port. Authorization must be documented in the Penrose ticket. Proceed only after explicit written approval is received.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LB Optics SOP -->
+    <section class="page-section" id="optics">
+      <h2 class="section-title">💡 LB Optics SOP</h2>
+      <p class="section-subtitle">End-to-end procedures for optical fiber installation, transceiver handling, cleaning, and OTDR testing — Updated May 2026.</p>
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,149,0,0.08); border:1px solid rgba(255,149,0,0.25); border-radius:20px; padding:5px 14px; margin-bottom:20px; font-size:12px; color:var(--color-accent); font-style:italic;">📎 Reference: SOP attached</div>
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Updated May 2026</div>
+          <div class="callout-text">The LB Optics SOP was revised in May 2026. Key changes include updated torque specifications for LC connectors, revised OTDR test acceptance criteria, and new fiber cleaning procedures for MPO/MTP connectors.</div>
+        </div>
+      </div>
+      <div class="accordion" style="margin-top:20px;">
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>🔍</span> Pre-Installation Inspection</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Inspect all fiber cables for physical damage before installation</li>
+              <li>Verify cable type matches BOM specification (OM3, OM4, OS2)</li>
+              <li>Check connector end-faces using fiber inspection scope (400x minimum)</li>
+              <li>Clean all connectors with appropriate IEC 61300-3-35 compliant tools</li>
+              <li>Verify cable length is appropriate for the run — no excess coiling</li>
+              <li>Confirm polarity of MPO/MTP cables matches design documentation</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>🔧</span> Transceiver Installation</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Verify transceiver part number matches CloudForge/RDPM specification</li>
+              <li>Handle transceivers with ESD wrist strap — never touch optical surfaces</li>
+              <li>Remove dust cap immediately before insertion — do not leave exposed</li>
+              <li>Insert transceiver firmly until latch clicks — do not force</li>
+              <li>Connect fiber cable — verify correct polarity (Tx to Rx)</li>
+              <li>Verify link light illuminates within 30 seconds of connection</li>
+              <li>Document transceiver serial number in RDPM asset tracking</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>📡</span> OTDR Testing Requirements</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <p style="margin-bottom:12px;">OTDR testing is required for all fiber runs &gt;50m and all MPO/MTP trunk cables.</p>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Fiber Type</th><th>Max Loss (dB/km)</th><th>Max Connector Loss</th><th>Test Wavelength</th></tr></thead>
+                <tbody>
+                  <tr><td>OM3 Multimode</td><td>3.5 dB/km</td><td>0.5 dB</td><td>850nm / 1300nm</td></tr>
+                  <tr><td>OM4 Multimode</td><td>3.0 dB/km</td><td>0.5 dB</td><td>850nm / 1300nm</td></tr>
+                  <tr><td>OS2 Singlemode</td><td>0.4 dB/km</td><td>0.3 dB</td><td>1310nm / 1550nm</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>🧹</span> Fiber Cleaning Procedure</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Always inspect before cleaning — use fiber inspection scope</li>
+              <li>Use dry cleaning first (reel-type cleaner or cassette cleaner)</li>
+              <li>If dry cleaning insufficient, use IPA-dampened cleaning stick</li>
+              <li>For MPO/MTP: use MPO-specific cleaning tool — never use LC tools</li>
+              <li>Inspect again after cleaning — repeat if necessary (max 3 attempts)</li>
+              <li>If connector fails after 3 cleaning attempts, replace the connector</li>
+              <li>Document cleaning in work order notes</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-off -->
+    <section class="page-section" id="signoff">
+      <h2 class="section-title">✅ Sign-off Process</h2>
+      <p class="section-subtitle">Four-step rack acceptance and documentation checklist required before handing off to operations.</p>
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,149,0,0.08); border:1px solid rgba(255,149,0,0.25); border-radius:20px; padding:5px 14px; margin-bottom:20px; font-size:12px; color:var(--color-accent); font-style:italic;">📎 Reference: SOP attached</div>
+      <div class="workflow-steps" style="gap:16px;">
+        <div class="workflow-step"><div class="step-number">1</div><div class="step-title">Physical Inspection</div><div class="step-desc">Verify all cables installed, labeled, and managed per SOP. Check for damage or loose connections.</div></div>
+        <div class="workflow-step"><div class="step-number">2</div><div class="step-title">Connectivity Test</div><div class="step-desc">Verify all fiber and copper connections active. Check link lights. Run OTDR on required runs.</div></div>
+        <div class="workflow-step"><div class="step-number">3</div><div class="step-title">RDPM Update</div><div class="step-desc">Update all asset records in RDPM. Document cable IDs, transceiver serials, port assignments.</div></div>
+        <div class="workflow-step"><div class="step-number">4</div><div class="step-title">Penrose Close</div><div class="step-desc">Close Penrose ticket with completion notes. Notify network team. Hand off to operations.</div></div>
+      </div>
+    </section>
+
+    <!-- Revision History -->
+    <section class="page-section" id="revisions">
+      <h2 class="section-title">📝 Recent Revision History</h2>
+      <p class="section-subtitle">Changes to LB SOPs in the last 12 months</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Date</th><th>SOP</th><th>Change</th><th>Author</th></tr></thead>
+          <tbody>
+            <tr><td>May 2026</td><td>Late Bind Optics SOP</td><td>Updated torque specs, new MPO cleaning procedure</td><td>jesusvil@</td></tr>
+            <tr><td>Apr 2026</td><td>Safety Document</td><td>Annual safety revision — PPE &amp; ESD updates for ZAZ71, MEWP requirements added</td><td>javcarl@</td></tr>
+            <tr><td>Mar 2026</td><td>LB Testing</td><td>Revised OTDR acceptance criteria for OS2 singlemode</td><td>jesusvil@</td></tr>
+            <tr><td>Feb 2026</td><td>Field Checklist</td><td>Added ZAZ71 OPTDC-specific sign-off checklist items</td><td>ferndavi@</td></tr>
+            <tr><td>Jan 2026</td><td>Global ISP Cabling Guidelines</td><td>Policy 45088 updated — copper standards to Cat6A, RDPM v3 fields</td><td>jesusvil@</td></tr>
+            <tr><td>Nov 2025</td><td>Brady Printer Setup</td><td>New cable labeling convention for ZAZ71 data halls</td><td>molierne@</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

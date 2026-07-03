@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAZ Site – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    /* GPS coordinate values — dark in light mode, light in dark mode */
+    .coord-value { color: #1a1a1a; }
+    [data-theme="dark"] .coord-value { color: #e8eaed; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand">
+    <div class="navbar-logo">LB</div>
+    <span class="navbar-title">LB <span>Wiki</span></span>
+  </a>
+  <ul class="navbar-menu">
+    <li class="nav-item">
+      <a href="about.html" class="nav-link">About <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a>
+        <a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a>
+        <a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a>
+        <a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a>
+        <a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a>
+        <a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a>
+        <a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a>
+        <a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a>
+        <a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a>
+        <a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a>
+        <a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a>
+        <a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a>
+        <a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a>
+        <a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a>
+        <a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a>
+        <a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a>
+        <a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a>
+        <a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a>
+        <a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a>
+        <a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="zaz.html" class="nav-link active">ZAZ <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a>
+        <a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a>
+        <a href="zaz.html#locations" class="dropdown-item"><span class="icon">📍</span>Site Locations</a>
+        <a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a>
+      </div>
+    </li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" />
+      <div class="search-results-dropdown" id="searchDropdown"></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About LB</a></li>
+    <li><a href="zaz.html">🏭 ZAZ Site</a></li>
+    <li><a href="sops.html">📋 Playbooks</a></li>
+    <li><a href="installation.html">🔧 Installation</a></li>
+    <li><a href="tools.html">🛠️ Tools</a></li>
+    <li><a href="network.html">🌐 Network</a></li>
+    <li><a href="metrics.html">📊 Metrics</a></li>
+    <li><a href="training.html">🎓 Training</a></li>
+    <li><a href="safety.html">🦺 Safety</a></li>
+    <li><a href="penrose.html">🔷 Penrose</a></li>
+    <li><a href="troubleshooting.html">🔍 Troubleshooting</a></li>
+    <li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<!-- ── BREADCRUMB ── -->
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a>
+  <span class="separator">›</span>
+  <span class="current">ZAZ Site Information</span>
+</div>
+
+<!-- ── PAGE LAYOUT ── -->
+<div class="page-wrapper">
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#overview"><span class="icon">🏭</span>Site Overview</a></li>
+      <li class="sidebar-nav-item"><a href="#az"><span class="icon">🗺️</span>Availability Zones</a></li>
+      <li class="sidebar-nav-item"><a href="#locations"><span class="icon">📍</span>Site Locations</a></li>
+      <li class="sidebar-nav-item"><a href="#contacts"><span class="icon">📧</span>Email Contacts</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div style="margin-bottom:32px;">
+      <h1>🏭 ZAZ — Zaragoza, Spain</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Amazon Web Services data center cluster in Zaragoza, Spain. Part of the EU-WEST region. Home to three Availability Zones with the latest OPTDC data hall design.</p>
+    </div>
+
+    <!-- Site Overview -->
+    <section class="page-section" id="overview">
+      <h2 class="section-title">Site Overview</h2>
+      <p class="section-subtitle">ZAZ cluster overview — Zaragoza, Aragon, Spain</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Cluster Code</div>
+          <div class="info-value">ZAZ</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Location</div>
+          <div class="info-value">Zaragoza, Aragon, Spain</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">AWS Region</div>
+          <div class="info-value">EU-WEST (Europe)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Availability Zones</div>
+          <div class="info-value">3 AZs (ZAZ6x / ZAZ7x)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Data Hall Design</div>
+          <div class="info-value">OPTDC (Latest Gen)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">LB Program Status</div>
+          <div class="info-value"><span class="badge badge-active">Active</span></div>
+        </div>
+      </div>
+
+      <div class="callout callout-info" style="margin-top:24px;">
+        <span class="callout-icon">📍</span>
+        <div class="callout-content">
+          <div class="callout-title">Strategic Location</div>
+          <div class="callout-text">Zaragoza is strategically located in northeastern Spain, offering excellent connectivity to Madrid, Barcelona, and the rest of Europe. The cluster benefits from a stable power grid, favorable climate for evaporative cooling, and proximity to major fiber routes.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Availability Zones -->
+    <section class="page-section" id="az">
+      <h2 class="section-title">🗺️ Availability Zones</h2>
+      <p class="section-subtitle">Three AZs across three physical locations in the Zaragoza region</p>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+        <div class="card" style="border-top: 4px solid #2980b9;">
+          <span class="card-icon">🔵</span>
+          <div class="card-title">AZ-1 — ZAZ60 / ZAZ70</div>
+          <div style="margin-bottom:12px;"><span class="badge badge-active">Active</span></div>
+          <div class="card-desc">
+            <strong>Location:</strong> Villanueva de Gállego, Zaragoza<br><br>
+            ZAZ60 is the first-generation data center. ZAZ70 is the second-generation expansion on the same campus. Both facilities share common infrastructure and are managed as a single AZ.
+          </div>
+          <div style="margin-top:14px; font-size:13px; color:var(--color-text-muted);">
+            📍 Villanueva de Gállego, 50830
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #27ae60;">
+          <span class="card-icon">🟢</span>
+          <div class="card-title">AZ-2 — ZAZ61 / ZAZ71</div>
+          <div style="margin-bottom:12px;"><span class="badge badge-active">Active</span></div>
+          <div class="card-desc">
+            <strong>Location:</strong> Huesca, Aragon<br><br>
+            ZAZ61 is the established facility. ZAZ71 is the newest OPTDC-design data hall, commissioned in 2025 with 19.2MW capacity, 8 phases, and 2 data halls. Features N+2C redundancy and evaporative cooling.
+          </div>
+          <div style="margin-top:14px; font-size:13px; color:var(--color-text-muted);">
+            📍 Huesca, Aragon, 22000
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #e67e22;">
+          <span class="card-icon">🟠</span>
+          <div class="card-title">AZ-3 — ZAZ62 / ZAZ72</div>
+          <div style="margin-bottom:12px;"><span class="badge badge-active">Active</span></div>
+          <div class="card-desc">
+            <strong>Location:</strong> Burgo de Ebro, Zaragoza<br><br>
+            ZAZ62 is the third AZ facility located east of Zaragoza city. ZAZ72 is the planned expansion. The Burgo de Ebro campus provides geographic diversity from the other two AZs.
+          </div>
+          <div style="margin-top:14px; font-size:13px; color:var(--color-text-muted);">
+            📍 El Burgo de Ebro, 50730
+          </div>
+        </div>
+      </div>
+
+      <!-- AZ Summary Table -->
+      <div class="table-wrapper" style="margin-top:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>AZ</th>
+              <th>Facilities</th>
+              <th>Location</th>
+              <th>Generation</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AZ-1</strong></td>
+              <td>ZAZ60 / ZAZ70</td>
+              <td>Villanueva de Gállego</td>
+              <td>Gen 1 / Gen 2</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><strong>AZ-2</strong></td>
+              <td>ZAZ61 / ZAZ71</td>
+              <td>Huesca</td>
+              <td>Gen 1 / OPTDC</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><strong>AZ-3</strong></td>
+              <td>ZAZ62 / ZAZ72</td>
+              <td>Burgo de Ebro</td>
+              <td>Gen 1 / Planned</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Site Locations with Coordinates -->
+    <section class="page-section" id="locations">
+      <h2 class="section-title">📍 Site Locations</h2>
+      <p class="section-subtitle">GPS coordinates for all ZAZ data center sites</p>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+
+        <!-- AZ-1 -->
+        <div class="card" style="border-top:4px solid #2980b9;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <span style="font-size:28px;">🔵</span>
+            <div>
+              <div style="font-weight:800; font-size:16px; color:var(--color-text);">ZAZ60 &amp; ZAZ70</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">AZ-1 · Villanueva de Gállego</div>
+            </div>
+          </div>
+          <div style="background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:12px 14px; font-family:var(--font-mono); font-size:13px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="color:var(--color-text-muted);">Latitude</span>
+              <span class="coord-value" style="font-weight:700;">41.794679</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--color-text-muted);">Longitude</span>
+              <span class="coord-value" style="font-weight:700;">-0.844597</span>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:var(--color-text-muted); display:flex; align-items:center; gap:6px;">
+            <span>📍</span>
+            <span>41.794679, -0.844597</span>
+          </div>
+        </div>
+
+        <!-- AZ-2 -->
+        <div class="card" style="border-top:4px solid #27ae60;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <span style="font-size:28px;">🟢</span>
+            <div>
+              <div style="font-weight:800; font-size:16px; color:var(--color-text);">ZAZ61 &amp; ZAZ71</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">AZ-2 · Huesca, Aragon</div>
+            </div>
+          </div>
+          <div style="background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:12px 14px; font-family:var(--font-mono); font-size:13px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="color:var(--color-text-muted);">Latitude</span>
+              <span class="coord-value" style="font-weight:700;">42.101330</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--color-text-muted);">Longitude</span>
+              <span class="coord-value" style="font-weight:700;">-0.450663</span>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:var(--color-text-muted); display:flex; align-items:center; gap:6px;">
+            <span>📍</span>
+            <span>42.101330, -0.450663</span>
+          </div>
+        </div>
+
+        <!-- AZ-3 -->
+        <div class="card" style="border-top:4px solid #e67e22;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <span style="font-size:28px;">🟠</span>
+            <div>
+              <div style="font-weight:800; font-size:16px; color:var(--color-text);">ZAZ62 &amp; ZAZ72</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">AZ-3 · Burgo de Ebro</div>
+            </div>
+          </div>
+          <div style="background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:12px 14px; font-family:var(--font-mono); font-size:13px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="color:var(--color-text-muted);">Latitude</span>
+              <span class="coord-value" style="font-weight:700;">41.535791</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--color-text-muted);">Longitude</span>
+              <span class="coord-value" style="font-weight:700;">-0.683626</span>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:var(--color-text-muted); display:flex; align-items:center; gap:6px;">
+            <span>📍</span>
+            <span>41.535791, -0.683626</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Team Contact -->
+    <section class="page-section" id="contacts">
+      <h2 class="section-title">📧 Team Contact</h2>
+      <p class="section-subtitle">ZAZ Late Binding team email</p>
+
+      <div style="background:linear-gradient(135deg,rgba(255,153,0,0.12),rgba(255,153,0,0.04)); border:2px solid var(--color-accent); border-radius:var(--radius-md); padding:20px 24px; display:flex; align-items:center; gap:16px;">
+        <span style="font-size:32px;">📧</span>
+        <div>
+          <div style="font-weight:700; font-size:14px; color:var(--color-text); margin-bottom:4px;">ZAZ Late Binding Team</div>
+          <a href="mailto:zaz-lb-all@amazon.es" style="font-size:20px; font-weight:800; color:var(--color-accent); text-decoration:none; font-family:var(--font-mono);">zaz-lb-all@amazon.es</a>
+          <div style="font-size:12px; color:var(--color-text-muted); margin-top:4px;">Primary contact for all Late Binding operations, questions, and updates</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-col-title">LB Wiki</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Late Binding</a></li>
+        <li><a href="zaz.html">ZAZ Site Info</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Playbooks &amp; Guides</div>
+      <ul class="footer-links">
+        <li><a href="sops.html">Playbook Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="safety.html">Safety</a></li>
+        <li><a href="training.html">Training</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Operations</div>
+      <ul class="footer-links">
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="network.html">Network</a></li>
+        <li><a href="metrics.html">Metrics</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li>
+        <li><a href="resources.html#contacts">Contacts</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penrose – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    /* Penrose-specific styles */
+    .penrose-hero {
+      background: linear-gradient(135deg, #1a2332 0%, #0d1b2a 50%, #162032 100%);
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--color-accent);
+    }
+    .penrose-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,153,0,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 50%, rgba(41,128,185,0.08) 0%, transparent 60%);
+    }
+    .penrose-hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+    .penrose-hero h1 { font-size: 2.4rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .penrose-hero h1 span { color: var(--color-accent); }
+    .penrose-hero p { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 0; }
+
+    /* Slot cards */
+    .slot-card {
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border: 2px solid;
+    }
+    .slot-1 { background: rgba(241,196,15,0.1); border-color: #f1c40f; }
+    .slot-2 { background: rgba(39,174,96,0.1); border-color: #27ae60; }
+
+    /* LED indicator */
+    .led {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .led-dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+    .led-red { background: rgba(192,57,43,0.15); color: #c0392b; }
+    .led-red .led-dot { background: #e74c3c; }
+    .led-green { background: rgba(39,174,96,0.15); color: #1d8348; }
+    .led-green .led-dot { background: #27ae60; }
+    .led-blue { background: rgba(41,128,185,0.15); color: #1a5276; }
+    .led-blue .led-dot { background: #2980b9; }
+
+    /* Error cards */
+    .error-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+    .error-badge {
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    /* Path diagram */
+    .path-diagram {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+    .path-node {
+      background: var(--color-card-bg);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 90px;
+      flex-shrink: 0;
+    }
+    .path-node-title { font-weight: 700; font-size: 13px; color: var(--color-accent); }
+    .path-node-sub { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+    .path-arrow {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 4px;
+    }
+    .path-arrow-line { width: 40px; height: 2px; background: var(--color-accent); }
+    .path-arrow-label { font-size: 10px; color: var(--color-text-muted); margin-top: 3px; white-space: nowrap; }
+    .path-arrow-head { color: var(--color-accent); font-size: 16px; margin-top: -10px; }
+
+    /* Segment boxes */
+    .segment-box {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      border: 2px solid;
+      margin-bottom: 16px;
+    }
+    .seg-1 { border-color: #2980b9; background: rgba(41,128,185,0.06); }
+    .seg-2 { border-color: #8e44ad; background: rgba(142,68,173,0.06); }
+    .seg-3 { border-color: #27ae60; background: rgba(39,174,96,0.06); }
+
+    /* Photo placeholder */
+    .photo-placeholder {
+      background: linear-gradient(135deg, var(--color-table-alt), var(--color-border));
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .photo-placeholder-icon { font-size: 32px; opacity: 0.5; }
+
+    /* TT link */
+    .tt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(255,153,0,0.1);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      color: var(--color-accent);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+    .tt-link:hover { background: var(--color-accent); color: var(--color-header); }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link active">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#slots" class="dropdown-item"><span class="icon">🔌</span>Slot ID</a><a href="penrose.html#errors" class="dropdown-item"><span class="icon">❌</span>Error Types</a><a href="penrose.html#segments" class="dropdown-item"><span class="icon">🔗</span>Segments</a><a href="penrose.html#tt" class="dropdown-item"><span class="icon">🎫</span>TT Templates</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<!-- Reference Box -->
+<div style="background:linear-gradient(135deg,rgba(41,128,185,0.12),rgba(41,128,185,0.04)); border:2px solid #2980b9; border-radius:var(--radius-md); padding:16px 22px; margin:20px 40px 0; display:flex; align-items:flex-start; gap:14px;">
+  <span style="font-size:22px; flex-shrink:0;">📖</span>
+  <div>
+    <div style="font-weight:700; font-size:14px; color:#2980b9; margin-bottom:4px;">Official Penrose Troubleshooting Manual</div>
+    <div style="font-size:13.5px; color:var(--color-text-muted);">
+      <a href="https://w.amazon.com/bin/view/ZAZ/LateBinding/PENROSE_TROUBLESHOOTING_MANUAL" target="_blank" style="color:#2980b9; font-weight:600; word-break:break-all;">https://w.amazon.com/bin/view/ZAZ/LateBinding/PENROSE_TROUBLESHOOTING_MANUAL</a>
+      <span style="margin-left:8px; font-size:12px; color:var(--color-text-muted);">(by @adrjimek)</span>
+    </div>
+  </div>
+</div>
+
+<!-- FDR References -->
+<div style="background:linear-gradient(135deg,rgba(142,68,173,0.10),rgba(142,68,173,0.03)); border:2px solid #8e44ad; border-radius:var(--radius-md); padding:14px 22px; margin:12px 40px 0; display:flex; align-items:flex-start; gap:14px;">
+  <span style="font-size:22px; flex-shrink:0;">📐</span>
+  <div style="font-size:13.5px; color:var(--color-text-muted);">
+    <strong style="color:#8e44ad;">Cabling architecture references:</strong>
+    <span style="margin-left:6px;"><strong>FDR 210</strong> (ZAZ70 &amp; FRA44)</span>
+    <span style="margin:0 6px; color:var(--color-border);">|</span>
+    <strong>FDR 211</strong> (All new sites from 2026 onwards)
+  </div>
+</div>
+
+<!-- Penrose Hero -->
+<div class="penrose-hero">
+  <div class="penrose-hero-content">
+    <div class="hero-badge" style="margin-bottom:16px;">🔷 800Gb Optics · MPO Architecture · Complete Error Resolution Guide</div>
+    <h1>Penrose <span>Architecture</span> &amp; Troubleshooting</h1>
+    <p>The definitive guide to Penrose 800Gb optics — slot identification, LED diagnostics, cabling architecture, error resolution, and segment-by-segment troubleshooting for ZAZ data halls.</p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+      <a href="#overview" class="btn btn-primary btn-sm">📖 What is Penrose</a>
+      <a href="#errors" class="btn btn-outline btn-sm">❌ Error Types</a>
+      <a href="#segments" class="btn btn-outline btn-sm">🔗 Segment Troubleshooting</a>
+      <a href="#tt" class="btn btn-outline btn-sm">🎫 TT Templates</a>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Penrose</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#overview"><span class="icon">🔷</span>What is Penrose?</a></li>
+      <li class="sidebar-nav-item"><a href="#slots"><span class="icon">🔌</span>Slot Identification</a></li>
+      <li class="sidebar-nav-item"><a href="#testing-tools"><span class="icon">🔬</span>Testing Tools</a></li>
+      <li class="sidebar-nav-item"><a href="#nsm"><span class="icon">📡</span>NSM Guide</a></li>
+      <li class="sidebar-nav-item"><a href="#architecture"><span class="icon">🏗️</span>Cabling Architecture</a></li>
+      <li class="sidebar-nav-item"><a href="#errors"><span class="icon">❌</span>Error Types</a></li>
+      <li class="sidebar-nav-item"><a href="#segments"><span class="icon">🔗</span>Segment Troubleshooting</a></li>
+      <li class="sidebar-nav-item"><a href="#tips"><span class="icon">💡</span>Pro Tips</a></li>
+      <li class="sidebar-nav-item"><a href="#tt"><span class="icon">🎫</span>TT Templates</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Section 1: What is Penrose -->
+    <section class="page-section" id="overview">
+      <h2 class="section-title">🔷 What is Penrose?</h2>
+      <p class="section-subtitle">800Gb optical networking architecture using MPO connectors for high-density data hall deployments</p>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">🔷</span>
+        <div class="callout-content">
+          <div class="callout-title">Penrose Overview</div>
+          <div class="callout-text">Penrose is Amazon's <strong>800Gb optical networking platform</strong> used in next-generation data halls. It uses MPO (Multi-fiber Push-On) connectors to deliver high-bandwidth connectivity between server racks and the network fabric. Each Penrose connection uses <strong>two MPO slots</strong> — Slot 1 and Slot 2 — to carry bidirectional 800Gb traffic.</div>
+        </div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); margin-top:20px;">
+        <div class="card" style="border-top:4px solid var(--color-accent); text-align:center;">
+          <div style="font-size:2.5rem; font-weight:800; color:var(--color-accent);">800Gb</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-top:4px;">Per-port bandwidth</div>
+        </div>
+        <div class="card" style="border-top:4px solid #2980b9; text-align:center;">
+          <div style="font-size:2.5rem; font-weight:800; color:#2980b9;">2</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-top:4px;">MPO slots per connection</div>
+        </div>
+        <div class="card" style="border-top:4px solid #27ae60; text-align:center;">
+          <div style="font-size:2.5rem; font-weight:800; color:#27ae60;">1–4</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-top:4px;">Uplinks per rack</div>
+        </div>
+        <div class="card" style="border-top:4px solid #8e44ad; text-align:center;">
+          <div style="font-size:2.5rem; font-weight:800; color:#8e44ad;">3</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-top:4px;">Cable segments per path</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-bottom:14px; font-size:15px;">Key Penrose Facts</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div style="padding:12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <strong>Optic Type:</strong> 800Gb MPO transceivers — NOT standard LC/SC optics
+          </div>
+          <div style="padding:12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <strong>MPO Slots:</strong> Each rack connection uses Slot 1 (bottom) AND Slot 2 (top)
+          </div>
+          <div style="padding:12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <strong>Uplinks per rack:</strong> 1, 2, or 4 uplinks depending on rack type and capacity
+          </div>
+          <div style="padding:12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13.5px;">
+            <strong>Path:</strong> 3 segments — Tile→TDF (Seg1), TDF→SDF (Seg2), SDF→TOR (Seg3)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Slot Identification -->
+    <section class="page-section" id="slots">
+      <h2 class="section-title">🔌 Slot Identification</h2>
+      <p class="section-subtitle">Identifying Slot 1 and Slot 2 on Penrose MPO connectors — critical for correct installation</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+        <div class="slot-card slot-1">
+          <div style="font-size:36px; flex-shrink:0;">🟡</div>
+          <div>
+            <div style="font-weight:800; font-size:16px; color:#b7950b; margin-bottom:6px;">Slot 1 — Bottom Connector</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.7;">
+              <strong>Position:</strong> Bottom MPO connector on the tile/panel<br>
+              <strong>Color identifier:</strong> Yellow connector / yellow label<br>
+              <strong>LED color when active:</strong> <span style="color:#c0392b; font-weight:700;">RED</span><br>
+              <strong>Function:</strong> Primary uplink path
+            </div>
+          </div>
+        </div>
+        <div class="slot-card slot-2">
+          <div style="font-size:36px; flex-shrink:0;">🟢</div>
+          <div>
+            <div style="font-weight:800; font-size:16px; color:#1d8348; margin-bottom:6px;">Slot 2 — Top Connector</div>
+            <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.7;">
+              <strong>Position:</strong> Top MPO connector on the tile/panel<br>
+              <strong>Color identifier:</strong> Green connector / APC (Angled Physical Contact)<br>
+              <strong>LED color when active:</strong> <span style="color:#1d8348; font-weight:700;">GREEN</span><br>
+              <strong>Function:</strong> Secondary uplink path
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LED Colors -->
+      <div class="card">
+        <h3 style="margin-bottom:16px; font-size:15px;">💡 LED Color Reference</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div class="led led-red"><span class="led-dot"></span> RED = Slot 1 traffic active</div>
+          <div class="led led-green"><span class="led-dot"></span> GREEN = Slot 2 traffic active</div>
+          <div class="led led-blue"><span class="led-dot"></span> BLUE = Both slots active</div>
+        </div>
+        <div class="callout callout-warning" style="margin:0;">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-content">
+            <div class="callout-title">Tile Port LED Warning</div>
+            <div class="callout-text">Tile ports have <strong>ONE LED for BOTH slots</strong>. You must differentiate by LED color — RED means Slot 1 is active, GREEN means Slot 2 is active, BLUE means both are active. Do not assume a single LED means only one slot is in use.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo placeholder -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+        <div class="photo-placeholder" style="height:160px;">
+          <span class="photo-placeholder-icon">📷</span>
+          <span>Photo: Slot 1 (Yellow) connector on tile</span>
+          <span style="font-size:11px; color:var(--color-text-muted);">[ Insert photo here ]</span>
+        </div>
+        <div class="photo-placeholder" style="height:160px;">
+          <span class="photo-placeholder-icon">📷</span>
+          <span>Photo: Slot 2 (Green/APC) connector on tile</span>
+          <span style="font-size:11px; color:var(--color-text-muted);">[ Insert photo here ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Testing Tools -->
+    <section class="page-section" id="testing-tools">
+      <h2 class="section-title">🔬 Testing Tools</h2>
+      <p class="section-subtitle">Which tools to use — and which to avoid — when troubleshooting Penrose connections</p>
+
+      <div class="card-grid-2">
+        <div class="card" style="border-top:4px solid #c0392b;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:28px;">🔦</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">VFL (Visual Fault Locator)</div>
+              <div style="margin-top:4px;"><span class="badge badge-critical">NOT Recommended</span></div>
+            </div>
+          </div>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Why NOT reliable for Penrose:</strong><br>
+            Penrose MPO connectors carry <strong>multiple fibers in the same connector</strong>. VFL only detects <strong>complete breaks</strong> — it cannot identify which fiber within the MPO bundle is faulty, and it cannot detect partial losses or wrong-port connections.<br><br>
+            <strong>Use VFL only for:</strong> Verifying a fiber is completely broken (no light at all). Do not use to confirm correct connectivity.
+          </div>
+        </div>
+
+        <div class="card" style="border-top:4px solid #27ae60;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:28px;">🌐</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Morpheus</div>
+              <div style="margin-top:4px;"><span class="badge badge-active">Recommended</span></div>
+            </div>
+          </div>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.7;">
+            <strong>Why Morpheus is the right tool:</strong><br>
+            Morpheus checks <strong>all segments</strong> of the Penrose path simultaneously and provides pass/fail results per segment. It verifies that a loopback exists end-to-end.<br><br>
+            <strong>Important limitation:</strong> Morpheus only verifies that a <strong>loopback exists</strong> — it does NOT confirm the correct cable is connected at the tile. A wrong cable that still creates a loopback will pass Morpheus. Always verify physical connections at the tile.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info" style="margin-top:16px;">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <div class="callout-title">Pro Tip: Run Morpheus Twice</div>
+          <div class="callout-text">Always run Morpheus <strong>twice</strong> with a short delay between runs. There is a detection delay in the system — a first run may show RED even when the connection is correct. If the second run shows GREEN, the connection is good. See <a href="#tips">Pro Tips section</a> for more details.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: NSM Guide -->
+    <section class="page-section" id="nsm">
+      <h2 class="section-title">📡 NSM Guide</h2>
+      <p class="section-subtitle">Using the Network State Manager to verify Penrose port status before any work</p>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-content">
+          <div class="callout-title">NSM ZAZ URL</div>
+          <div class="callout-text"><a href="https://nsm-zaz.aka.corp.amazon.com" target="_blank" style="font-weight:700; font-size:15px;">nsm-zaz.aka.corp.amazon.com</a> — Always check NSM before disconnecting any Penrose cable.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warning" style="margin-top:16px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Important: Always Verify Rack Status in NSM</div>
+          <div class="callout-text">Always verify rack status in NSM even if the rack appears non-active. This is a <strong>mandatory double-check step per LB SOP</strong>. Never disconnect or modify a port based on visual inspection alone — an apparently inactive rack may still have live traffic on one or more slots.</div>
+        </div>
+      </div>
+
+      <div class="card-grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h3 style="margin-bottom:12px; font-size:14px;">🔍 Search Format</h3>
+          <div style="background:#1a2332; border-radius:var(--radius-sm); padding:14px 16px; font-family:var(--font-mono); font-size:13px; color:#a8d8a8; margin-bottom:12px;">
+            Device search: zaz60-70-es-q1-k7-r2<br>
+            Port search: jrp33-1
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">
+            <strong>Device format:</strong> <code>[site]-[hall]-[type]-[row]-[col]-[unit]</code><br>
+            <strong>Port format:</strong> <code>[device-prefix][port-number]</code>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px; font-size:14px;">📑 NSM Tabs</h3>
+          <div style="display:grid; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+              <span style="font-weight:700; color:var(--color-accent); width:90px; flex-shrink:0;">Interfaces</span>
+              <span style="color:var(--color-text-muted);">Port status, admin/operational state, traffic counters</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+              <span style="font-weight:700; color:var(--color-accent); width:90px; flex-shrink:0;">Hardware</span>
+              <span style="color:var(--color-text-muted);">Transceiver details, serial numbers, optic type</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+              <span style="font-weight:700; color:var(--color-accent); width:90px; flex-shrink:0;">Software</span>
+              <span style="color:var(--color-text-muted);">Firmware version, configuration state</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+              <span style="font-weight:700; color:var(--color-accent); width:90px; flex-shrink:0;">Neighbors</span>
+              <span style="color:var(--color-text-muted);">LLDP neighbors — what is connected to this port</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+              <span style="font-weight:700; color:var(--color-accent); width:90px; flex-shrink:0;">Links</span>
+              <span style="color:var(--color-text-muted);">Link state history, up/down events</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--color-table-alt); border-radius:var(--radius-sm); font-size:13px;">
+              <span style="font-weight:700; color:var(--color-accent); width:90px; flex-shrink:0;">JSON</span>
+              <span style="color:var(--color-text-muted);">Raw JSON data for advanced troubleshooting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Cabling Architecture -->
+    <section class="page-section" id="architecture">
+      <h2 class="section-title">🏗️ Cabling Architecture</h2>
+      <p class="section-subtitle">The complete 3-segment Penrose cabling path from TOR to Tile</p>
+
+      <!-- Path Diagram -->
+      <div class="card" style="margin-bottom:20px; overflow-x:auto;">
+        <h3 style="margin-bottom:16px; font-size:15px;">📐 Full Penrose Path</h3>
+        <div class="path-diagram">
+          <div class="path-node">
+            <div class="path-node-title">TILE</div>
+            <div class="path-node-sub">MPO Port</div>
+          </div>
+          <div class="path-arrow">
+            <div style="display:flex; align-items:center;">
+              <div class="path-arrow-line"></div>
+              <span style="color:var(--color-accent); font-size:14px;">▶</span>
+            </div>
+            <div class="path-arrow-label" style="color:#2980b9; font-weight:700;">Seg 1</div>
+          </div>
+          <div class="path-node" style="border-color:#2980b9;">
+            <div class="path-node-title" style="color:#2980b9;">Bridges</div>
+            <div class="path-node-sub">MMC/MPO</div>
+          </div>
+          <div class="path-arrow">
+            <div style="display:flex; align-items:center;">
+              <div class="path-arrow-line"></div>
+              <span style="color:var(--color-accent); font-size:14px;">▶</span>
+            </div>
+            <div class="path-arrow-label" style="color:#2980b9; font-weight:700;">Seg 1</div>
+          </div>
+          <div class="path-node">
+            <div class="path-node-title">TDF</div>
+            <div class="path-node-sub">MPO Panel</div>
+          </div>
+          <div class="path-arrow">
+            <div style="display:flex; align-items:center;">
+              <div class="path-arrow-line"></div>
+              <span style="color:var(--color-accent); font-size:14px;">▶</span>
+            </div>
+            <div class="path-arrow-label" style="color:#8e44ad; font-weight:700;">Seg 2</div>
+          </div>
+          <div class="path-node" style="border-color:#8e44ad;">
+            <div class="path-node-title" style="color:#8e44ad;">Trunk</div>
+            <div class="path-node-sub">Vendor Cable</div>
+          </div>
+          <div class="path-arrow">
+            <div style="display:flex; align-items:center;">
+              <div class="path-arrow-line"></div>
+              <span style="color:var(--color-accent); font-size:14px;">▶</span>
+            </div>
+            <div class="path-arrow-label" style="color:#8e44ad; font-weight:700;">Seg 2</div>
+          </div>
+          <div class="path-node">
+            <div class="path-node-title">SDF</div>
+            <div class="path-node-sub">MPO Panel</div>
+          </div>
+          <div class="path-arrow">
+            <div style="display:flex; align-items:center;">
+              <div class="path-arrow-line"></div>
+              <span style="color:var(--color-accent); font-size:14px;">▶</span>
+            </div>
+            <div class="path-arrow-label" style="color:#27ae60; font-weight:700;">Seg 3</div>
+          </div>
+          <div class="path-node" style="border-color:#27ae60;">
+            <div class="path-node-title" style="color:#27ae60;">SDF-TOR</div>
+            <div class="path-node-sub">LC Cable</div>
+          </div>
+          <div class="path-arrow">
+            <div style="display:flex; align-items:center;">
+              <div class="path-arrow-line"></div>
+              <span style="color:var(--color-accent); font-size:14px;">▶</span>
+            </div>
+            <div class="path-arrow-label" style="color:#27ae60; font-weight:700;">Seg 3</div>
+          </div>
+          <div class="path-node">
+            <div class="path-node-title">TOR</div>
+            <div class="path-node-sub">LC Port</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infrastructure specs -->
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px,1fr));">
+        <div class="card" style="border-left:4px solid #e67e22;">
+          <h3 style="margin-bottom:12px; font-size:14px;">🔶 MMC/MPO Breakout</h3>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8;">
+            <strong>4 breakouts</strong> per MMC connector<br>
+            <strong>18 connectors</strong> per breakout<br>
+            <strong>72 total</strong> per rack unit<br>
+            Labels: <code>BO1–BO4</code>, each numbered <code>1–18</code>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid #8e44ad;">
+          <h3 style="margin-bottom:12px; font-size:14px;">🟣 SDF Panel</h3>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8;">
+            <strong>4+4 configuration</strong><br>
+            <strong>1U panel</strong> size<br>
+            Connects Segment 2 (TDF trunk) to Segment 3 (SDF-TOR LC cables)
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid #2980b9;">
+          <h3 style="margin-bottom:12px; font-size:14px;">🔵 TDF Panel</h3>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8;">
+            <strong>8+8 configuration</strong><br>
+            <strong>1U panel</strong> size<br>
+            Connects Segment 1 (Tile bridges) to Segment 2 (TDF-SDF trunk)
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid #27ae60;">
+          <h3 style="margin-bottom:12px; font-size:14px;">🟢 Label Convention</h3>
+          <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8;">
+            Breakout labels: <code>BO1, BO2, BO3, BO4</code><br>
+            Connector numbers: <code>1–18</code> per breakout<br>
+            Example: <code>BO2-07</code> = Breakout 2, connector 7
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo placeholder -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:16px;">
+        <div class="photo-placeholder" style="height:130px;">
+          <span class="photo-placeholder-icon">📷</span>
+          <span style="font-size:12px;">TDF Panel (8+8)</span>
+        </div>
+        <div class="photo-placeholder" style="height:130px;">
+          <span class="photo-placeholder-icon">📷</span>
+          <span style="font-size:12px;">SDF Panel (4+4)</span>
+        </div>
+        <div class="photo-placeholder" style="height:130px;">
+          <span class="photo-placeholder-icon">📷</span>
+          <span style="font-size:12px;">MMC/MPO Breakout</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Error Types -->
+    <section class="page-section" id="errors">
+      <h2 class="section-title">❌ Error Types</h2>
+      <p class="section-subtitle">The four Penrose error types — causes, symptoms, and resolution steps</p>
+
+      <div class="accordion">
+
+        <!-- ERROR 1: OpticNotDetectedError -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span class="error-badge" style="background:#fadbd8; color:#c0392b;">ERROR 1</span>
+              <span>OpticNotDetectedError — Optic Down</span>
+            </div>
+            <span class="accordion-icon">▾</span>
+          </div>
+          <div class="accordion-body">
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:16px;">
+              <div style="padding:10px 14px; background:rgba(192,57,43,0.08); border-radius:var(--radius-sm); border:1px solid #e74c3c;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#c0392b; margin-bottom:4px;">Optic State</div>
+                <div style="font-weight:700; font-size:14px; color:#c0392b;">DOWN</div>
+              </div>
+              <div style="padding:10px 14px; background:rgba(39,174,96,0.08); border-radius:var(--radius-sm); border:1px solid #27ae60;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#27ae60; margin-bottom:4px;">Admin State</div>
+                <div style="font-weight:700; font-size:14px; color:#27ae60;">UP</div>
+              </div>
+              <div style="padding:10px 14px; background:rgba(192,57,43,0.08); border-radius:var(--radius-sm); border:1px solid #e74c3c;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#c0392b; margin-bottom:4px;">Operational State</div>
+                <div style="font-weight:700; font-size:14px; color:#c0392b;">DOWN</div>
+              </div>
+            </div>
+            <div class="card-grid-2">
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:var(--color-danger);">⚠️ Possible Causes</div>
+                <ul style="padding-left:16px; line-height:2; font-size:13.5px;">
+                  <li>Optic inserted in wrong port</li>
+                  <li>Optic not fully seated — latch not clicked</li>
+                  <li>Damaged or defective optic</li>
+                  <li>Dirty MPO connector end-face</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:var(--color-success);">✅ Resolution Steps</div>
+                <ol style="padding-left:16px; line-height:2; font-size:13.5px;">
+                  <li>Check surrounding ports in NSM — verify correct port</li>
+                  <li>Re-seat optic — remove and reinsert firmly until click</li>
+                  <li>Perform MPO loopback test on the port</li>
+                  <li>Check NSM for optic detection after re-seat</li>
+                  <li>Raise J5 ticket if optic still not detected after re-seat</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ERROR 2: Missing Neighbor Error -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span class="error-badge" style="background:#fdebd0; color:#d35400;">ERROR 2</span>
+              <span>Missing Neighbor Error — Optic UP, No Link</span>
+            </div>
+            <span class="accordion-icon">▾</span>
+          </div>
+          <div class="accordion-body">
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:16px;">
+              <div style="padding:10px 14px; background:rgba(39,174,96,0.08); border-radius:var(--radius-sm); border:1px solid #27ae60;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#27ae60; margin-bottom:4px;">Optic State</div>
+                <div style="font-weight:700; font-size:14px; color:#27ae60;">UP</div>
+              </div>
+              <div style="padding:10px 14px; background:rgba(39,174,96,0.08); border-radius:var(--radius-sm); border:1px solid #27ae60;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#27ae60; margin-bottom:4px;">Admin State</div>
+                <div style="font-weight:700; font-size:14px; color:#27ae60;">UP</div>
+              </div>
+              <div style="padding:10px 14px; background:rgba(192,57,43,0.08); border-radius:var(--radius-sm); border:1px solid #e74c3c;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#c0392b; margin-bottom:4px;">Operational State</div>
+                <div style="font-weight:700; font-size:14px; color:#c0392b;">DOWN</div>
+              </div>
+            </div>
+            <div class="card-grid-2">
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:var(--color-danger);">⚠️ Possible Causes</div>
+                <ul style="padding-left:16px; line-height:2; font-size:13.5px;">
+                  <li>Wrong cable connected at tile or panel</li>
+                  <li>Broken fiber in one of the 3 segments</li>
+                  <li>No loopback present at far end</li>
+                  <li>Polarity mismatch in MPO cable</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:var(--color-success);">✅ Resolution Steps</div>
+                <div style="font-size:13.5px; line-height:1.8;">
+                  <div style="padding:8px 12px; background:rgba(192,57,43,0.08); border-radius:var(--radius-sm); border-left:3px solid #c0392b; margin-bottom:8px;">
+                    <strong>ALL ports fail:</strong> Check TDF-SDF segment first — likely a trunk cable issue
+                  </div>
+                  <div style="padding:8px 12px; background:rgba(230,126,34,0.08); border-radius:var(--radius-sm); border-left:3px solid #e67e22;">
+                    <strong>ONE port fails:</strong> Check individual cable integrity for that specific path — likely a single segment break
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ERROR 3: Device Posture Error -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span class="error-badge" style="background:#d6eaf8; color:#1a5276;">ERROR 3</span>
+              <span>Device Posture Error — Wrong Port State</span>
+            </div>
+            <span class="accordion-icon">▾</span>
+          </div>
+          <div class="accordion-body">
+            <div style="padding:12px 16px; background:rgba(41,128,185,0.08); border-radius:var(--radius-sm); border:1px solid #2980b9; margin-bottom:16px; font-size:13.5px;">
+              <strong>Symptom:</strong> Port state shows <span style="color:#27ae60; font-weight:700;">OPERATIONAL</span> but the system requires the port to be in state: <code>UNUSED</code> / <code>ALLOCATED</code> / <code>VALIDATED</code> / <code>MAINTENANCE</code>
+            </div>
+            <div class="card-grid-2">
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px;">📋 What This Means</div>
+                <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8;">
+                  The port is physically connected and operational, but the Penrose management system expects it to be in a different lifecycle state. This is a software/workflow state mismatch, not a physical cabling issue.
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:var(--color-success);">✅ Resolution</div>
+                <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8; margin-bottom:12px;">
+                  Use the <strong>Bladerunner workflow</strong> to correct the port state. Raise a TT using the template below.
+                </div>
+                <a href="https://t.corp.amazon.com/D431344239" target="_blank" class="tt-link">🎫 D431344239 — Bladerunner Workflow</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ERROR 4: Topology Validation Error -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span class="error-badge" style="background:#e8daef; color:#6c3483;">ERROR 4</span>
+              <span>Topology Validation Error — Topology Mismatch</span>
+            </div>
+            <span class="accordion-icon">▾</span>
+          </div>
+          <div class="accordion-body">
+            <div style="padding:12px 16px; background:rgba(142,68,173,0.08); border-radius:var(--radius-sm); border:1px solid #8e44ad; margin-bottom:16px; font-size:13.5px;">
+              <strong>Symptom:</strong> Morpheus reports a topology mismatch — the physical cabling does not match the expected topology in the Penrose management system (Lighthouse).
+            </div>
+            <div class="card-grid-2">
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px;">📋 What This Means</div>
+                <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8;">
+                  The Lighthouse topology database has stale or incorrect data about the physical connections. This can happen after cable moves, replacements, or when the system hasn't been updated after a physical change.
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:var(--color-success);">✅ Resolution</div>
+                <div style="font-size:13.5px; color:var(--color-text-muted); line-height:1.8; margin-bottom:12px;">
+                  <strong>Refresh Lighthouse</strong> to resync the topology database with the current physical state. Raise a TT using the template below.
+                </div>
+                <a href="https://t.corp.amazon.com/D417943692" target="_blank" class="tt-link">🎫 D417943692 — Refresh Lighthouse</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 7: Segment Troubleshooting -->
+    <section class="page-section" id="segments">
+      <h2 class="section-title">🔗 Segment Troubleshooting</h2>
+      <p class="section-subtitle">Step-by-step troubleshooting for each of the 3 Penrose cable segments</p>
+
+      <!-- Segment 1 -->
+      <div class="segment-box seg-1">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:36px; height:36px; border-radius:50%; background:#2980b9; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+          <div>
+            <div style="font-weight:800; font-size:16px; color:#2980b9;">Segment 1 — Tile to TDF</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">Bridge cables from tile MPO port to TDF patch panel</div>
+          </div>
+        </div>
+        <ol style="padding-left:20px; line-height:2.2; font-size:13.5px;">
+          <li><strong>Verify both ends</strong> — confirm the bridge cable is connected to the correct tile port AND the correct TDF panel port per the cutsheet</li>
+          <li><strong>Check serial number</strong> — verify the bridge cable serial number matches RDPM records</li>
+          <li><strong>Replace bridge cable</strong> — swap with a known-good bridge cable and re-run Morpheus</li>
+          <li><strong>If still failing</strong> — move to the next available port on the TDF panel and update RDPM</li>
+        </ol>
+        <div class="photo-placeholder" style="height:100px; margin-top:12px;">
+          <span class="photo-placeholder-icon" style="font-size:24px;">📷</span>
+          <span style="font-size:12px;">Photo: Segment 1 bridge cable at tile</span>
+        </div>
+      </div>
+
+      <!-- Segment 3 -->
+      <div class="segment-box seg-3">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:36px; height:36px; border-radius:50%; background:#27ae60; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+          <div>
+            <div style="font-weight:800; font-size:16px; color:#27ae60;">Segment 3 — TOR to SDF</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">LC cable from TOR switch port to SDF patch panel</div>
+          </div>
+        </div>
+        <ol style="padding-left:20px; line-height:2.2; font-size:13.5px;">
+          <li><strong>MPO loopback on SDF port</strong> — insert an MPO loopback on the SDF panel port for this connection</li>
+          <li><strong>Alternative:</strong> Use a new LC-MPO cable with Firefly caps on the SDF port</li>
+          <li><strong>If loopback PASSES:</strong> The SDF-TOR cable is good — run a new LC cable from TOR to SDF</li>
+          <li><strong>If loopback FAILS:</strong> Check the next segment (Segment 2) — the issue is upstream of the SDF</li>
+        </ol>
+        <div class="photo-placeholder" style="height:100px; margin-top:12px;">
+          <span class="photo-placeholder-icon" style="font-size:24px;">📷</span>
+          <span style="font-size:12px;">Photo: MPO loopback on SDF port</span>
+        </div>
+      </div>
+
+      <!-- Segment 2 -->
+      <div class="segment-box seg-2">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:36px; height:36px; border-radius:50%; background:#8e44ad; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+          <div>
+            <div style="font-weight:800; font-size:16px; color:#8e44ad;">Segment 2 — TDF to SDF (Trunk)</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">Vendor trunk cable between TDF and SDF patch panels</div>
+          </div>
+        </div>
+        <ol style="padding-left:20px; line-height:2.2; font-size:13.5px;">
+          <li><strong>Verify vendor cable</strong> — check the trunk cable behind the TDF and SDF panels. Confirm it is correctly seated at both ends</li>
+          <li><strong>Remove mini patch panel</strong> — if a mini patch panel is in the path, remove it and test direct connection</li>
+          <li><strong>Change to another port</strong> — move the connection to a different port on the TDF/SDF panel and re-test</li>
+          <li><strong>Run Link Checker</strong> — use the Link Checker tool to verify continuity through the trunk</li>
+          <li><strong>If Link Checker PASSES:</strong> The TDF-SDF trunk is broken — raise a TT using the template below</li>
+          <li><strong>If Link Checker FAILS:</strong> Check the next segment or escalate to Lead/L3</li>
+        </ol>
+        <div style="margin-top:14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <a href="https://t.corp.amazon.com/D408253990" target="_blank" class="tt-link">🎫 D408253990 — TDF-SDF Broken Trunk</a>
+        </div>
+        <div class="photo-placeholder" style="height:100px; margin-top:12px;">
+          <span class="photo-placeholder-icon" style="font-size:24px;">📷</span>
+          <span style="font-size:12px;">Photo: TDF-SDF trunk cable behind panels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Pro Tips -->
+    <section class="page-section" id="tips">
+      <h2 class="section-title">💡 Pro Tips</h2>
+      <p class="section-subtitle">Expert knowledge from experienced Penrose technicians at ZAZ</p>
+
+      <div style="display:grid; gap:12px;">
+
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <span style="font-size:24px; flex-shrink:0;">🔄</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Run Morpheus TWICE — Detection Delay</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">There is a known detection delay in the Morpheus system. Always run the validation twice with a 30–60 second gap between runs. A first-run RED result may become GREEN on the second run once the system has detected the connection. Only escalate if the second run also shows RED.</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid #2980b9;">
+          <span style="font-size:24px; flex-shrink:0;">🔗</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Combine Segments if Individual Checks Fail</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">If individual segment checks are inconclusive, try combining segments in your loopback test. For example, loop at the SDF to test Segments 1+2 together, then loop at the TDF to isolate Segment 1. This can help pinpoint the exact failure point more quickly.</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid #e67e22;">
+          <span style="font-size:24px; flex-shrink:0;">🎨</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Tile Colors — BLUE = Connector 1, ORANGE = Connector 2</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">On the tile panel, the connector color coding is: <span style="color:#2980b9; font-weight:700;">BLUE = Connector 1</span> (first MPO position) and <span style="color:#e67e22; font-weight:700;">ORANGE = Connector 2</span> (second MPO position). This is different from the Slot 1/Slot 2 LED colors — do not confuse connector color with LED color.</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid #c0392b;">
+          <span style="font-size:24px; flex-shrink:0;">📡</span>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Always Check NSM Before Disconnection</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Before disconnecting any Penrose cable, always check NSM to verify the current traffic state. Even if Morpheus shows an error, the port may still be carrying traffic on one slot. Use the Neighbors tab in NSM to confirm what is connected, and the Links tab to check recent link state history.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 9: TT Templates -->
+    <section class="page-section" id="tt">
+      <h2 class="section-title">🎫 TT Templates</h2>
+      <p class="section-subtitle">Pre-built ticket templates for common Penrose issues — use these to raise tickets quickly</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Issue</th><th>TT Template</th><th>When to Use</th><th>Link</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TDF-SDF Broken Trunk</strong></td>
+              <td><code>D408253990</code></td>
+              <td>Segment 2 Link Checker passes but no connectivity — trunk cable between TDF and SDF is broken</td>
+              <td><a href="https://t.corp.amazon.com/D408253990" target="_blank" class="tt-link" style="font-size:12px;">🎫 Open TT</a></td>
+            </tr>
+            <tr>
+              <td><strong>Bladerunner Workflow</strong></td>
+              <td><code>D431344239</code></td>
+              <td>Device Posture Error — port is OPERATIONAL but needs to be in UNUSED/ALLOCATED/VALIDATED/MAINTENANCE state</td>
+              <td><a href="https://t.corp.amazon.com/D431344239" target="_blank" class="tt-link" style="font-size:12px;">🎫 Open TT</a></td>
+            </tr>
+            <tr>
+              <td><strong>Topology Validation / Refresh Lighthouse</strong></td>
+              <td><code>D417943692</code></td>
+              <td>Topology Validation Error — Lighthouse topology database needs to be refreshed to match physical state</td>
+              <td><a href="https://t.corp.amazon.com/D417943692" target="_blank" class="tt-link" style="font-size:12px;">🎫 Open TT</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warning" style="margin-top:20px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Before Raising a TT</div>
+          <div class="callout-text">Always complete the relevant troubleshooting steps above before raising a TT. Include in your ticket: the rack ID, port number, error type from Morpheus, NSM screenshot, and all troubleshooting steps already attempted. This speeds up resolution significantly.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

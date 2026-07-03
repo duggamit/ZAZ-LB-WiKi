@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand">
+    <div class="navbar-logo">LB</div>
+    <span class="navbar-title">LB <span>Wiki</span></span>
+  </a>
+  <ul class="navbar-menu">
+    <li class="nav-item">
+      <a href="about.html" class="nav-link">About <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a>
+        <a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a>
+        <a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a>
+        <a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a>
+        <a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a>
+        <a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a>
+        <a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a>
+        <a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a>
+        <a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a>
+        <a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a>
+        <a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a>
+        <a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a>
+        <a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a>
+        <a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a>
+        <a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a>
+        <a href="penrose.html#slots" class="dropdown-item"><span class="icon">🔌</span>Slot ID</a>
+        <a href="penrose.html#errors" class="dropdown-item"><span class="icon">❌</span>Error Types</a>
+        <a href="penrose.html#segments" class="dropdown-item"><span class="icon">🔗</span>Segments</a>
+        <a href="penrose.html#tt" class="dropdown-item"><span class="icon">🎫</span>TT Templates</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a>
+        <a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a>
+        <a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a>
+        <div class="dropdown-divider"></div>
+        <a href="gallery.html" class="dropdown-item"><span class="icon">📷</span>Photo Gallery</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a>
+        <a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a>
+        <a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a>
+        <a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="gallery.html" class="nav-link active">Gallery</a>
+    </li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" />
+      <div class="search-results-dropdown" id="searchDropdown"></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <div class="mobile-nav-brand">
+    <div class="navbar-logo">LB</div>
+    <span>LB <em>Wiki</em></span>
+  </div>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About LB</a></li>
+    <li><a href="zaz.html">🏭 ZAZ Site</a></li>
+    <li><a href="sops.html">📋 Playbooks</a></li>
+    <li><a href="installation.html">🔧 Installation</a></li>
+    <li><a href="tools.html">🛠️ Tools</a></li>
+    <li><a href="network.html">🌐 Network</a></li>
+    <li><a href="metrics.html">📊 Metrics</a></li>
+    <li><a href="training.html">🎓 Training</a></li>
+    <li><a href="safety.html">🦺 Safety</a></li>
+    <li><a href="penrose.html">🔷 Penrose</a></li>
+    <li><a href="troubleshooting.html">🔍 Troubleshooting</a></li>
+    <li><a href="resources.html">🔗 Resources</a></li>
+    <li><a href="gallery.html">📷 Gallery</a></li>
+  </ul>
+</div>
+
+<!-- ── BREADCRUMB ── -->
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a>
+  <span class="separator">›</span>
+  <span class="current">📷 Photo Gallery</span>
+</div>
+
+<!-- ── PAGE LAYOUT ── -->
+<div class="page-wrapper">
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#gallery-all"><span class="icon">📷</span>All Photos</a></li>
+      <li class="sidebar-nav-item"><a href="#data-hall"><span class="icon">🏢</span>Data Hall</a></li>
+      <li class="sidebar-nav-item"><a href="#cable-trays"><span class="icon">🗂️</span>Cable Trays</a></li>
+      <li class="sidebar-nav-item"><a href="#penrose-gallery"><span class="icon">🔷</span>Penrose</a></li>
+      <li class="sidebar-nav-item"><a href="#team-gallery"><span class="icon">👥</span>Team</a></li>
+      <li class="sidebar-nav-item"><a href="#tools-gallery"><span class="icon">🧰</span>Tools</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div style="margin-bottom:32px;">
+      <h1 style="font-size:2rem; margin-bottom:8px;">📷 Photo Gallery</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Visual reference library for ZAZ Late Binding operations — installation techniques, hardware identification, and infrastructure documentation.</p>
+    </div>
+
+    <!-- How to Add Photos callout -->
+    <div class="callout callout-info" style="margin-bottom:28px;">
+      <span class="callout-icon">📸</span>
+      <div class="callout-content">
+        <div class="callout-title">How to Add Photos</div>
+        <div class="callout-text">To add photos to this gallery, replace the placeholder images with actual photos. Contact <a href="mailto:zaz-lb-all@amazon.es" style="color:var(--color-accent); font-weight:600;">zaz-lb-all@amazon.es</a> to submit photos for inclusion. Photos must not contain sensitive information, customer data, or security-sensitive infrastructure details.</div>
+      </div>
+    </div>
+
+    <!-- ── FILTER BAR ── -->
+    <section class="page-section" id="gallery-all">
+      <h2 class="section-title">📷 Photo Gallery</h2>
+      <p class="section-subtitle">Browse all photos or filter by category</p>
+
+      <div class="gallery-filter-bar">
+        <span style="font-size:13px; font-weight:700; color:var(--color-text-muted); align-self:center; margin-right:4px;">Filter:</span>
+        <button class="gallery-filter-btn active" data-filter="all">🌐 All</button>
+        <button class="gallery-filter-btn" data-filter="data-hall">🏢 Data Hall</button>
+        <button class="gallery-filter-btn" data-filter="cable-trays">🗂️ Cable Trays</button>
+        <button class="gallery-filter-btn" data-filter="penrose">🔷 Penrose</button>
+        <button class="gallery-filter-btn" data-filter="team">👥 Team</button>
+        <button class="gallery-filter-btn" data-filter="tools">🧰 Tools</button>
+      </div>
+
+      <!-- ── GALLERY GRID ── -->
+      <div class="gallery-grid" id="gallery-grid">
+
+        <!-- DATA HALL cards -->
+        <div class="gallery-card" data-category="data-hall" id="data-hall">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🏢</span>
+            <span class="gallery-placeholder-text">Data Hall Floor</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Data Hall Floor</div>
+            <div class="gallery-card-desc">ZAZ data hall floor view showing rack rows, hot/cold aisle containment, and overhead cable tray infrastructure.</div>
+            <span class="gallery-card-tag" style="background:rgba(255,149,0,0.12); color:var(--color-accent);">Data Hall</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="data-hall">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">📦</span>
+            <span class="gallery-placeholder-text">Rack Front View</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Rack Front View</div>
+            <div class="gallery-card-desc">Standard server rack front view showing server bricks, patch panels, and cable management.</div>
+            <span class="gallery-card-tag" style="background:rgba(255,149,0,0.12); color:var(--color-accent);">Data Hall</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="data-hall">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🔌</span>
+            <span class="gallery-placeholder-text">Rack Rear View</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Rack Rear View</div>
+            <div class="gallery-card-desc">Rack rear showing power connections, fiber patch cables, and copper management. Hot aisle side.</div>
+            <span class="gallery-card-tag" style="background:rgba(255,149,0,0.12); color:var(--color-accent);">Data Hall</span>
+          </div>
+        </div>
+
+        <!-- CABLE TRAYS cards -->
+        <div class="gallery-card" data-category="cable-trays" id="cable-trays">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🗂️</span>
+            <span class="gallery-placeholder-text">Cable Tray Installation</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Cable Tray Installation</div>
+            <div class="gallery-card-desc">Correct fiber and copper routing in overhead cable trays. Shows copper outermost, fiber over copper in middle.</div>
+            <span class="gallery-card-tag" style="background:rgba(52,152,219,0.15); color:#3498db;">Cable Trays</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="cable-trays">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">💡</span>
+            <span class="gallery-placeholder-text">Fiber Routing</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Fiber Routing</div>
+            <div class="gallery-card-desc">Fiber cable routing through data hall — bend radius protection at corners, white Velcro ties on rack side.</div>
+            <span class="gallery-card-tag" style="background:rgba(52,152,219,0.15); color:#3498db;">Cable Trays</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="cable-trays">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🔗</span>
+            <span class="gallery-placeholder-text">Patch Panel</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Patch Panel</div>
+            <div class="gallery-card-desc">LC fiber patch panel showing labeled ports, dust caps on unused ports, and correct cable dressing.</div>
+            <span class="gallery-card-tag" style="background:rgba(52,152,219,0.15); color:#3498db;">Cable Trays</span>
+          </div>
+        </div>
+
+        <!-- PENROSE cards -->
+        <div class="gallery-card" data-category="penrose" id="penrose-gallery">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🔷</span>
+            <span class="gallery-placeholder-text">Penrose Optics</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Penrose Optics</div>
+            <div class="gallery-card-desc">800Gb MPO Penrose optics showing Slot 1 (yellow/bottom) and Slot 2 (green/APC/top) connectors with LED indicators.</div>
+            <span class="gallery-card-tag" style="background:rgba(142,68,173,0.15); color:#9b59b6;">Penrose</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="penrose">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">📋</span>
+            <span class="gallery-placeholder-text">SDF Panel (4+4)</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">SDF Panel (4+4)</div>
+            <div class="gallery-card-desc">Sub Distribution Frame 4+4 1U panel. Connects Segment 2 (TDF trunk) to Segment 3 (SDF-TOR LC cables).</div>
+            <span class="gallery-card-tag" style="background:rgba(142,68,173,0.15); color:#9b59b6;">Penrose</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="penrose">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">📋</span>
+            <span class="gallery-placeholder-text">TDF Panel (8+8)</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">TDF Panel (8+8)</div>
+            <div class="gallery-card-desc">Top Distribution Frame 8+8 1U panel. Connects Segment 1 (Tile bridges) to Segment 2 (TDF-SDF trunk).</div>
+            <span class="gallery-card-tag" style="background:rgba(142,68,173,0.15); color:#9b59b6;">Penrose</span>
+          </div>
+        </div>
+
+        <!-- TEAM cards -->
+        <div class="gallery-card" data-category="team" id="team-gallery">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">👥</span>
+            <span class="gallery-placeholder-text">LB Team Photo</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">LB Team Photo</div>
+            <div class="gallery-card-desc">ZAZ Late Binding team group photo — IPS Cabling · Infrastructure Delivery · Zaragoza, Spain.</div>
+            <span class="gallery-card-tag" style="background:rgba(46,204,113,0.12); color:#2ecc71;">Team</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="team">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🏆</span>
+            <span class="gallery-placeholder-text">Team Achievement</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Team Achievement</div>
+            <div class="gallery-card-desc">ZAZ71 PFHO ROM01 milestone completion — team celebrating first hardware on in the new data hall.</div>
+            <span class="gallery-card-tag" style="background:rgba(46,204,113,0.12); color:#2ecc71;">Team</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="team">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🎓</span>
+            <span class="gallery-placeholder-text">Training Session</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Training Session</div>
+            <div class="gallery-card-desc">Hands-on training session for new LB technicians — fiber handling, optics installation, and safety procedures.</div>
+            <span class="gallery-card-tag" style="background:rgba(46,204,113,0.12); color:#2ecc71;">Team</span>
+          </div>
+        </div>
+
+        <!-- TOOLS cards -->
+        <div class="gallery-card" data-category="tools" id="tools-gallery">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🧰</span>
+            <span class="gallery-placeholder-text">Tool Kit</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Tool Kit</div>
+            <div class="gallery-card-desc">Standard LB technician tool kit — scissors, Velcro ties, fiber inspection scope, cleaning kit, ESD wrist strap, label printer.</div>
+            <span class="gallery-card-tag" style="background:rgba(243,156,18,0.12); color:#f39c12;">Tools</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="tools">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🔬</span>
+            <span class="gallery-placeholder-text">Fiber Inspection Scope</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Fiber Inspection Scope</div>
+            <div class="gallery-card-desc">400x fiber inspection scope used to verify connector end-face cleanliness before installation per IEC 61300-3-35.</div>
+            <span class="gallery-card-tag" style="background:rgba(243,156,18,0.12); color:#f39c12;">Tools</span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="tools">
+          <div class="gallery-placeholder">
+            <span class="gallery-placeholder-icon">🖨️</span>
+            <span class="gallery-placeholder-text">Brady Label Printer</span>
+            <span class="gallery-placeholder-sub">➕ Add Photo Here</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">Brady Label Printer</div>
+            <div class="gallery-card-desc">Brady label printer configured for ZAZ71 cable labeling convention — used for all fiber and copper patch cord identification.</div>
+            <span class="gallery-card-tag" style="background:rgba(243,156,18,0.12); color:#f39c12;">Tools</span>
+          </div>
+        </div>
+
+      </div><!-- /gallery-grid -->
+    </section>
+
+    <!-- Section anchors for sidebar navigation -->
+    <div id="data-hall-section" style="height:0; overflow:hidden;"></div>
+    <div id="cable-trays-section" style="height:0; overflow:hidden;"></div>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-col-title">LB Wiki</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Late Binding</a></li>
+        <li><a href="zaz.html">ZAZ Site Info</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Playbooks &amp; Guides</div>
+      <ul class="footer-links">
+        <li><a href="sops.html">Playbook Overview</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="safety.html">Safety</a></li>
+        <li><a href="training.html">Training</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Operations</div>
+      <ul class="footer-links">
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="network.html">Network</a></li>
+        <li><a href="metrics.html">Metrics</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li>
+        <li><a href="resources.html#contacts">All Contacts</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">
+      © 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span>
+    </div>
+    <div class="footer-bottom-text">
+      <span>Amazon Web Services</span> · Internal Use Only
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+
+</body>
+</html>

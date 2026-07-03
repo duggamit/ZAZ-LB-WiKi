@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    /* Decision tree */
+    .decision-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .dt-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      transition: all var(--transition);
+    }
+    .dt-node:hover { border-color: var(--color-accent); box-shadow: var(--shadow-sm); }
+    .dt-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .dt-question { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .dt-answer { font-size: 13px; color: var(--color-text-muted); }
+    .dt-yes { color: #27ae60; font-weight: 700; }
+    .dt-no { color: #c0392b; font-weight: 700; }
+    .dt-connector {
+      width: 2px;
+      height: 16px;
+      background: var(--color-border);
+      margin-left: 29px;
+      margin-bottom: 0;
+    }
+
+    /* Escalation matrix */
+    .escalation-level {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      margin-bottom: 10px;
+      background: var(--color-card-bg);
+      transition: all var(--transition);
+    }
+    .escalation-level:hover { box-shadow: var(--shadow-md); }
+    .escalation-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link active">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#slots" class="dropdown-item"><span class="icon">🔌</span>Slot ID</a><a href="penrose.html#errors" class="dropdown-item"><span class="icon">❌</span>Error Types</a><a href="penrose.html#segments" class="dropdown-item"><span class="icon">🔗</span>Segments</a><a href="penrose.html#tt" class="dropdown-item"><span class="icon">🎫</span>TT Templates</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Troubleshooting</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#quick-ref"><span class="icon">⚡</span>Quick Reference</a></li>
+      <li class="sidebar-nav-item"><a href="#decision-tree"><span class="icon">🌳</span>Decision Tree</a></li>
+      <li class="sidebar-nav-item"><a href="#escalation"><span class="icon">🚨</span>Escalation Matrix</a></li>
+      <li class="sidebar-nav-item"><a href="#fiber-issues"><span class="icon">💡</span>Fiber Issues</a></li>
+      <li class="sidebar-nav-item"><a href="#penrose-issues"><span class="icon">🔷</span>Penrose Issues</a></li>
+      <li class="sidebar-nav-item"><a href="#process-issues"><span class="icon">📋</span>Process Issues</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>🔍 Troubleshooting Guide</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Quick reference for common LB issues, decision tree for systematic diagnosis, and escalation matrix for ZAZ operations.</p>
+    </div>
+
+    <!-- Quick Reference Table -->
+    <section class="page-section" id="quick-ref">
+      <h2 class="section-title">⚡ Quick Reference Table</h2>
+      <p class="section-subtitle">Common issues — root cause, resolution, and primary tool at a glance</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Root Cause</th>
+              <th>Resolution</th>
+              <th>Tool</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rack not in RATS</strong></td>
+              <td>Allocation not confirmed or data entry error</td>
+              <td>Contact provisioning team. Do not start work. Raise Penrose ticket to RATS admin if data error.</td>
+              <td>🐀 RATS</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>Brick mismatch</strong></td>
+              <td>Wrong brick type in CloudForge vs physical</td>
+              <td>Verify physical brick model. Update CloudForge BOM. Re-stage correct materials before installation.</td>
+              <td>☁️ CloudForge</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>Loopback failure</strong></td>
+              <td>Wrong cable, broken fiber, dirty connector, wrong polarity</td>
+              <td>Inspect &amp; clean connectors. Verify polarity. Test with known-good cable. Run Morpheus twice.</td>
+              <td>🌐 Morpheus</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>Position blocked</strong></td>
+              <td>Rack position occupied or reserved by another team</td>
+              <td>Check RATS for reservation status. Contact provisioning to resolve conflict. Do not displace existing equipment.</td>
+              <td>🐀 RATS</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cable tray full</strong></td>
+              <td>Tray at 70%+ fill ratio — no space for new cables</td>
+              <td>Assess tray capacity. Remove unused/decommissioned cables. Request tray expansion from DCEO team if needed.</td>
+              <td>📋 Penrose</td>
+              <td><span class="badge badge-active">P3</span></td>
+            </tr>
+            <tr>
+              <td><strong>Wrong cable length</strong></td>
+              <td>BOM error or rack position changed after staging</td>
+              <td>Do not stretch cable. Return to staging. Retrieve correct length from Waterfall calculation. Update BOM note.</td>
+              <td>💧 Waterfall</td>
+              <td><span class="badge badge-active">P3</span></td>
+            </tr>
+            <tr>
+              <td><strong>Optic not lighting</strong></td>
+              <td>Wrong port, not seated, damaged optic, dirty connector</td>
+              <td>Re-seat optic. Inspect &amp; clean MPO connector. Verify correct port in NSM. Try known-good optic.</td>
+              <td>📡 NSM</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>CM rejected</strong></td>
+              <td>Wrong CM type for site classification, standfast period</td>
+              <td>Check site classification (new construction = no CM). Review standfast calendar. Use correct CM template.</td>
+              <td>📋 CM Ref Library</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>No link light</strong></td>
+              <td>Wrong port, wrong polarity, damaged cable, wrong transceiver</td>
+              <td>Verify port assignment in RDPM. Check polarity (Tx→Rx). Test with known-good cable. Verify transceiver part number.</td>
+              <td>🗄️ RDPM</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td><strong>Morpheus not generated</strong></td>
+              <td>Penrose ticket not progressed to Testing stage in Boost</td>
+              <td>Open ticket in Boost. Scan rack barcode. Progress ticket to "Testing" stage. Morpheus link will auto-generate.</td>
+              <td>🚀 Boost</td>
+              <td><span class="badge badge-active">P3</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Decision Tree -->
+    <section class="page-section" id="decision-tree">
+      <h2 class="section-title">🌳 Troubleshooting Decision Tree</h2>
+      <p class="section-subtitle">Systematic approach — follow this tree for any LB issue before escalating</p>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="decision-tree">
+
+          <div class="dt-node" style="border-left:4px solid var(--color-accent);">
+            <span class="dt-icon">🚨</span>
+            <div>
+              <div class="dt-question">START: What is the problem?</div>
+              <div class="dt-answer">Identify the exact symptom. Is it a physical issue (no link, wrong cable) or a system issue (Morpheus RED, Penrose blocked)?</div>
+            </div>
+          </div>
+          <div class="dt-connector"></div>
+
+          <div class="dt-node" style="border-left:4px solid #2980b9;">
+            <span class="dt-icon">🔷</span>
+            <div>
+              <div class="dt-question">Is this a Penrose / 800Gb optics issue?</div>
+              <div class="dt-answer"><span class="dt-yes">YES →</span> Go to <a href="penrose.html">Penrose Troubleshooting Guide</a> — check error type (OpticNotDetected, MissingNeighbor, DevicePosture, TopologyValidation)<br><span class="dt-no">NO →</span> Continue below</div>
+            </div>
+          </div>
+          <div class="dt-connector"></div>
+
+          <div class="dt-node" style="border-left:4px solid #e67e22;">
+            <span class="dt-icon">🐀</span>
+            <div>
+              <div class="dt-question">Check RATS — is the rack correctly allocated?</div>
+              <div class="dt-answer"><span class="dt-yes">YES, allocated →</span> Continue to next step<br><span class="dt-no">NO, not allocated →</span> Contact provisioning. Do not start work until RATS shows "Allocated".</div>
+            </div>
+          </div>
+          <div class="dt-connector"></div>
+
+          <div class="dt-node" style="border-left:4px solid #8e44ad;">
+            <span class="dt-icon">⚡</span>
+            <div>
+              <div class="dt-question">Check power — is the brick powered and accessible?</div>
+              <div class="dt-answer"><span class="dt-yes">YES, powered →</span> Continue to next step<br><span class="dt-no">NO, not powered →</span> Contact DCEO team (javcarl@) to resolve power issue before cabling.</div>
+            </div>
+          </div>
+          <div class="dt-connector"></div>
+
+          <div class="dt-node" style="border-left:4px solid #27ae60;">
+            <span class="dt-icon">🔌</span>
+            <div>
+              <div class="dt-question">Check cable — is the correct cable installed at the correct port?</div>
+              <div class="dt-answer"><span class="dt-yes">YES, correct →</span> Continue to Morpheus test<br><span class="dt-no">NO, wrong cable/port →</span> Verify RDPM port assignment. Replace with correct cable. Re-inspect and clean connectors.</div>
+            </div>
+          </div>
+          <div class="dt-connector"></div>
+
+          <div class="dt-node" style="border-left:4px solid #16a085;">
+            <span class="dt-icon">🌐</span>
+            <div>
+              <div class="dt-question">Test Morpheus — run validation (twice with 30s gap)</div>
+              <div class="dt-answer"><span class="dt-yes">GREEN →</span> ✅ Issue resolved. Proceed to sign-off and close Penrose ticket.<br><span class="dt-no">RED →</span> Check specific failing segment. See <a href="penrose.html#segments">Segment Troubleshooting</a>. If still RED after segment checks, escalate to L2.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Escalation Matrix -->
+    <section class="page-section" id="escalation">
+      <h2 class="section-title">🚨 Escalation Matrix</h2>
+      <p class="section-subtitle">Who to contact and when — four escalation levels for ZAZ LB operations</p>
+
+      <div class="escalation-level" style="border-left:4px solid #27ae60;">
+        <div class="escalation-badge" style="background:#27ae60;">L1</div>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Level 1 — Technician (Self-Resolve)</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-bottom:6px;">Use the Quick Reference table and Decision Tree above. Check RATS, RDPM, NSM. Run Morpheus twice. Consult <a href="penrose.html">Penrose guide</a> for optics issues.</div>
+          <div style="font-size:12px;"><strong>Escalate when:</strong> Issue not resolved after 30 minutes of troubleshooting, or SLA is at risk</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;"><span class="badge badge-active">First Response</span></div>
+      </div>
+
+      <div class="escalation-level" style="border-left:4px solid #e67e22;">
+        <div class="escalation-badge" style="background:#e67e22;">L2</div>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Level 2 — Team Lead / L3 Support</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-bottom:6px;"><strong>Contact:</strong> Jesus (jesusvil@) — Team Lead / L3 Support</div>
+          <div style="font-size:12px;"><strong>Escalate when:</strong> SLA at risk (&lt;24h remaining), materials unavailable, RATS/RDPM data conflict, technical issue beyond technician scope, Penrose errors requiring TT</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;"><span class="badge badge-warning">SLA Risk</span></div>
+      </div>
+
+      <div class="escalation-level" style="border-left:4px solid #c0392b;">
+        <div class="escalation-badge" style="background:#c0392b;">L3</div>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Level 3 — DCO (Data Center Operations)</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-bottom:6px;"><strong>Contact:</strong> David (ferndavi@) — DCO<br>Required for: occupied port authorization, production disconnections, power issues, cross-team coordination</div>
+          <div style="font-size:12px;"><strong>Escalate when:</strong> Production port needs to be disconnected, SLA breach, resource conflict, cross-team issue</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;"><span class="badge badge-critical">Production Impact</span></div>
+      </div>
+
+      <div class="escalation-level" style="border-left:4px solid #8e44ad;">
+        <div class="escalation-badge" style="background:#8e44ad;">L4</div>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Level 4 — NRE (Network Reliability Engineering)</div>
+          <div style="font-size:13px; color:var(--color-text-muted); margin-bottom:6px;">Network engineering team for complex network issues, Penrose system errors, Lighthouse topology issues, and cross-region coordination. Engaged via TT tickets.</div>
+          <div style="font-size:12px;"><strong>Escalate when:</strong> Penrose TT required (D408253990, D431344239, D417943692), network architecture issue, system-level failure</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;"><span class="badge badge-info">Network Engineering</span></div>
+      </div>
+
+      <div class="callout callout-danger" style="margin-top:16px;">
+        <span class="callout-icon">🚨</span>
+        <div class="callout-content">
+          <div class="callout-title">Immediate Escalation — No Delay</div>
+          <div class="callout-text">Escalate immediately (call, do not email) for: safety incidents, production network outages, physical damage to infrastructure, suspected ESD damage. Emergency: <strong>112</strong> | Site Security: <strong>ext. 5555</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fiber Issues -->
+    <section class="page-section" id="fiber-issues">
+      <h2 class="section-title">💡 Fiber Troubleshooting</h2>
+      <p class="section-subtitle">Common fiber optic issues and step-by-step resolutions</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Resolution</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>No link light after connection</td>
+              <td>Dirty connector, wrong polarity, damaged fiber, wrong transceiver</td>
+              <td>1. Inspect &amp; clean connectors. 2. Verify polarity (Tx→Rx). 3. Test with known-good cable. 4. Check transceiver part number vs BOM.</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td>Intermittent link drops</td>
+              <td>Marginal connector cleanliness, micro-bend, loose connection</td>
+              <td>1. Re-inspect and clean all connectors. 2. Check for tight bends (&lt;30mm radius). 3. Re-seat connectors. 4. Run OTDR to identify fault location.</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+            <tr>
+              <td>OTDR shows high loss at connector</td>
+              <td>Dirty or damaged connector end-face</td>
+              <td>1. Inspect with scope. 2. Clean with appropriate tool. 3. Re-test. 4. If still failing after 3 attempts, replace connector/cable.</td>
+              <td><span class="badge badge-active">P3</span></td>
+            </tr>
+            <tr>
+              <td>OTDR shows break in fiber</td>
+              <td>Physical damage — bend, crush, cut</td>
+              <td>1. Locate break using OTDR distance reading. 2. Inspect cable along route. 3. Replace damaged cable. 4. Re-test end-to-end.</td>
+              <td><span class="badge badge-critical">P1</span></td>
+            </tr>
+            <tr>
+              <td>MPO/MTP polarity mismatch</td>
+              <td>Wrong polarity type (A/B/C) or key orientation</td>
+              <td>1. Verify polarity type against design doc. 2. Check key-up/key-down orientation. 3. Use polarity tester. 4. Replace with correct polarity cable.</td>
+              <td><span class="badge badge-warning">P2</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Penrose Issues -->
+    <section class="page-section" id="penrose-issues">
+      <h2 class="section-title">🔷 Penrose Issues</h2>
+      <p class="section-subtitle">Quick reference for Penrose 800Gb optics errors — see <a href="penrose.html">full Penrose guide</a> for detailed troubleshooting</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Error</th><th>State</th><th>Quick Fix</th><th>TT Template</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>OpticNotDetectedError</strong></td>
+              <td>Optic DOWN, Admin UP, Operational DOWN</td>
+              <td>Re-seat optic. Check surrounding ports in NSM. MPO loopback test. Raise J5 ticket if still not detected.</td>
+              <td>J5 ticket</td>
+            </tr>
+            <tr>
+              <td><strong>Missing Neighbor Error</strong></td>
+              <td>Optic UP, Admin UP, Operational DOWN</td>
+              <td>ALL fail → check TDF-SDF trunk first. ONE fails → check individual cable integrity per segment.</td>
+              <td><a href="https://t.corp.amazon.com/D408253990" target="_blank">D408253990</a></td>
+            </tr>
+            <tr>
+              <td><strong>Device Posture Error</strong></td>
+              <td>Port OPERATIONAL, needs UNUSED/ALLOCATED/VALIDATED</td>
+              <td>Use Bladerunner workflow to correct port state.</td>
+              <td><a href="https://t.corp.amazon.com/D431344239" target="_blank">D431344239</a></td>
+            </tr>
+            <tr>
+              <td><strong>Topology Validation Error</strong></td>
+              <td>Topology mismatch in Lighthouse</td>
+              <td>Refresh Lighthouse topology database.</td>
+              <td><a href="https://t.corp.amazon.com/D417943692" target="_blank">D417943692</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:14px; text-align:center;">
+        <a href="penrose.html" class="btn btn-primary">🔷 Full Penrose Troubleshooting Guide →</a>
+      </div>
+    </section>
+
+    <!-- Process Issues -->
+    <section class="page-section" id="process-issues">
+      <h2 class="section-title">📋 Process &amp; Workflow Issues</h2>
+      <p class="section-subtitle">Common process problems and how to handle them</p>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>📦</span> Materials Not Available or Incorrect</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Do not substitute materials without engineering approval</li>
+              <li>Set Penrose ticket status to "Blocked"</li>
+              <li>Add detailed note: what is missing/wrong, what is needed</li>
+              <li>Notify team lead (jesusvil@) immediately</li>
+              <li>Team lead contacts provisioning/warehouse to resolve</li>
+              <li>Resume work only when correct materials confirmed available</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>🏗️</span> Rack Position Changed After Installation Started</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Stop installation immediately</li>
+              <li>Document current state in Penrose ticket</li>
+              <li>Notify team lead and provisioning team</li>
+              <li>Do not remove installed cabling until instructed</li>
+              <li>Wait for updated RATS allocation and new BOM from CloudForge</li>
+              <li>Create LB-REWORK ticket if cabling needs to be moved</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>⏰</span> SLA at Risk</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Immediately notify team lead when SLA is at risk (&lt;24 hours remaining)</li>
+              <li>Identify the specific blocker causing the delay</li>
+              <li>Escalate Penrose ticket to "Escalated" status</li>
+              <li>Team lead escalates to DCO (ferndavi@) if needed</li>
+              <li>Consider requesting additional technician resource</li>
+              <li>Document all actions taken in Penrose ticket with timestamps</li>
+            </ol>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header"><div class="accordion-title"><span>📝</span> CM Rejected or Wrong CM Type</div><span class="accordion-icon">▾</span></div>
+          <div class="accordion-body">
+            <ol style="padding-left:20px; line-height:2;">
+              <li>Check site classification: new construction and JITDC sites are <strong>exempt from CM</strong></li>
+              <li>Check standfast calendar — blocked/grey days are exempt</li>
+              <li>For legacy sites with decommissioning: CM IS required</li>
+              <li>Use the correct CM template from the CM Reference Library</li>
+              <li>Contact team lead if unsure about site classification</li>
+              <li>See <a href="resources.html#cm-exemptions">CM Exemptions table</a> in Resources</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

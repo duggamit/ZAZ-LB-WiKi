@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link active">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a><a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Training</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#knet"><span class="icon">💻</span>KNET Courses</a></li>
+      <li class="sidebar-nav-item"><a href="#curriculum"><span class="icon">📚</span>Curriculum Tracks</a></li>
+      <li class="sidebar-nav-item"><a href="#safety-training"><span class="icon">🦺</span>Safety Trainings</a></li>
+      <li class="sidebar-nav-item"><a href="#onboarding"><span class="icon">🚀</span>Onboarding Timeline</a></li>
+      <li class="sidebar-nav-item"><a href="#certifications"><span class="icon">🏆</span>Certifications</a></li>
+      <li class="sidebar-nav-item"><a href="#annual"><span class="icon">📅</span>Annual Requirements</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>🎓 Training &amp; Onboarding</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">KNET courses, curriculum tracks, safety certifications, and onboarding timeline for ZAZ Late Binding team members.</p>
+    </div>
+
+    <!-- KNET Courses -->
+    <section class="page-section" id="knet">
+      <h2 class="section-title">💻 KNET Courses</h2>
+      <p class="section-subtitle">Required online courses available through the Amazon KNET learning platform</p>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-content">
+          <div class="callout-title">Accessing KNET</div>
+          <div class="callout-text">All KNET courses are available through the Amazon internal learning portal. Search by course name or course ID. Completions are automatically recorded in your training profile. Contact <a href="mailto:zaz-lb-all@amazon.es">zaz-lb-all@amazon.es</a> if you cannot access a required course.</div>
+        </div>
+      </div>
+
+      <div class="table-wrapper" style="margin-top:20px;">
+        <table>
+          <thead>
+            <tr><th>Course</th><th>Duration</th><th>Format</th><th>Track</th><th>Required For</th><th>Renewal</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Introduction to Late Binding</strong></td>
+              <td>45 min</td>
+              <td>Self-paced + quiz</td>
+              <td><span class="badge badge-info">Basics</span></td>
+              <td>All LB technicians</td>
+              <td>Annual</td>
+            </tr>
+            <tr>
+              <td><strong>Cable Prep &amp; Installation</strong></td>
+              <td>60 min</td>
+              <td>Video + practical</td>
+              <td><span class="badge badge-info">Basics</span></td>
+              <td>All LB technicians</td>
+              <td>Annual</td>
+            </tr>
+            <tr>
+              <td><strong>Fiber Optic Networks</strong></td>
+              <td>90 min</td>
+              <td>Classroom + lab</td>
+              <td><span class="badge badge-warning">Foundation</span></td>
+              <td>All LB technicians</td>
+              <td>Annual</td>
+            </tr>
+            <tr>
+              <td><strong>Fiber Uplink Disconnection</strong></td>
+              <td>30 min</td>
+              <td>Self-paced + assessment</td>
+              <td><span class="badge badge-warning">Foundation</span></td>
+              <td>All LB technicians</td>
+              <td>Annual</td>
+            </tr>
+            <tr>
+              <td><strong>LBO SOP Readthrough</strong></td>
+              <td>45 min</td>
+              <td>Document review + quiz</td>
+              <td><span class="badge badge-warning">Foundation</span></td>
+              <td>All LB technicians</td>
+              <td>Annual (after SOP update)</td>
+            </tr>
+            <tr>
+              <td><strong>LBO Brick Upload</strong></td>
+              <td>60 min</td>
+              <td>Hands-on lab</td>
+              <td><span class="badge badge-danger">Intermediate</span></td>
+              <td>Senior technicians</td>
+              <td>Biennial</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Curriculum Tracks -->
+    <section class="page-section" id="curriculum">
+      <h2 class="section-title">📚 Curriculum Tracks</h2>
+      <p class="section-subtitle">Three structured learning paths for LB technicians at different experience levels</p>
+
+      <div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
+
+        <!-- Basics -->
+        <div class="card" style="border-top:4px solid #2980b9;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+            <div style="width:40px; height:40px; border-radius:50%; background:#2980b9; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+            <div>
+              <div style="font-weight:700; font-size:16px;">Basics</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">New hires — Week 1–2</div>
+            </div>
+          </div>
+          <ul style="padding-left:16px; line-height:2; font-size:13.5px; margin-bottom:16px;">
+            <li>Introduction to Late Binding (45 min)</li>
+            <li>Cable Prep &amp; Installation (60 min)</li>
+            <li>ZAZ Site Safety Induction</li>
+            <li>Tool Access Setup (RATS, RDPM, Penrose)</li>
+            <li>Data Hall Orientation Walk</li>
+          </ul>
+          <div style="padding:10px; background:rgba(41,128,185,0.1); border-radius:var(--radius-sm); font-size:12px; color:#2980b9; font-weight:600;">
+            ✓ Complete before any supervised work
+          </div>
+        </div>
+
+        <!-- Foundation -->
+        <div class="card" style="border-top:4px solid #e67e22;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+            <div style="width:40px; height:40px; border-radius:50%; background:#e67e22; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+            <div>
+              <div style="font-weight:700; font-size:16px;">Foundation</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Weeks 3–6 — supervised work</div>
+            </div>
+          </div>
+          <ul style="padding-left:16px; line-height:2; font-size:13.5px; margin-bottom:16px;">
+            <li>Fiber Optic Networks (90 min)</li>
+            <li>Fiber Uplink Disconnection (30 min)</li>
+            <li>LBO SOP Readthrough (45 min)</li>
+            <li>Tools Training (RATS, RDPM, CloudForge, Boost)</li>
+            <li>10 supervised rack deployments</li>
+          </ul>
+          <div style="padding:10px; background:rgba(230,126,34,0.1); border-radius:var(--radius-sm); font-size:12px; color:#e67e22; font-weight:600;">
+            ✓ Complete before independent work
+          </div>
+        </div>
+
+        <!-- Intermediate -->
+        <div class="card" style="border-top:4px solid #8e44ad;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+            <div style="width:40px; height:40px; border-radius:50%; background:#8e44ad; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+            <div>
+              <div style="font-weight:700; font-size:16px;">Intermediate</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Weeks 7+ — advanced skills</div>
+            </div>
+          </div>
+          <ul style="padding-left:16px; line-height:2; font-size:13.5px; margin-bottom:16px;">
+            <li>LBO Brick Upload (60 min)</li>
+            <li>Advanced Troubleshooting</li>
+            <li>Morpheus Validation Deep Dive</li>
+            <li>Mentoring &amp; Sign-off Authority</li>
+            <li>25+ independent deployments</li>
+          </ul>
+          <div style="padding:10px; background:rgba(142,68,173,0.1); border-radius:var(--radius-sm); font-size:12px; color:#8e44ad; font-weight:600;">
+            ✓ Required for senior technician role
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Safety Trainings -->
+    <section class="page-section" id="safety-training">
+      <h2 class="section-title">🦺 Safety Trainings</h2>
+      <p class="section-subtitle">Mandatory safety certifications for ZAZ LB technicians</p>
+
+      <div class="callout callout-danger" style="margin-bottom:20px;">
+        <span class="callout-icon">🚨</span>
+        <div class="callout-content">
+          <div class="callout-title">Safety Training is Non-Negotiable</div>
+          <div class="callout-text">No technician may perform any LB work without current safety certifications. Expired certifications must be renewed before returning to work. There are no exceptions.</div>
+        </div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px,1fr));">
+
+        <div class="card" style="border-left:4px solid #c0392b;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span style="font-size:32px;">🚜</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">MEWP Certification</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Mobile Elevated Work Platform</div>
+            </div>
+          </div>
+          <div style="font-size:13.5px; color:var(--color-text-muted); margin-bottom:12px;">Required for any work above 2m height using scissor lifts or boom lifts in data halls. Includes theory exam and practical assessment on ZAZ-approved MEWP equipment.</div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span><strong>Duration:</strong> 1 day</span>
+            <span><strong>Renewal:</strong> Every 3 years</span>
+          </div>
+          <div style="margin-top:10px;">
+            <a href="https://w.amazon.com/bin/view/ZAZ/HealthAndSafety/MEWPGoldenRules" target="_blank" style="font-size:12px; color:var(--color-accent); font-weight:600;">📋 MEWP Golden Rules →</a>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid #e67e22;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span style="font-size:32px;">🪢</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Full Harness Certification</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Fall Arrest System</div>
+            </div>
+          </div>
+          <div style="font-size:13.5px; color:var(--color-text-muted); margin-bottom:12px;">Required for all MEWP operations and any work at height where fall arrest is required. Covers harness inspection, donning, connection points, and rescue procedures.</div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span><strong>Duration:</strong> 4 hours</span>
+            <span><strong>Renewal:</strong> Annual</span>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid #27ae60;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span style="font-size:32px;">🪜</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Ladder Checklist</div>
+              <div style="font-size:12px; color:var(--color-text-muted);">Safe Ladder Use</div>
+            </div>
+          </div>
+          <div style="font-size:13.5px; color:var(--color-text-muted); margin-bottom:12px;">Required before using any ladder in ZAZ data halls. Covers ladder inspection, correct positioning, 3-point contact rule, and prohibited uses. Completed as part of site induction.</div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span><strong>Duration:</strong> 30 min</span>
+            <span><strong>Renewal:</strong> Annual</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Onboarding Timeline -->
+    <section class="page-section" id="onboarding">
+      <h2 class="section-title">🚀 Onboarding Timeline</h2>
+      <p class="section-subtitle">4-week structured onboarding program for new ZAZ LB technicians</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Week 1 — Days 1–3</div>
+          <div class="timeline-title">🦺 Safety &amp; Site Tour</div>
+          <div class="timeline-desc">
+            Amazon onboarding paperwork and badge access. ZAZ site safety induction — emergency exits, muster points, PPE locations. Data hall orientation walk with team lead. ESD training and wrist strap certification. MEWP and ladder safety briefing. Tool account setup: RATS, RDPM, Penrose, CloudForge, Boost, MICE.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Week 1 — Days 4–5 &amp; Week 2</div>
+          <div class="timeline-title">💻 KNET &amp; Shadow</div>
+          <div class="timeline-desc">
+            Complete all Basics track KNET courses: Introduction to LB (45 min) and Cable Prep &amp; Installation (60 min). Shadow experienced technician on 3–5 live rack deployments. Observe full workflow: RATS check → materials staging → installation → Boost/Morpheus → sign-off. Ask questions — no hands-on work yet.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Week 3</div>
+          <div class="timeline-title">🔧 Supervised Practice</div>
+          <div class="timeline-desc">
+            Begin Foundation track KNET courses. Perform LB work under direct supervision of senior technician. Technician guides each step — copper first, fiber second, optics via Mobility, Boost validation. Complete minimum 5 supervised rack deployments. Senior technician performs all sign-offs.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Week 4</div>
+          <div class="timeline-title">✅ Independent Work</div>
+          <div class="timeline-desc">
+            Complete remaining Foundation track courses. Perform LB work independently with periodic check-ins from team lead. Complete minimum 5 independent deployments. Team lead performs sign-offs. End-of-week assessment with team lead — review quality, speed, and documentation. Certification issued upon passing assessment.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="page-section" id="certifications">
+      <h2 class="section-title">🏆 Certifications</h2>
+      <p class="section-subtitle">Required certifications for ZAZ Late Binding technicians</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Certification</th><th>Description</th><th>Duration</th><th>Renewal</th><th>Required For</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>LB-CERT-001</strong><br><span style="font-size:11px; color:var(--color-text-muted);">LB Fundamentals</span></td>
+              <td>Late Binding methodology, workflow, SOPs, tools overview</td>
+              <td>8 hours</td>
+              <td>Annual</td>
+              <td>All LB technicians</td>
+            </tr>
+            <tr>
+              <td><strong>LB-CERT-002</strong><br><span style="font-size:11px; color:var(--color-text-muted);">Fiber Optics</span></td>
+              <td>Fiber installation, cleaning, OTDR testing, MPO/MTP handling</td>
+              <td>16 hours</td>
+              <td>Annual</td>
+              <td>All LB technicians</td>
+            </tr>
+            <tr>
+              <td><strong>LB-CERT-003</strong><br><span style="font-size:11px; color:var(--color-text-muted);">ESD &amp; Safety</span></td>
+              <td>ESD procedures, PPE requirements, emergency response</td>
+              <td>4 hours</td>
+              <td>Annual</td>
+              <td>All LB technicians</td>
+            </tr>
+            <tr>
+              <td><strong>LB-CERT-004</strong><br><span style="font-size:11px; color:var(--color-text-muted);">Tools Proficiency</span></td>
+              <td>RATS, RDPM, CloudForge, Penrose, Boost, Morpheus</td>
+              <td>8 hours</td>
+              <td>Annual</td>
+              <td>All LB technicians</td>
+            </tr>
+            <tr>
+              <td><strong>LB-CERT-005</strong><br><span style="font-size:11px; color:var(--color-text-muted);">Senior Technician</span></td>
+              <td>Advanced troubleshooting, mentoring, sign-off authority</td>
+              <td>24 hours</td>
+              <td>Biennial</td>
+              <td>Senior technicians only</td>
+            </tr>
+            <tr>
+              <td><strong>MEWP</strong><br><span style="font-size:11px; color:var(--color-text-muted);">Work at Height</span></td>
+              <td>Mobile Elevated Work Platform operation and safety</td>
+              <td>1 day</td>
+              <td>Every 3 years</td>
+              <td>All technicians (work at height)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Annual Requirements -->
+    <section class="page-section" id="annual">
+      <h2 class="section-title">📅 Annual Training Requirements</h2>
+      <p class="section-subtitle">Mandatory annual recertification for all active LB technicians</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Training</th><th>Duration</th><th>Deadline</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon Safety Fundamentals</td><td>2 hours</td><td>January 31</td><td>Online (KNET)</td></tr>
+            <tr><td>ESD Awareness Recertification</td><td>1 hour</td><td>January 31</td><td>Online + practical</td></tr>
+            <tr><td>Ladder Checklist Refresher</td><td>30 min</td><td>February 28</td><td>Online (KNET)</td></tr>
+            <tr><td>Full Harness Recertification</td><td>4 hours</td><td>March 31</td><td>Practical assessment</td></tr>
+            <tr><td>Fiber Optic Safety Refresher</td><td>2 hours</td><td>March 31</td><td>Classroom</td></tr>
+            <tr><td>LB SOP Review (after updates)</td><td>2 hours</td><td>June 30</td><td>Self-paced + quiz</td></tr>
+            <tr><td>Tools Proficiency Check</td><td>1 hour</td><td>June 30</td><td>Practical assessment</td></tr>
+            <tr><td>Emergency Response Refresher</td><td>1 hour</td><td>September 30</td><td>Classroom drill</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warning" style="margin-top:16px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Lapsed Certifications</div>
+          <div class="callout-text">Technicians with lapsed certifications must complete recertification before performing unsupervised LB work. Managers are notified 30 days before expiry. Contact <a href="mailto:zaz-lb-all@amazon.es">zaz-lb-all@amazon.es</a> to schedule recertification.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

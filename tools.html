@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tools – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link active">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a><a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><span class="current">Tools</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#tool-grid"><span class="icon">🛠️</span>All Tools</a></li>
+      <li class="sidebar-nav-item"><a href="#rats"><span class="icon">🐀</span>RATS</a></li>
+      <li class="sidebar-nav-item"><a href="#rdpm"><span class="icon">🗄️</span>RDPM</a></li>
+      <li class="sidebar-nav-item"><a href="#cloudforge"><span class="icon">☁️</span>CloudForge</a></li>
+      <li class="sidebar-nav-item"><a href="#boost"><span class="icon">🚀</span>Boost</a></li>
+      <li class="sidebar-nav-item"><a href="#boost-morpheus"><span class="icon">🔄</span>Boost → Morpheus</a></li>
+      <li class="sidebar-nav-item"><a href="#other"><span class="icon">🔧</span>Other Tools</a></li>
+      <li class="sidebar-nav-item"><a href="#quick-ref"><span class="icon">⚡</span>Quick Reference</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>🛠️ LB Operational Tools</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">All tools used by the ZAZ Late Binding team — from rack allocation and asset management to network validation and workflow automation.</p>
+    </div>
+
+    <!-- Tool Grid -->
+    <section class="page-section" id="tool-grid">
+      <h2 class="section-title">All Tools</h2>
+      <p class="section-subtitle">15 tools across the LB toolchain — click any card to learn more</p>
+
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;">
+
+        <!-- RATS -->
+        <a href="#rats" style="text-decoration:none;">
+          <div class="card" style="border-top:3px solid #e67e22; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <span style="font-size:28px;">🐀</span>
+              <div>
+                <div style="font-weight:700; font-size:15px; color:var(--color-text);">RATS</div>
+                <div style="font-size:11px; color:var(--color-text-muted);">rdpm.amazon.com/rack_allocation_tool</div>
+              </div>
+            </div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Allocate demand — manage rack position allocations across data halls</div>
+          </div>
+        </a>
+
+        <!-- RDPM -->
+        <a href="#rdpm" style="text-decoration:none;">
+          <div class="card" style="border-top:3px solid #2980b9; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <span style="font-size:28px;">🗄️</span>
+              <div>
+                <div style="font-weight:700; font-size:15px; color:var(--color-text);">RDPM</div>
+                <div style="font-size:11px; color:var(--color-text-muted);">rdpm.amazon.com</div>
+              </div>
+            </div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Manage plans &amp; labels — rack and data port management, asset documentation</div>
+          </div>
+        </a>
+
+        <!-- CloudForge -->
+        <a href="#cloudforge" style="text-decoration:none;">
+          <div class="card" style="border-top:3px solid #8e44ad; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <span style="font-size:28px;">☁️</span>
+              <div>
+                <div style="font-weight:700; font-size:15px; color:var(--color-text);">CloudForge</div>
+                <div style="font-size:11px; color:var(--color-text-muted);">cloudforge-build.amazon.com</div>
+              </div>
+            </div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Floor plans &amp; BOMs — data hall floor plans, cable schedules, design specs</div>
+          </div>
+        </a>
+
+        <!-- Waterfall -->
+        <div class="card" style="border-top:3px solid #16a085;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">💧</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Waterfall</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">waterfall.corp.amazon.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Cable length calculator — determine exact cable lengths for any rack position in any data hall</div>
+        </div>
+
+        <!-- MICE -->
+        <div class="card" style="border-top:3px solid #d35400;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🖱️</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">MICE</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">mice.corp.amazon.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Inventory management — track cables, transceivers, and hardware. Check out assets to Penrose tickets</div>
+        </div>
+
+        <!-- Bruno -->
+        <div class="card" style="border-top:3px solid #2980b9;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🔵</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Bruno</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">bruno.beta.harmony.a2z.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Fiber path management — visualize and manage fiber paths across data halls and patch panels</div>
+        </div>
+
+        <!-- Boost -->
+        <a href="#boost" style="text-decoration:none;">
+          <div class="card" style="border-top:3px solid #ff9900; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <span style="font-size:28px;">🚀</span>
+              <div>
+                <div style="font-weight:700; font-size:15px; color:var(--color-text);">Boost</div>
+                <div style="font-size:11px; color:var(--color-text-muted);">app.boost.aws.a2z.com/platform</div>
+              </div>
+            </div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Scanning &amp; workflows — progress Penrose tickets, trigger Morpheus validation, scanning workflows</div>
+          </div>
+        </a>
+
+        <!-- Morpheus -->
+        <div class="card" style="border-top:3px solid #27ae60;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🌐</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Morpheus</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">us-east-1.prod.ui.morpheus.networking.aws.dev</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Cabling validation — verify fiber and copper connections are correct. GREEN = pass, RED = fail</div>
+        </div>
+
+        <!-- Argo -->
+        <div class="card" style="border-top:3px solid #c0392b;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">⚓</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Argo</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">aws.argo.ocean-wave.aws.a2z.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Delivery planning — rack deployment scheduling, capacity planning, and delivery coordination</div>
+        </div>
+
+        <!-- Uplink Harmony -->
+        <div class="card" style="border-top:3px solid #1a5276;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🔗</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Uplink Harmony</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">uplink.gamma.harmony.a2z.com/dashboard</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Uplink management — manage and track fiber uplink connections between racks and network infrastructure</div>
+        </div>
+
+        <!-- Mobility -->
+        <div class="card" style="border-top:3px solid #6c3483;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">📱</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Mobility</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">mobility.amazon.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Asset tracking — request and track transceivers and hardware. Scan barcodes to assign assets to tickets</div>
+        </div>
+
+        <!-- Brady Printer -->
+        <div class="card" style="border-top:3px solid #7f8c8d;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🖨️</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Brady Printer</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">Physical label printing</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Print cable labels from RDPM. Brady BMP61 or BMP71 printers located in each data hall staging area</div>
+        </div>
+
+        <!-- NSM -->
+        <div class="card" style="border-top:3px solid #0e6655;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">📡</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">NSM</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">nsm-zaz.aka.corp.amazon.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Network state management — verify port traffic state, check link status, occupied port verification</div>
+        </div>
+
+        <!-- Johnny5 -->
+        <div class="card" style="border-top:3px solid #b7950b;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🤖</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Johnny5</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">johnny5.amazon.com</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Port tickets — automated port assignment ticketing system for network port requests and changes</div>
+        </div>
+
+        <!-- SwitchBuilder -->
+        <div class="card" style="border-top:3px solid #922b21;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:28px;">🔀</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">SwitchBuilder</div>
+              <div style="font-size:11px; color:var(--color-text-muted);">Internal network config tool</div>
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--color-text-muted);">Network configuration — build and deploy switch configurations for new rack deployments</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RATS Detail -->
+    <section class="page-section" id="rats">
+      <h2 class="section-title">🐀 RATS — Rack Allocation Tool</h2>
+      <p class="section-subtitle">The starting point for every LB deployment — allocate demand and manage rack positions</p>
+      <div class="callout callout-info">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-content">
+          <div class="callout-title">Access RATS</div>
+          <div class="callout-text"><a href="https://rdpm.amazon.com/rack_allocation_tool" target="_blank">rdpm.amazon.com/rack_allocation_tool</a> — Requires Amazon corporate network or VPN.</div>
+        </div>
+      </div>
+      <div class="card-grid-2" style="margin-top:16px;">
+        <div class="card">
+          <span class="card-icon">📋</span>
+          <div class="card-title">What RATS Does</div>
+          <div class="card-desc">RATS manages physical rack position allocations within data halls. It tracks which racks are allocated, to which team, and for which deployment. All LB work begins with a confirmed RATS allocation.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔄</span>
+          <div class="card-title">LB Workflow in RATS</div>
+          <div class="card-desc">
+            <ol style="padding-left:16px; line-height:1.8; font-size:13px; margin:0;">
+              <li>Receive rack deployment request</li>
+              <li>Verify rack position in RATS</li>
+              <li>Confirm allocation status = "Allocated"</li>
+              <li>Note rack ID for Penrose ticket</li>
+              <li>Update to "In Progress" when work begins</li>
+              <li>Mark "Complete" after sign-off</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RDPM Detail -->
+    <section class="page-section" id="rdpm">
+      <h2 class="section-title">🗄️ RDPM — Rack &amp; Data Port Manager</h2>
+      <p class="section-subtitle">Primary system of record for all cable, port, and asset documentation</p>
+      <div class="callout callout-info">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-content">
+          <div class="callout-title">Access RDPM</div>
+          <div class="callout-text"><a href="https://rdpm.amazon.com" target="_blank">rdpm.amazon.com</a> — Source of truth for all port assignments, cable IDs, and asset records.</div>
+        </div>
+      </div>
+      <div class="card-grid-2" style="margin-top:16px;">
+        <div class="card"><span class="card-icon">📊</span><div class="card-title">Asset Tracking</div><div class="card-desc">Every cable, transceiver, and hardware item installed during LB work must be documented in RDPM with serial numbers and port assignments.</div></div>
+        <div class="card"><span class="card-icon">🔌</span><div class="card-title">Port Management</div><div class="card-desc">Verify port assignments before installation. Update port status to "Connected" with cable ID after installation. Generate cutsheets for field use.</div></div>
+        <div class="card"><span class="card-icon">🏷️</span><div class="card-title">Label Generation</div><div class="card-desc">Generate cable labels directly from RDPM. Labels follow the ZAZ naming convention and are printed on Brady printers in the staging area.</div></div>
+        <div class="card"><span class="card-icon">📄</span><div class="card-title">Documentation</div><div class="card-desc">Attach OTDR test results, cable schedules, and installation notes to RDPM records. Creates complete audit trail for every rack deployment.</div></div>
+      </div>
+    </section>
+
+    <!-- CloudForge Detail -->
+    <section class="page-section" id="cloudforge">
+      <h2 class="section-title">☁️ CloudForge — Floor Plans &amp; BOMs</h2>
+      <p class="section-subtitle">Data hall floor plans, cable schedules, and Bill of Materials for LB deployments</p>
+      <div class="callout callout-info">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-content">
+          <div class="callout-title">Access CloudForge</div>
+          <div class="callout-text"><a href="https://cloudforge-build.amazon.com" target="_blank">cloudforge-build.amazon.com</a> — Source of truth for BOMs, floor plans, and design specs.</div>
+        </div>
+      </div>
+      <div class="card-grid-2" style="margin-top:16px;">
+        <div class="card"><span class="card-icon">🗺️</span><div class="card-title">Floor Plans</div><div class="card-desc">Interactive data hall floor plans showing rack positions, cable tray routes, and patch panel locations. Use to calculate cable run distances before staging materials.</div></div>
+        <div class="card"><span class="card-icon">📦</span><div class="card-title">Bill of Materials</div><div class="card-desc">CloudForge generates the BOM for each rack deployment — exact part numbers, quantities, cable lengths, and transceiver types. Always verify materials against the CloudForge BOM.</div></div>
+      </div>
+    </section>
+
+    <!-- Boost Detail -->
+    <section class="page-section" id="boost">
+      <h2 class="section-title">🚀 Boost — Scanning &amp; Workflows</h2>
+      <p class="section-subtitle">AWS platform portal for scanning workflows and Penrose ticket progression</p>
+      <div class="callout callout-info">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-content">
+          <div class="callout-title">Access Boost</div>
+          <div class="callout-text"><a href="https://app.boost.aws.a2z.com/platform" target="_blank">app.boost.aws.a2z.com/platform</a> — Used on mobile devices for barcode scanning in data halls.</div>
+        </div>
+      </div>
+      <div class="card-grid-2" style="margin-top:16px;">
+        <div class="card"><span class="card-icon">📱</span><div class="card-title">Mobile Scanning</div><div class="card-desc">Use Boost on a mobile device to scan rack barcodes, transceiver barcodes, and cable labels. Scanning automatically updates the associated Penrose ticket and RDPM records.</div></div>
+        <div class="card"><span class="card-icon">🔄</span><div class="card-title">Ticket Progression</div><div class="card-desc">Progress Penrose tickets through workflow stages using Boost. When you progress a ticket to the testing stage, Boost automatically generates the Morpheus validation link.</div></div>
+      </div>
+    </section>
+
+    <!-- Boost → Morpheus Workflow -->
+    <section class="page-section" id="boost-morpheus">
+      <h2 class="section-title">🔄 Boost → Morpheus Validation Workflow</h2>
+      <p class="section-subtitle">The complete cabling validation process — from installation to GREEN sign-off</p>
+
+      <div class="callout callout-warning" style="margin-bottom:24px;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-content">
+          <div class="callout-title">Do Not Close Until GREEN</div>
+          <div class="callout-text">Never close a Penrose ticket with a RED Morpheus result. A RED result means the cabling has an error that must be resolved before the rack can be handed off to operations.</div>
+        </div>
+      </div>
+
+      <div style="position:relative; padding-left:48px;">
+        <div style="position:absolute; left:18px; top:0; bottom:0; width:3px; background:linear-gradient(to bottom, #ff9900, #27ae60); border-radius:2px;"></div>
+
+        <div style="position:relative; margin-bottom:20px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#ff9900; color:#232f3e; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">1</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Complete Cabling</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Finish all fiber and copper installation per the installation guide. Verify all link lights are active. Apply all labels. Update RDPM with port assignments and cable IDs.</div>
+          </div>
+        </div>
+
+        <div style="position:relative; margin-bottom:20px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#ff9900; color:#232f3e; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">2</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Progress in Boost</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Open the Penrose ticket in <strong>Boost</strong> on your mobile device or desktop. Scan the rack barcode to confirm the correct rack. Progress the ticket to the "Testing" stage using the Boost workflow.</div>
+          </div>
+        </div>
+
+        <div style="position:relative; margin-bottom:20px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#ff9900; color:#232f3e; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">3</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Boost Generates Morpheus Link</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Boost automatically generates a unique Morpheus validation link for the rack position. The link appears in the Boost ticket view. Copy or tap the link to open Morpheus.</div>
+          </div>
+        </div>
+
+        <div style="position:relative; margin-bottom:20px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#ff9900; color:#232f3e; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">4</div>
+          <div class="card" style="margin:0;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Run Morpheus Validation</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Open the Morpheus link and run the full validation suite. Morpheus checks all fiber connections, copper connections, transceiver presence, and port assignments against the design specification.</div>
+          </div>
+        </div>
+
+        <div style="position:relative; margin-bottom:20px;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#27ae60; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">5a</div>
+          <div class="card" style="margin:0; border-left:4px solid #27ae60;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px; color:#27ae60;">GREEN ✓ — Close Position</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">All validation checks passed. Take a screenshot of the GREEN result. Attach to the Penrose ticket. Proceed to supervisor sign-off. Close the Penrose ticket with completion notes.</div>
+          </div>
+        </div>
+
+        <div style="position:relative; margin-bottom:0;">
+          <div style="position:absolute; left:-36px; top:4px; width:36px; height:36px; border-radius:50%; background:#c0392b; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px var(--color-bg);">5b</div>
+          <div class="card" style="margin:0; border-left:4px solid #c0392b;">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px; color:#c0392b;">RED ✗ — Troubleshoot</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">One or more validation checks failed. Review the specific failing check in Morpheus — it will indicate which port or connection has an error. Fix the issue, re-run validation. Do not close the ticket until GREEN. See <a href="troubleshooting.html">Troubleshooting Guide</a> for common RED causes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Tools -->
+    <section class="page-section" id="other">
+      <h2 class="section-title">🔧 Other Tools Reference</h2>
+      <p class="section-subtitle">Quick reference for remaining LB tools</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Tool</th><th>URL</th><th>Primary Use</th><th>When to Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>💧 Waterfall</strong></td><td><a href="https://waterfall.corp.amazon.com" target="_blank">waterfall.corp.amazon.com</a></td><td>Cable length calculation</td><td>Pre-installation — calculate exact cable lengths</td></tr>
+            <tr><td><strong>⚓ Argo</strong></td><td><a href="https://aws.argo.ocean-wave.aws.a2z.com" target="_blank">aws.argo.ocean-wave.aws.a2z.com</a></td><td>Delivery planning</td><td>Scheduling and capacity planning for deployments</td></tr>
+            <tr><td><strong>🔗 Uplink Harmony</strong></td><td><a href="https://uplink.gamma.harmony.a2z.com/dashboard" target="_blank">uplink.gamma.harmony.a2z.com/dashboard</a></td><td>Uplink management</td><td>Managing fiber uplink connections and tracking</td></tr>
+            <tr><td><strong>📱 Mobility</strong></td><td><a href="https://mobility.amazon.com" target="_blank">mobility.amazon.com</a></td><td>Asset tracking</td><td>Requesting and tracking transceivers via barcode scan</td></tr>
+            <tr><td><strong>🖨️ Brady Printer</strong></td><td>Physical device (staging area)</td><td>Label printing</td><td>Print cable labels from RDPM before installation</td></tr>
+            <tr><td><strong>📡 NSM ZAZ</strong></td><td><a href="https://nsm-zaz.aka.corp.amazon.com" target="_blank">nsm-zaz.aka.corp.amazon.com</a></td><td>Network state</td><td>Verify port traffic state for occupied port procedure</td></tr>
+            <tr><td><strong>🤖 Johnny5</strong></td><td><a href="https://johnny5.amazon.com" target="_blank">johnny5.amazon.com</a></td><td>Port tickets</td><td>Automated port assignment and change ticketing</td></tr>
+            <tr><td><strong>🔀 SwitchBuilder</strong></td><td>Internal</td><td>Network config</td><td>Build switch configurations for new rack deployments</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quick Reference -->
+    <section class="page-section" id="quick-ref">
+      <h2 class="section-title">⚡ Quick Reference — Which Tool for Which Task</h2>
+      <p class="section-subtitle">Fast lookup for the right tool for each LB task</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Task</th><th>Primary Tool</th><th>Secondary Tool</th></tr></thead>
+          <tbody>
+            <tr><td>Check rack allocation</td><td>🐀 RATS</td><td>🗄️ RDPM</td></tr>
+            <tr><td>Calculate cable lengths</td><td>💧 Waterfall</td><td>☁️ CloudForge</td></tr>
+            <tr><td>Get BOM for deployment</td><td>☁️ CloudForge</td><td>🗄️ RDPM</td></tr>
+            <tr><td>Check out transceivers</td><td>📱 Mobility</td><td>🖱️ MICE</td></tr>
+            <tr><td>Document cable installation</td><td>🗄️ RDPM</td><td>🔷 Penrose</td></tr>
+            <tr><td>Print cable labels</td><td>🖨️ Brady Printer</td><td>🗄️ RDPM</td></tr>
+            <tr><td>Progress Penrose ticket</td><td>🚀 Boost</td><td>🔷 Penrose</td></tr>
+            <tr><td>Validate cabling</td><td>🌐 Morpheus</td><td>🚀 Boost</td></tr>
+            <tr><td>Check port traffic state</td><td>📡 NSM</td><td>🌐 Morpheus</td></tr>
+            <tr><td>Manage fiber paths</td><td>🔵 Bruno</td><td>🔗 Uplink Harmony</td></tr>
+            <tr><td>Inventory management</td><td>🖱️ MICE</td><td>📱 Mobility</td></tr>
+            <tr><td>Delivery scheduling</td><td>⚓ Argo</td><td>🐀 RATS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation – ZAZ LB Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  <a href="index.html" class="navbar-brand"><div class="navbar-logo">LB</div><span class="navbar-title">LB <span>Wiki</span></span></a>
+  <ul class="navbar-menu">
+    <li class="nav-item"><a href="about.html" class="nav-link">About <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="about.html#overview" class="dropdown-item"><span class="icon">📖</span>Overview</a><a href="about.html#history" class="dropdown-item"><span class="icon">📅</span>History &amp; Timeline</a><a href="about.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="about.html#global" class="dropdown-item"><span class="icon">🌍</span>Global Deployment</a><a href="about.html#team" class="dropdown-item"><span class="icon">👥</span>Meet the Team</a></div></li>
+    <li class="nav-item"><a href="sops.html" class="nav-link active">Playbooks <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="sops.html#overview" class="dropdown-item"><span class="icon">📋</span>Playbook Overview</a><a href="installation.html" class="dropdown-item"><span class="icon">🔧</span>Installation</a><a href="safety.html" class="dropdown-item"><span class="icon">🦺</span>Safety</a><a href="sops.html#optics" class="dropdown-item"><span class="icon">💡</span>LB Optics</a><a href="sops.html#signoff" class="dropdown-item"><span class="icon">✅</span>Sign-off</a></div></li>
+    <li class="nav-item"><a href="tools.html" class="nav-link">Tools <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="tools.html#rats" class="dropdown-item"><span class="icon">🐀</span>RATS</a><a href="tools.html#rdpm" class="dropdown-item"><span class="icon">🗄️</span>RDPM</a><a href="tools.html#cloudforge" class="dropdown-item"><span class="icon">☁️</span>CloudForge</a><a href="tools.html#boost" class="dropdown-item"><span class="icon">🚀</span>Boost</a><a href="tools.html#other" class="dropdown-item"><span class="icon">🛠️</span>Other Tools</a></div></li>
+    <li class="nav-item"><a href="metrics.html" class="nav-link">Operations <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="metrics.html" class="dropdown-item"><span class="icon">📊</span>Metrics &amp; KPIs</a><a href="network.html" class="dropdown-item"><span class="icon">🌐</span>Network</a><a href="troubleshooting.html" class="dropdown-item"><span class="icon">🔍</span>Troubleshooting</a><a href="training.html" class="dropdown-item"><span class="icon">🎓</span>Training</a></div></li>
+    <li class="nav-item"><a href="penrose.html" class="nav-link">Penrose <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="penrose.html#overview" class="dropdown-item"><span class="icon">🔷</span>Overview</a><a href="penrose.html#workflow" class="dropdown-item"><span class="icon">🔄</span>Workflow</a><a href="penrose.html#tickets" class="dropdown-item"><span class="icon">🎫</span>Tickets</a><a href="penrose.html#faq" class="dropdown-item"><span class="icon">❓</span>FAQ</a></div></li>
+    <li class="nav-item"><a href="resources.html" class="nav-link">Resources <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="resources.html#links" class="dropdown-item"><span class="icon">🔗</span>Useful Links</a><a href="resources.html#docs" class="dropdown-item"><span class="icon">📄</span>Documents</a><a href="resources.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+    <li class="nav-item"><a href="zaz.html" class="nav-link">ZAZ <span class="chevron">▾</span></a><div class="dropdown-menu"><a href="zaz.html#overview" class="dropdown-item"><span class="icon">🏭</span>Site Overview</a><a href="zaz.html#az" class="dropdown-item"><span class="icon">🗺️</span>Availability Zones</a><a href="zaz.html#zaz71" class="dropdown-item"><span class="icon">🏗️</span>ZAZ71 Specs</a><a href="zaz.html#leadership" class="dropdown-item"><span class="icon">👔</span>Leadership</a><a href="zaz.html#contacts" class="dropdown-item"><span class="icon">📞</span>Contacts</a></div></li>
+  </ul>
+  <div class="navbar-right">
+    <div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search wiki…" autocomplete="off" /><div class="search-results-dropdown" id="searchDropdown"></div></div>
+    <button class="theme-toggle" id="themeToggle"><span>☀️</span> Light Mode</button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Home</a></li><li><a href="about.html">📖 About LB</a></li><li><a href="zaz.html">🏭 ZAZ Site</a></li><li><a href="sops.html">📋 Playbooks</a></li><li><a href="installation.html">🔧 Installation</a></li><li><a href="tools.html">🛠️ Tools</a></li><li><a href="network.html">🌐 Network</a></li><li><a href="metrics.html">📊 Metrics</a></li><li><a href="training.html">🎓 Training</a></li><li><a href="safety.html">🦺 Safety</a></li><li><a href="penrose.html">🔷 Penrose</a></li><li><a href="troubleshooting.html">🔍 Troubleshooting</a></li><li><a href="resources.html">🔗 Resources</a></li>
+  </ul>
+</div>
+
+<div class="breadcrumb-bar">
+  <a href="index.html">🏠 Home</a><span class="separator">›</span><a href="sops.html">Playbooks</a><span class="separator">›</span><span class="current">Installation</span>
+</div>
+
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <ul class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="#types"><span class="icon">🏗️</span>Installation Types</a></li>
+      <li class="sidebar-nav-item"><a href="#pre-install"><span class="icon">📋</span>Pre-Installation Checklist</a></li>
+      <li class="sidebar-nav-item"><a href="#steps"><span class="icon">🔧</span>Step-by-Step Guide</a></li>
+      <li class="sidebar-nav-item"><a href="#cable-types"><span class="icon">🎨</span>Cable Types &amp; Colors</a></li>
+      <li class="sidebar-nav-item"><a href="#standards"><span class="icon">📐</span>Standards &amp; Rules</a></li>
+      <li class="sidebar-nav-item"><a href="#handoff"><span class="icon">✅</span>Handoff Checklist</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div style="margin-bottom:32px;">
+      <h1>🔧 LB Installation Guide</h1>
+      <p style="color:var(--color-text-muted); font-size:15px;">Step-by-step installation procedures for Late Binding fiber and copper cabling in ZAZ data halls. SLA: <strong>48 hours</strong> from ticket assignment to handoff.</p>
+    </div>
+
+    <!-- Installation Types -->
+    <section class="page-section" id="types">
+      <h2 class="section-title">🏗️ Installation Types</h2>
+      <p class="section-subtitle">Four installation configurations used across ZAZ data halls</p>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px,1fr));">
+
+        <div class="card" style="border-top:4px solid #2980b9;">
+          <span class="card-icon">🔵</span>
+          <div class="card-title">In-Row</div>
+          <div class="card-desc">Standard installation where the server rack is cabled to the Top-of-Rack (ToR) switch within the same row. Shortest cable runs. Most common configuration in ZAZ71 OPTDC data halls.</div>
+          <div style="margin-top:12px; font-size:12px; padding:6px 10px; background:var(--color-table-alt); border-radius:4px; color:var(--color-text-muted);">Typical fiber run: 3–8m</div>
+        </div>
+
+        <div class="card" style="border-top:4px solid #e67e22;">
+          <span class="card-icon">🟠</span>
+          <div class="card-title">Direct Cabling</div>
+          <div class="card-desc">Server rack cabled directly to the spine or aggregation switch without an intermediate patch panel. Used for specific high-bandwidth or low-latency requirements. Requires engineering approval.</div>
+          <div style="margin-top:12px; font-size:12px; padding:6px 10px; background:var(--color-table-alt); border-radius:4px; color:var(--color-text-muted);">Typical fiber run: 5–20m</div>
+        </div>
+
+        <div class="card" style="border-top:4px solid #27ae60;">
+          <span class="card-icon">🟢</span>
+          <div class="card-title">Out of Row — Data Halls</div>
+          <div class="card-desc">Rack positioned outside its designated row in a standard data hall environment. Requires longer cable runs and careful slack management. Common during infill or capacity expansion phases.</div>
+          <div style="margin-top:12px; font-size:12px; padding:6px 10px; background:var(--color-table-alt); border-radius:4px; color:var(--color-text-muted);">Typical fiber run: 10–30m</div>
+        </div>
+
+        <div class="card" style="border-top:4px solid #8e44ad;">
+          <span class="card-icon">🟣</span>
+          <div class="card-title">Out of Row — PODs</div>
+          <div class="card-desc">Rack deployed in a POD (Point of Delivery) environment outside the standard row structure. Requires specific POD cabling standards and may involve overhead tray routing through multiple zones.</div>
+          <div style="margin-top:12px; font-size:12px; padding:6px 10px; background:var(--color-table-alt); border-radius:4px; color:var(--color-text-muted);">Typical fiber run: 15–50m</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pre-Installation Checklist -->
+    <section class="page-section" id="pre-install">
+      <h2 class="section-title">📋 Pre-Installation Checklist</h2>
+      <p class="section-subtitle">Complete all items before starting any physical installation work</p>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-content">
+          <div class="callout-title">Before You Touch Any Cable</div>
+          <div class="callout-text">All five pre-installation steps must be completed and verified before beginning physical work. If any step cannot be completed, set the Penrose ticket to "Blocked" and notify your team lead.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; display:grid; gap:12px;">
+        <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <div style="width:32px; height:32px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Calculate Distances — CloudForge</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Open CloudForge and retrieve the floor plan for the target data hall. Calculate the exact cable run distances from the rack position to the patch panel / ToR switch. Confirm cable lengths match the BOM. Note any obstacles or routing constraints.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <div style="width:32px; height:32px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Get Cables from Storage</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Retrieve all cables from the designated storage area. Verify each cable against the BOM — part number, length, fiber type (OM4/OS2), and connector type (LC/MPO). Check for physical damage. Stage cables at the work area.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <div style="width:32px; height:32px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Update MICE</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Log into <a href="https://mice.corp.amazon.com" target="_blank">MICE</a> and update the inventory records for the cables and hardware being staged. Confirm asset availability and check out items to the active Penrose ticket. This ensures accurate inventory tracking.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <div style="width:32px; height:32px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">4</div>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Print Labels — RDPM</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Generate and print cable labels from RDPM using the Brady label printer. Labels must follow the ZAZ naming convention (ZAZ[SITE]-[HALL]-[ROW][COL]-[RACK]-[PORT]-[TYPE]). Print labels for both ends of every cable before installation begins.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 20px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); border-left:4px solid var(--color-accent);">
+          <div style="width:32px; height:32px; border-radius:50%; background:var(--color-accent); color:var(--color-header); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">5</div>
+          <div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Verify Tools</div>
+            <div style="font-size:13px; color:var(--color-text-muted);">Confirm all required tools are available and functional: ESD wrist strap (tested), fiber inspection scope, fiber cleaning kit, cable tester (copper), Velcro ties, label printer, torque screwdriver. Check PPE — safety glasses, ESD footwear.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Installation -->
+    <section class="page-section" id="steps">
+      <h2 class="section-title">🔧 Step-by-Step Installation</h2>
+      <p class="section-subtitle">Follow these 6 steps in order — do not skip or reorder</p>
+
+      <!-- Step 1: Copper -->
+      <div style="margin-bottom:20px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#27ae60,#1d8348); padding:16px 20px; display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.2); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+          <div>
+            <div style="font-weight:700; font-size:16px; color:#fff;">Copper First</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.8);">Install all copper cables before any fiber — outermost position in tray</div>
+          </div>
+        </div>
+        <div style="padding:20px; background:var(--color-card-bg);">
+          <ul style="padding-left:20px; line-height:2; font-size:13.5px;">
+            <li>Copper cables go in the <strong>outermost position</strong> in the cable tray (closest to the aisle)</li>
+            <li>Route copper through the <strong>orange waterfall piece</strong> at the rack entry point</li>
+            <li>Apply <strong>Velcro ties at every turn</strong> — never leave unsecured bends</li>
+            <li>Coil excess slack in the <strong>hot aisle</strong> — never in the cold aisle</li>
+            <li>Maintain minimum bend radius: 4× cable diameter</li>
+            <li>Maximum patch length: 5m in data halls, 3m in high-density zones</li>
+            <li>Color coding: <span style="background:#27ae60; color:#fff; padding:1px 6px; border-radius:3px; font-size:12px;">Green</span> = OOB management, <span style="background:#ff9900; color:#fff; padding:1px 6px; border-radius:3px; font-size:12px;">Orange</span> = Console</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 2: Fiber -->
+      <div style="margin-bottom:20px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#2980b9,#1a5276); padding:16px 20px; display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.2); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+          <div>
+            <div style="font-weight:700; font-size:16px; color:#fff;">Fiber Second</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.8);">White Velcro on rack side — fiber OVER copper in middle of tray</div>
+          </div>
+        </div>
+        <div style="padding:20px; background:var(--color-card-bg);">
+          <ul style="padding-left:20px; line-height:2; font-size:13.5px;">
+            <li>Use <strong>white Velcro ties</strong> on the rack side for fiber identification</li>
+            <li>Fiber runs <strong>OVER copper</strong> in the middle of the cable tray — never under</li>
+            <li>Maintain <strong>90-degree bend radius protection</strong> at all corners — use bend radius protectors</li>
+            <li>Apply <strong>minimum 3 Velcro ties per tray section</strong> — at entry, middle, and exit</li>
+            <li>Server-side slack coiled on the <strong>server side</strong> (not in tray)</li>
+            <li>Inspect and clean all connectors before connecting</li>
+            <li>Color coding: <span style="background:#f1c40f; color:#333; padding:1px 6px; border-radius:3px; font-size:12px;">Yellow</span> = SM OS2, <span style="background:#00bcd4; color:#fff; padding:1px 6px; border-radius:3px; font-size:12px;">Aqua</span> = MM OM3</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 3: Optics -->
+      <div style="margin-bottom:20px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#8e44ad,#6c3483); padding:16px 20px; display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.2); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+          <div>
+            <div style="font-weight:700; font-size:16px; color:#fff;">Optics via Mobility</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.8);">Request and receive transceivers through the Mobility asset tracking system</div>
+          </div>
+        </div>
+        <div style="padding:20px; background:var(--color-card-bg);">
+          <ul style="padding-left:20px; line-height:2; font-size:13.5px;">
+            <li>Request transceivers through <a href="https://mobility.amazon.com" target="_blank"><strong>Mobility</strong></a> — do not use untracked stock</li>
+            <li>Verify transceiver part number matches CloudForge BOM exactly</li>
+            <li>Keep transceivers in ESD bags until moment of installation</li>
+            <li>Handle with ESD wrist strap — never touch optical surfaces or electrical contacts</li>
+            <li>Scan transceiver barcode in Mobility to confirm asset assignment to Penrose ticket</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 4: Install on Brick -->
+      <div style="margin-bottom:20px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#e67e22,#d35400); padding:16px 20px; display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.2); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">4</div>
+          <div>
+            <div style="font-weight:700; font-size:16px; color:#fff;">Install on Brick</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.8);">Insert transceivers into server NICs and connect fiber patch cables</div>
+          </div>
+        </div>
+        <div style="padding:20px; background:var(--color-card-bg);">
+          <ul style="padding-left:20px; line-height:2; font-size:13.5px;">
+            <li>Insert transceiver into server NIC port — push firmly until latch clicks</li>
+            <li>Remove dust cap from transceiver immediately before connecting fiber</li>
+            <li>Connect fiber patch cable — verify correct polarity (Tx→Rx)</li>
+            <li>Apply label to fiber cable at the server end per naming convention</li>
+            <li>Verify link light illuminates within 30 seconds</li>
+            <li>Document transceiver serial number in RDPM</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 5: Connect to Patch Panel -->
+      <div style="margin-bottom:20px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#c0392b,#922b21); padding:16px 20px; display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.2); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">5</div>
+          <div>
+            <div style="font-weight:700; font-size:16px; color:#fff;">Connect to Patch Panel</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.8);">Terminate fiber and copper at the patch panel per RDPM port assignment</div>
+          </div>
+        </div>
+        <div style="padding:20px; background:var(--color-card-bg);">
+          <ul style="padding-left:20px; line-height:2; font-size:13.5px;">
+            <li>Verify patch panel port assignment in RDPM before connecting</li>
+            <li>Inspect and clean patch panel port before inserting connector</li>
+            <li>Connect fiber to correct port — verify against cutsheet</li>
+            <li>Apply label to patch panel end of cable</li>
+            <li>Connect copper to patch panel — verify T568B wiring</li>
+            <li>Update RDPM port status to "Connected" with cable ID</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 6: Test with Morpheus -->
+      <div style="margin-bottom:0; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#16a085,#0e6655); padding:16px 20px; display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.2); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">6</div>
+          <div>
+            <div style="font-weight:700; font-size:16px; color:#fff;">Test with Morpheus</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.8);">Run Morpheus validation — GREEN = pass and close, RED = troubleshoot</div>
+          </div>
+        </div>
+        <div style="padding:20px; background:var(--color-card-bg);">
+          <ul style="padding-left:20px; line-height:2; font-size:13.5px;">
+            <li>Progress the Penrose ticket in <strong>Boost</strong> to trigger the Morpheus validation link</li>
+            <li>Open the Morpheus link generated by Boost</li>
+            <li>Run the full validation suite for the rack position</li>
+            <li><span style="background:#27ae60; color:#fff; padding:1px 8px; border-radius:3px; font-size:12px; font-weight:700;">GREEN</span> — All checks pass: proceed to sign-off and close Penrose ticket</li>
+            <li><span style="background:#c0392b; color:#fff; padding:1px 8px; border-radius:3px; font-size:12px; font-weight:700;">RED</span> — Validation failed: troubleshoot the failing check, re-test, do not close ticket until GREEN</li>
+            <li>Attach Morpheus validation screenshot to Penrose ticket before closing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cable Types & Colors -->
+    <section class="page-section" id="cable-types">
+      <h2 class="section-title">🎨 Cable Types &amp; Color Coding</h2>
+      <p class="section-subtitle">Standard cable color identification for ZAZ data halls</p>
+
+      <div class="card-grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <h3 style="margin-bottom:14px; font-size:15px;">🔵 Fiber Cable Colors</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Color</th><th>Type</th><th>Standard</th><th>Use Case</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span style="display:inline-block; width:16px; height:16px; background:#f1c40f; border-radius:3px; vertical-align:middle; margin-right:6px;"></span><strong>Yellow</strong></td>
+                  <td>Singlemode</td>
+                  <td>OS2</td>
+                  <td>Spine, inter-row, long runs</td>
+                </tr>
+                <tr>
+                  <td><span style="display:inline-block; width:16px; height:16px; background:#00bcd4; border-radius:3px; vertical-align:middle; margin-right:6px;"></span><strong>Aqua</strong></td>
+                  <td>Multimode</td>
+                  <td>OM3</td>
+                  <td>Server-to-leaf, short runs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px; font-size:15px;">🔌 Copper Cable Colors</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Color</th><th>Use Case</th><th>Category</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span style="display:inline-block; width:16px; height:16px; background:#27ae60; border-radius:3px; vertical-align:middle; margin-right:6px;"></span><strong>Green</strong></td>
+                  <td>OOB Management</td>
+                  <td>Cat6</td>
+                </tr>
+                <tr>
+                  <td><span style="display:inline-block; width:16px; height:16px; background:#e67e22; border-radius:3px; vertical-align:middle; margin-right:6px;"></span><strong>Orange</strong></td>
+                  <td>Console (CON)</td>
+                  <td>Cat6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8F Color Rings -->
+      <div class="card">
+        <h3 style="margin-bottom:14px; font-size:15px;">💍 8-Fiber Color Ring Identification</h3>
+        <p style="font-size:13.5px; color:var(--color-text-muted); margin-bottom:16px;">Color rings on 8-fiber MPO/MTP cables identify individual fiber positions. Used for polarity verification and troubleshooting.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px; padding:8px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); border:1px solid var(--color-border);">
+            <span style="display:inline-block; width:20px; height:20px; background:#2980b9; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 2px #2980b9;"></span>
+            <span style="font-weight:700; font-size:13px;">Blue = Fiber 1</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; padding:8px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); border:1px solid var(--color-border);">
+            <span style="display:inline-block; width:20px; height:20px; background:#e67e22; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 2px #e67e22;"></span>
+            <span style="font-weight:700; font-size:13px;">Orange = Fiber 2</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; padding:8px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); border:1px solid var(--color-border);">
+            <span style="display:inline-block; width:20px; height:20px; background:#27ae60; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 2px #27ae60;"></span>
+            <span style="font-weight:700; font-size:13px;">Green = Fiber 3</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; padding:8px 14px; background:var(--color-table-alt); border-radius:var(--radius-sm); border:1px solid var(--color-border);">
+            <span style="display:inline-block; width:20px; height:20px; background:#795548; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 2px #795548;"></span>
+            <span style="font-weight:700; font-size:13px;">Brown = Fiber 4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standards & Rules -->
+    <section class="page-section" id="standards">
+      <h2 class="section-title">📐 Standards &amp; Rules</h2>
+      <p class="section-subtitle">Non-negotiable cabling standards for all ZAZ LB installations</p>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <span class="card-icon">📏</span>
+          <div class="card-title">Slack &amp; Length Rules</div>
+          <div class="card-desc">
+            <ul style="padding-left:16px; line-height:1.9; font-size:13.5px;">
+              <li><strong>+8m slack</strong> minimum on all fiber runs — never cut to exact length</li>
+              <li><strong>4m label placement</strong> — labels applied 4m from each end</li>
+              <li>Fiber slack coiled on <strong>server side</strong> of rack</li>
+              <li>Copper slack coiled in <strong>hot aisle</strong> only</li>
+              <li>No excess coiling in cable trays — use designated slack loops</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🗂️</span>
+          <div class="card-title">Routing Order Rules</div>
+          <div class="card-desc">
+            <ul style="padding-left:16px; line-height:1.9; font-size:13.5px;">
+              <li><strong>Copper first</strong>, then fiber — always in this order</li>
+              <li><strong>Fiber OVER copper</strong> in cable trays — never under</li>
+              <li>Fiber on <strong>server side</strong> of tray (inner position)</li>
+              <li>Copper on <strong>aisle side</strong> of tray (outer position)</li>
+              <li>Power cables <strong>never</strong> in data cable trays</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔒</span>
+          <div class="card-title">Securing Standards</div>
+          <div class="card-desc">
+            <ul style="padding-left:16px; line-height:1.9; font-size:13.5px;">
+              <li>Velcro ties only — <strong>no permanent zip ties</strong> on active cables</li>
+              <li>White Velcro = fiber identification on rack side</li>
+              <li>Tie spacing: 300mm for fiber, 200mm for copper</li>
+              <li>Velcro at every turn — no unsecured bends</li>
+              <li>Do not over-tighten — cables must slide freely</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏷️</span>
+          <div class="card-title">Labeling Standards</div>
+          <div class="card-desc">
+            <ul style="padding-left:16px; line-height:1.9; font-size:13.5px;">
+              <li>Labels on <strong>both ends</strong> of every cable</li>
+              <li>Label placement: <strong>4m from each end</strong></li>
+              <li>Format: <code>ZAZ[SITE]-[HALL]-[ROW][COL]-[RACK]-[PORT]-[TYPE]</code></li>
+              <li>Print from RDPM using Brady printer</li>
+              <li>Labels must be legible and firmly attached</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Handoff Checklist -->
+    <section class="page-section" id="handoff">
+      <h2 class="section-title">✅ Handoff Checklist</h2>
+      <p class="section-subtitle">Complete all items before closing the Penrose ticket — SLA: 48 hours</p>
+
+      <div class="callout callout-success" style="margin-bottom:20px;">
+        <span class="callout-icon">⏱️</span>
+        <div class="callout-content">
+          <div class="callout-title">48-Hour SLA</div>
+          <div class="callout-text">The Late Binding SLA requires complete handoff within <strong>48 hours</strong> of ticket assignment. All checklist items below must be completed within this window. If SLA is at risk, escalate immediately to your team lead.</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Brick Verification</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">All bricks powered and accessible</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Cable Management</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">All cables routed, secured with Velcro</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Labeling Complete</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">Both ends labeled per naming convention</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">RDPM Documentation</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">All ports updated, serials recorded</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Morpheus Validation GREEN</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">Screenshot attached to Penrose ticket</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">MICE Updated</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">All assets checked in/out correctly</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Supervisor Sign-off</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">Physical inspection approved</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--color-card-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+          <span style="color:var(--color-success); font-size:18px; flex-shrink:0;">☑</span>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Penrose Ticket Closed</div>
+            <div style="font-size:12px; color:var(--color-text-muted);">Completion notes added, network notified</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-col-title">LB Wiki</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Late Binding</a></li><li><a href="zaz.html">ZAZ Site Info</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><div class="footer-col-title">Playbooks &amp; Guides</div><ul class="footer-links"><li><a href="sops.html">Playbook Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="safety.html">Safety</a></li><li><a href="training.html">Training</a></li></ul></div>
+    <div><div class="footer-col-title">Operations</div><ul class="footer-links"><li><a href="tools.html">Tools</a></li><li><a href="network.html">Network</a></li><li><a href="metrics.html">Metrics</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:zaz-lb-all@amazon.es" class="footer-email-highlight">📧 zaz-lb-all@amazon.es</a></li><li><a href="penrose.html">Penrose Tickets</a></li><li><a href="resources.html#contacts">All Contacts</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">© 2026 <span>ZAZ Late Binding</span> · IPS Cabling Infrastructure · Infrastructure Delivery · Zaragoza, Spain · Last updated: <span>June 2026</span></div>
+    <div class="footer-bottom-text"><span>Amazon Web Services</span> · Internal Use Only</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<footer style="text-align:center; padding:20px; border-top:1px solid var(--color-border); margin-top:40px; font-size:13px; color:var(--color-text-muted);">
+Created by: Amit Duggal (@duggamit) | Contributors: ZAZ Late Binding Team | Contact: zaz-lb-all@amazon.es | Last Updated: June 2026
+</footer>
+</body>
+</html>
